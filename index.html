@@ -1,98 +1,1185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <meta name="theme-color" content="#075e54" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#008069" id="metaTheme" />
   <link rel="manifest" href="/manifest.json" />
   <title>Baravpada Community</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0b141a; color: #e9edef; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-    header { background: #075e54; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
-    .title-wrap h1 { font-size: 16px; font-weight: 700; }
-    .title-wrap p { font-size: 11px; color: #d1fae5; }
-    .header-actions { display: flex; gap: 8px; }
-    .icon-btn { background: rgba(255,255,255,0.14); border: none; color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 13px; cursor: pointer; }
-    .icon-btn.active { background: #25d366; color: #0b141a; font-weight: 700; }
-    nav.tabs { display: flex; gap: 6px; padding: 8px 10px; background: #111b21; overflow-x: auto; border-bottom: 1px solid #202c33; }
-    .tab { background: #202c33; color: #aebac1; border: none; padding: 6px 12px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer; }
-    .tab.active { background: #00a884; color: #0b141a; font-weight: 600; }
-    #chat { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .msg { max-width: 82%; padding: 8px 11px; border-radius: 10px; background: #202c33; align-self: flex-start; word-wrap: break-word; }
-    .msg.mine { background: #005c4b; align-self: flex-end; }
-    .msg.alert { background: #3b2f13; border: 1px solid #f59e0b; align-self: center; max-width: 94%; width: 100%; }
-    .msg-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #8696a0; margin-bottom: 3px; }
-    .msg.mine .msg-meta { color: #a7f3d0; }
-    .msg.alert .msg-title { font-size: 12px; font-weight: 700; color: #fbbf24; margin-bottom: 3px; }
-    .msg-text { font-size: 14px; line-height: 1.38; white-space: pre-wrap; }
-    .del-btn { background: none; border: none; color: #f87171; cursor: pointer; font-size: 12px; padding-left: 6px; }
-    footer { background: #1f2c33; padding: 8px 10px; display: flex; gap: 8px; align-items: center; }
-    #msgInput { flex: 1; background: #2a3942; border: none; color: #e9edef; padding: 10px 14px; border-radius: 22px; font-size: 14px; outline: none; }
-    #sendBtn { background: #00a884; border: none; color: #0b141a; font-weight: 700; padding: 10px 16px; border-radius: 22px; cursor: pointer; }
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+    /* =====================================================================
+       COLOR SYSTEM & THEME VARIABLES (Edit these to tweak the look & feel)
+       ===================================================================== */
+    :root {
+      /* Brand / Accent */
+      --wa-teal: #008069;
+      --wa-teal-dark: #006a57;
+      --wa-accent: #00a884;
+      --wa-green: #25d366;
+      --wa-tick: #53bdeb;
+
+      /* Surfaces */
+      --bg-app: #eae6df;
+      --bg-sidebar: #ffffff;
+      --bg-header: #f0f2f5;
+      --bg-chat-header: #f0f2f5;
+      --bg-composer: #f0f2f5;
+      --bg-input: #ffffff;
+      --bg-search: #f0f2f5;
+      --bg-hover: #f5f6f6;
+      --bg-active: #f0f2f5;
+      --bg-pill: #f0f2f5;
+      --bg-pill-active: #d9fdd3;
+      --bg-modal: #ffffff;
+      --bg-modal-overlay: rgba(11, 20, 26, 0.55);
+
+      /* Message Bubbles */
+      --bg-bubble-out: #d9fdd3;
+      --bg-bubble-in: #ffffff;
+      --bg-alert: #fef3c7;
+      --border-alert: #f59e0b;
+      --text-alert-title: #92400e;
+      --bg-date-pill: rgba(255, 255, 255, 0.92);
+
+      /* Wallpaper */
+      --bg-wallpaper: #efeae2;
+      --wallpaper-pattern: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23999082' stroke-width='1.2' stroke-opacity='0.14'%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Cpath d='M60 15c6 0 10 4 10 9s-4 9-10 9l-5 4 1-5c-3-2-6-5-6-8 0-5 4-9 10-9z'/%3E%3Cpath d='M95 25l5-5 5 5-5 5z'/%3E%3Cpath d='M18 68l8-4 4 8-8 4z'/%3E%3Ccircle cx='65' cy='65' r='5'/%3E%3Cpath d='M92 68c4-6 12-6 16 0'/%3E%3Cpath d='M25 98l6 6M31 98l-6 6'/%3E%3Crect x='60' y='92' width='12' height='10' rx='2'/%3E%3Cpath d='M96 98h14'/%3E%3C/g%3E%3C/svg%3E");
+
+      /* Borders */
+      --border-subtle: #e9edef;
+      --border-input: #d1d7db;
+
+      /* Text */
+      --text-primary: #111b21;
+      --text-secondary: #667781;
+      --text-meta: #667781;
+      --text-pill-active: #008069;
+      --text-on-accent: #ffffff;
+      --text-danger: #dc2626;
+      --bubble-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+
+      /* Scrollbars */
+      --scrollbar-thumb: rgba(11, 20, 26, 0.2);
+
+      /* Sender name colors for anonymous villagers */
+      --sender-1: #008069;
+      --sender-2: #0284c7;
+      --sender-3: #9333ea;
+      --sender-4: #d97706;
+      --sender-5: #e11d48;
+
+      /* Chat font size (adjustable in Settings) */
+      --msg-font-size: 16px;
+    }
+
+    [data-theme="dark"] {
+      --wa-teal: #00a884;
+      --wa-teal-dark: #008069;
+      --wa-accent: #00a884;
+      --wa-green: #25d366;
+      --wa-tick: #53bdeb;
+
+      --bg-app: #0c1317;
+      --bg-sidebar: #111b21;
+      --bg-header: #202c33;
+      --bg-chat-header: #202c33;
+      --bg-composer: #202c33;
+      --bg-input: #2a3942;
+      --bg-search: #202c33;
+      --bg-hover: #202c33;
+      --bg-active: #2a3942;
+      --bg-pill: #202c33;
+      --bg-pill-active: #0a332c;
+      --bg-modal: #233138;
+      --bg-modal-overlay: rgba(11, 20, 26, 0.78);
+
+      --bg-bubble-out: #005c4b;
+      --bg-bubble-in: #202c33;
+      --bg-alert: #33270d;
+      --border-alert: #f59e0b;
+      --text-alert-title: #fbbf24;
+      --bg-date-pill: rgba(24, 34, 41, 0.92);
+
+      --bg-wallpaper: #0b141a;
+      --wallpaper-pattern: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e9edef' stroke-width='1.1' stroke-opacity='0.05'%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Cpath d='M60 15c6 0 10 4 10 9s-4 9-10 9l-5 4 1-5c-3-2-6-5-6-8 0-5 4-9 10-9z'/%3E%3Cpath d='M95 25l5-5 5 5-5 5z'/%3E%3Cpath d='M18 68l8-4 4 8-8 4z'/%3E%3Ccircle cx='65' cy='65' r='5'/%3E%3Cpath d='M92 68c4-6 12-6 16 0'/%3E%3Cpath d='M25 98l6 6M31 98l-6 6'/%3E%3Crect x='60' y='92' width='12' height='10' rx='2'/%3E%3Cpath d='M96 98h14'/%3E%3C/g%3E%3C/svg%3E");
+
+      --border-subtle: #222d34;
+      --border-input: #2a3942;
+
+      --text-primary: #e9edef;
+      --text-secondary: #8696a0;
+      --text-meta: #8696a0;
+      --text-pill-active: #00a884;
+      --text-on-accent: #111b21;
+      --text-danger: #f87171;
+      --bubble-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.28);
+
+      --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+
+      --sender-1: #00d2a0;
+      --sender-2: #53bdeb;
+      --sender-3: #c084fc;
+      --sender-4: #fbbf24;
+      --sender-5: #fb7185;
+    }
+
+    /* =====================================================================
+       BASE & RESET
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Custom slim scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+
+    /* =====================================================================
+       APP SHELL (Desktop split view / Mobile single view)
+       ===================================================================== */
+    .app {
+      display: flex;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-sidebar);
+    }
+
+    /* ---------------- LEFT SIDEBAR ---------------- */
+    .sidebar {
+      width: 34%;
+      min-width: 300px;
+      max-width: 420px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .sidebar-header {
+      height: 60px;
+      padding: 10px 14px;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      background: var(--wa-teal);
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .avatar.sm { width: 38px; height: 38px; font-size: 15px; }
+    .avatar.lg { width: 46px; height: 46px; font-size: 18px; }
+    .avatar.av-all { background: #008069; }
+    .avatar.av-general { background: #0284c7; }
+    .avatar.av-water { background: #0891b2; }
+    .avatar.av-electric { background: #d97706; }
+    .avatar.av-alerts { background: #dc2626; }
+
+    .brand-text {
+      min-width: 0;
+    }
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-text p {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .icon-btn.active { background: var(--bg-pill-active); color: var(--text-pill-active); }
+    .icon-btn svg { width: 20px; height: 20px; }
+
+    /* Search box */
+    .search-wrap {
+      padding: 8px 12px 6px;
+      background: var(--bg-sidebar);
+      flex-shrink: 0;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-search);
+      border-radius: 999px;
+      padding: 7px 14px;
+      color: var(--text-secondary);
+    }
+    .search-box svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+    .search-box input::placeholder { color: var(--text-secondary); }
+
+    /* Filter pills */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      padding: 4px 12px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .filter-pills::-webkit-scrollbar { height: 0; }
+    .filter-pill {
+      border: none;
+      background: var(--bg-pill);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .filter-pill:hover { opacity: 0.9; }
+    .filter-pill.active {
+      background: var(--bg-pill-active);
+      color: var(--text-pill-active);
+      font-weight: 600;
+    }
+
+    /* Chat list */
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .chat-row:hover { background: var(--bg-hover); }
+    .chat-row.active { background: var(--bg-active); }
+
+    .chat-row-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .chat-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chat-row-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-row-time {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .chat-row-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-footer {
+      padding: 9px 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ---------------- RIGHT CHAT PANE ---------------- */
+    .chat-pane {
+      flex: 1;
+      min-width: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-wallpaper);
+      background-image: var(--wallpaper-pattern);
+      background-size: 180px 180px;
+      position: relative;
+    }
+
+    .chat-header {
+      height: 60px;
+      padding: 8px 14px;
+      background: var(--bg-chat-header);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .back-btn:hover { background: var(--bg-hover); }
+    .back-btn svg { width: 22px; height: 22px; }
+
+    .chat-header-info { min-width: 0; }
+    .chat-header-info h2 {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-header-info p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Messages feed */
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 5% 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .date-divider {
+      align-self: center;
+      margin: 10px 0 8px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--bg-date-pill);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      box-shadow: var(--bubble-shadow);
+      user-select: none;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      background: var(--bg-date-pill);
+      color: var(--text-secondary);
+      padding: 14px 18px;
+      border-radius: 12px;
+      max-width: 320px;
+      font-size: 13px;
+      line-height: 1.45;
+      box-shadow: var(--bubble-shadow);
+    }
+
+    /* Message bubbles */
+    .msg {
+      position: relative;
+      max-width: 72%;
+      min-width: 90px;
+      padding: 6px 9px 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-bubble-in);
+      color: var(--text-primary);
+      align-self: flex-start;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      box-shadow: var(--bubble-shadow);
+    }
+    .msg.grouped { margin-top: 1px; }
+    .msg.group-start { margin-top: 8px; border-top-left-radius: 0; }
+    .msg.group-start::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -8px;
+      border-width: 0 8px 10px 0;
+      border-style: solid;
+      border-color: transparent var(--bg-bubble-in) transparent transparent;
+    }
+
+    .msg.mine {
+      background: var(--bg-bubble-out);
+      align-self: flex-end;
+    }
+    .msg.mine.group-start {
+      border-top-left-radius: 8px;
+      border-top-right-radius: 0;
+    }
+    .msg.mine.group-start::before {
+      left: auto;
+      right: -8px;
+      border-width: 0 0 10px 8px;
+      border-color: transparent transparent transparent var(--bg-bubble-out);
+    }
+
+    .msg.alert {
+      align-self: center;
+      max-width: 88%;
+      width: auto;
+      margin: 10px 0;
+      padding: 10px 14px;
+      background: var(--bg-alert);
+      border: 1px solid var(--border-alert);
+      border-radius: 10px;
+    }
+    .msg.alert::before { display: none; }
+
+    .msg-sender {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .msg-topic-badge {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-header);
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: capitalize;
+    }
+
+    .msg-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-alert-title);
+      margin-bottom: 3px;
+    }
+
+    .msg-text {
+      font-size: var(--msg-font-size);
+      line-height: 1.42;
+      white-space: pre-wrap;
+    }
+
+    /* Settings & Mod helper classes */
+    .setting-row { display: flex; flex-direction: column; gap: 6px; }
+    .setting-label { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+    .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .seg-btn {
+      flex: 1;
+      min-width: 68px;
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--bg-pill-active);
+      color: var(--text-pill-active);
+      border-color: var(--wa-accent);
+      font-weight: 600;
+    }
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger:hover { background: #b91c1c; }
+
+    .msg-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 2px;
+      font-size: 10.5px;
+      color: var(--text-meta);
+      font-variant-numeric: tabular-nums;
+      float: right;
+      margin-left: 10px;
+    }
+    .ticks {
+      display: inline-flex;
+      color: var(--wa-tick);
+      line-height: 1;
+    }
+    .ticks svg { width: 14px; height: 14px; }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--text-danger);
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 0 4px 0 6px;
+    }
+    .del-btn:hover { text-decoration: underline; }
+
+    /* ---------------- BOTTOM COMPOSER ---------------- */
+    footer.composer {
+      background: var(--bg-composer);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .composer-pill {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      background: var(--bg-input);
+      border-radius: 24px;
+      padding: 6px 12px;
+      min-height: 44px;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
+
+    .composer-icon {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .composer-icon:hover { color: var(--text-primary); }
+    .composer-icon svg { width: 20px; height: 20px; }
+
+    #msgInput {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 14.5px;
+      line-height: 1.4;
+      max-height: 112px;
+      min-height: 22px;
+      resize: none;
+      padding: 4px 2px;
+      overflow-y: auto;
+    }
+    #msgInput::placeholder { color: var(--text-secondary); }
+
+    #sendBtn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--wa-accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+    #sendBtn:hover { background: var(--wa-teal-dark); }
+    #sendBtn:active { transform: scale(0.95); }
+    #sendBtn svg { width: 20px; height: 20px; margin-left: 2px; }
+
+    /* ---------------- MODALS ---------------- */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-modal-overlay);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
     .modal-bg.open { display: flex; }
-    .modal { background: #111b21; border: 1px solid #2a3942; border-radius: 14px; width: 100%; max-width: 380px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .modal h2 { font-size: 15px; }
-    .modal input, .modal textarea { background: #202c33; border: 1px solid #2a3942; color: #fff; border-radius: 8px; padding: 9px 10px; font-size: 14px; width: 100%; }
+
+    .modal {
+      background: var(--bg-modal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 390px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .modal h2 { font-size: 16px; font-weight: 700; }
+    .modal input, .modal textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      width: 100%;
+      outline: none;
+    }
+    .modal input:focus, .modal textarea:focus { border-color: var(--wa-accent); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .btn-primary { background: #00a884; color: #0b141a; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .btn-ghost { background: #2a3942; color: #e9edef; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+
+    .btn-primary {
+      background: var(--wa-accent);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--wa-teal-dark); }
+    .btn-ghost {
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       MOBILE (< 900px): Single-view navigation
+       ===================================================================== */
+    @media (max-width: 899px) {
+      .sidebar {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        border-right: none;
+      }
+      .chat-pane {
+        display: none;
+        width: 100%;
+      }
+      .app.show-chat .sidebar { display: none; }
+      .app.show-chat .chat-pane { display: flex; }
+      .back-btn { display: grid; }
+      #chat { padding: 12px 12px 14px; }
+      .msg { max-width: 85%; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="title-wrap">
-      <h1>Baravpada Community</h1>
-      <p>By villagers, for villagers • Anonymous (<span id="myTag"></span>)</p>
+  <div class="app show-chat" id="appShell">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="avatar av-all">BC</div>
+          <div class="brand-text">
+            <h1>Baravpada Community</h1>
+            <p>Anonymous • <span id="myTag"></span></p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button id="themeBtn" class="icon-btn" title="Toggle light / dark theme" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button id="bellBtn" class="icon-btn" title="Turn on notifications" aria-label="Alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+          <button id="modBtn" class="icon-btn" title="Moderator panel" aria-label="Moderator panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="text" placeholder="Search or start new chat" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="unread">Unread</button>
+      </div>
+
+      <nav class="chat-list" id="tabs">
+        <button class="chat-row active" data-topic="general">
+          <div class="avatar lg av-general">G</div>
+          <div class="chat-row-body">
+            <div class="chat-row-top">
+              <span class="chat-row-title">General</span>
+              <span class="chat-row-time" id="time-general">Live</span>
+            </div>
+            <div class="chat-row-sub" id="sub-general">Daily village talk &amp; help</div>
+          </div>
+        </button>
+
+        <button class="chat-row" data-topic="water_roads">
+          <div class="avatar lg av-water">W</div>
+          <div class="chat-row-body">
+            <div class="chat-row-top">
+              <span class="chat-row-title">Water &amp; Roads</span>
+              <span class="chat-row-time" id="time-water_roads"></span>
+            </div>
+            <div class="chat-row-sub" id="sub-water_roads">Water supply, taps &amp; road updates</div>
+          </div>
+        </button>
+
+        <button class="chat-row" data-topic="electricity">
+          <div class="avatar lg av-electric">E</div>
+          <div class="chat-row-body">
+            <div class="chat-row-top">
+              <span class="chat-row-title">Electricity</span>
+              <span class="chat-row-time" id="time-electricity"></span>
+            </div>
+            <div class="chat-row-sub" id="sub-electricity">Power cuts &amp; streetlight reports</div>
+          </div>
+        </button>
+
+        <button class="chat-row" data-topic="alerts">
+          <div class="avatar lg av-alerts">!</div>
+          <div class="chat-row-body">
+            <div class="chat-row-top">
+              <span class="chat-row-title">Alerts</span>
+              <span class="chat-row-time" id="time-alerts"></span>
+            </div>
+            <div class="chat-row-sub" id="sub-alerts">Official moderator announcements</div>
+          </div>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        By villagers, for villagers • Anonymous posting
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT CHAT PANE ==================== -->
+    <section class="chat-pane">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button id="backBtn" class="back-btn" title="Back to chats" aria-label="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="avatar sm av-general" id="activeAvatar">G</div>
+          <div class="chat-header-info">
+            <h2 id="activeTitle">General</h2>
+            <p id="activeSub">Daily village talk &amp; anonymous help</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="settingsBtnChat" class="icon-btn" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button id="themeBtnChat" class="icon-btn" title="Toggle light / dark theme" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button id="bellBtnChat" class="icon-btn" title="Turn on notifications" aria-label="Alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+          <button id="modBtnChat" class="icon-btn" title="Moderator panel" aria-label="Moderator panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="chat"></main>
+
+      <footer class="composer">
+        <div class="composer-pill">
+          <button class="composer-icon" type="button" title="Emoji (coming soon)" aria-label="Emoji" onclick="document.getElementById('msgInput').focus()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </button>
+          <textarea id="msgInput" rows="1" maxlength="1000" placeholder="Type a message anonymously..." autocomplete="off"></textarea>
+          <button class="composer-icon" type="button" title="Attach (text-only room)" aria-label="Attach" onclick="document.getElementById('msgInput').focus()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+        </div>
+        <button id="sendBtn" type="button" title="Send message" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-bg">
+    <div class="modal">
+      <h2 id="setTitle">Settings</h2>
+
+      <div class="setting-row">
+        <span class="setting-label" id="setLangLabel">Language / भाषा</span>
+        <div class="seg-group">
+          <button type="button" class="seg-btn" data-lang="en">English</button>
+          <button type="button" class="seg-btn" data-lang="mr">मराठी</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-label" id="setFontLabel">Chat Font Size / अक्षर आकार</span>
+        <div class="seg-group">
+          <button type="button" class="seg-btn" data-size="14">S</button>
+          <button type="button" class="seg-btn" data-size="16">M</button>
+          <button type="button" class="seg-btn" data-size="18">L</button>
+          <button type="button" class="seg-btn" data-size="20">XL</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-label" id="setThemeLabel">Theme / थीम</span>
+        <div class="seg-group">
+          <button type="button" class="seg-btn" data-theme-opt="light" id="themeLightBtn">Light</button>
+          <button type="button" class="seg-btn" data-theme-opt="dark" id="themeDarkBtn">Dark</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="setCloseBtn" onclick="closeSettings()">Done</button>
+      </div>
     </div>
-    <div class="header-actions">
-      <button id="bellBtn" class="icon-btn" title="Turn on notifications">Alerts</button>
-      <button id="modBtn" class="icon-btn" title="Moderator panel">Mod</button>
-    </div>
-  </header>
-
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-topic="all">All Chat</button>
-    <button class="tab" data-topic="general">General</button>
-    <button class="tab" data-topic="water_roads">Water &amp; Roads</button>
-    <button class="tab" data-topic="electricity">Electricity</button>
-    <button class="tab" data-topic="alerts">Alerts</button>
-  </nav>
-
-  <main id="chat"></main>
-
-  <footer>
-    <input id="msgInput" type="text" maxlength="1000" placeholder="Type anonymously..." autocomplete="off" />
-    <button id="sendBtn">Send</button>
-  </footer>
+  </div>
 
   <!-- Moderator Modal -->
   <div id="modModal" class="modal-bg">
     <div class="modal">
-      <h2>Moderator Panel</h2>
+      <h2 id="modModalTitle">Moderator Panel</h2>
       <div id="pinStep">
         <input id="pinInput" type="password" placeholder="Enter Moderator PIN" />
-        <div class="modal-actions" style="margin-top:8px;">
-          <button class="btn-ghost" onclick="closeMod()">Cancel</button>
-          <button class="btn-primary" onclick="unlockMod()">Unlock</button>
+        <div class="modal-actions" style="margin-top:10px;">
+          <button class="btn-ghost" onclick="closeMod()" id="modCancelBtn">Cancel</button>
+          <button class="btn-primary" onclick="unlockMod()" id="modUnlockBtn">Unlock</button>
         </div>
       </div>
-      <div id="alertStep" style="display:none; flex-direction:column; gap:8px;">
-        <p style="font-size:12px; color:#8696a0;">Unlocked. You can now delete messages or post a custom community alert.</p>
+      <div id="alertStep" style="display:none; flex-direction:column; gap:10px;">
+        <p id="modStatusText" style="font-size:12.5px; color:var(--text-secondary);">Unlocked. You can delete any message, clear a room, or post an official alert.</p>
         <input id="alertTitle" type="text" placeholder="Alert title (e.g. Water Supply Update)" />
         <textarea id="alertBody" rows="3" placeholder="Type alert message for villagers..."></textarea>
-        <div class="modal-actions">
-          <button class="btn-ghost" onclick="closeMod()">Close</button>
-          <button class="btn-primary" onclick="postAlert()">Post Alert</button>
+        <div class="modal-actions" style="justify-content:space-between; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px;">
+            <button class="btn-danger" type="button" onclick="clearCurrentRoom()" id="modClearBtn">Clear Room</button>
+            <button class="btn-ghost" type="button" onclick="lockMod()" id="modLockBtn">Lock</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost" onclick="closeMod()" id="modCloseBtn">Close</button>
+            <button class="btn-primary" onclick="postAlert()" id="modPostBtn">Post Alert</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const VAPID_PUBLIC_KEY = 'YOUR_VAPID_PUBLIC_KEY';
+    const VAPID_PUBLIC_KEY = 'BMGGAXkkSd-5grTWbPmTEebcNH3-pkfXxD9Xq1_6YkFKCm1bqYJc4mBeqc_H-mUhvyCIoGAvb4he-BnEfEacDas';
 
+    // Theme persistence (Light mode default)
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('bp_theme') || 'light';
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('bp_theme', theme);
+      const meta = document.getElementById('metaTheme');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#111b21' : '#008069');
+      document.querySelectorAll('[data-theme-opt]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.themeOpt === theme);
+      });
+    }
+    applyTheme(savedTheme);
+    function toggleTheme() {
+      applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+    document.getElementById('themeBtn').onclick = toggleTheme;
+    document.getElementById('themeBtnChat').onclick = toggleTheme;
+
+    // Language (English / Marathi)
+    const I18N = {
+      en: {
+        appTitle: 'Baravpada Community',
+        anon: 'Anonymous',
+        searchPlaceholder: 'Search or start new chat',
+        filterAll: 'All',
+        filterUnread: 'Unread',
+        sidebarFooter: 'By villagers, for villagers • Anonymous posting',
+        inputPlaceholder: 'Type a message anonymously...',
+        emptyState: 'No messages here yet. Start the conversation anonymously below.',
+        today: 'Today',
+        yesterday: 'Yesterday',
+        del: 'Delete',
+        confirmDel: 'Delete this message?',
+        confirmClear: 'Clear ALL messages in this room?',
+        settings: 'Settings',
+        langLabel: 'Language / भाषा',
+        fontLabel: 'Chat Font Size / अक्षर आकार',
+        themeLabel: 'Theme / थीम',
+        light: 'Light',
+        dark: 'Dark',
+        done: 'Done',
+        modTitle: 'Moderator Panel',
+        pinPlaceholder: 'Enter Moderator PIN',
+        cancel: 'Cancel',
+        unlock: 'Unlock',
+        modStatus: 'Unlocked. You can delete any message, clear a room, or post an official alert.',
+        alertTitlePh: 'Alert title (e.g. Water Supply Update)',
+        alertBodyPh: 'Type alert message for villagers...',
+        clearRoom: 'Clear Room',
+        lock: 'Lock',
+        close: 'Close',
+        postAlert: 'Post Alert',
+        topics: {
+          general: { title: 'General', sub: 'Daily village talk & anonymous help' },
+          water_roads: { title: 'Water & Roads', sub: 'Water supply, taps & road updates' },
+          electricity: { title: 'Electricity', sub: 'Power cuts & streetlight reports' },
+          alerts: { title: 'Alerts', sub: 'Official moderator announcements' }
+        }
+      },
+      mr: {
+        appTitle: 'बरवपाडा कम्युनिटी',
+        anon: 'निनावी',
+        searchPlaceholder: 'चॅट शोधा...',
+        filterAll: 'सर्व',
+        filterUnread: 'न वाचलेले',
+        sidebarFooter: 'गावकऱ्यांसाठी, गावकऱ्यांकडून • निनावी संदेश',
+        inputPlaceholder: 'येथे संदेश लिहा...',
+        emptyState: 'येथे अजून कोणतेही संदेश नाहीत. खाली पहिला संदेश पाठवा.',
+        today: 'आज',
+        yesterday: 'काल',
+        del: 'हटवा',
+        confirmDel: 'हा संदेश हटवायचा का?',
+        confirmClear: 'या खोलीतील सर्व संदेश हटवायचे का?',
+        settings: 'सेटिंग्ज',
+        langLabel: 'भाषा / Language',
+        fontLabel: 'अक्षरांचा आकार / Font Size',
+        themeLabel: 'थीम / Theme',
+        light: 'लाईट',
+        dark: 'डार्क',
+        done: 'पूर्ण',
+        modTitle: 'मॉडरेटर पॅनेल',
+        pinPlaceholder: 'मॉडरेटर PIN टाका',
+        cancel: 'रद्द करा',
+        unlock: 'उघडा',
+        modStatus: 'अनलॉक झाले. तुम्ही कोणताही संदेश हटवू शकता, खोली साफ करू शकता किंवा सूचना टाकू शकता.',
+        alertTitlePh: 'सूचनेचे शीर्षक (उदा. पाणी पुरवठा)',
+        alertBodyPh: 'गावकऱ्यांसाठी सूचना लिहा...',
+        clearRoom: 'खोली साफ करा',
+        lock: 'लॉक करा',
+        close: 'बंद करा',
+        postAlert: 'सूचना पाठवा',
+        topics: {
+          general: { title: 'सामान्य गप्पा', sub: 'दररोजच्या गावातील गप्पा व मदत' },
+          water_roads: { title: 'पाणी व रस्ते', sub: 'पाणी पुरवठा, नळ व रस्त्यांची माहिती' },
+          electricity: { title: 'वीज (लाईट)', sub: 'वीज पुरवठा व स्ट्रीट लाईट तक्रारी' },
+          alerts: { title: 'सूचना (Alerts)', sub: 'महत्त्वाच्या अधिकृत सूचना' }
+        }
+      }
+    };
+
+    let currentLang = localStorage.getItem('bp_lang') || 'en';
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    // Font size persistence (default 16px — bigger & easier to read)
+    const savedFontSize = localStorage.getItem('bp_font_size') || '16';
+    function applyFontSize(size) {
+      document.documentElement.style.setProperty('--msg-font-size', size + 'px');
+      localStorage.setItem('bp_font_size', size);
+      document.querySelectorAll('[data-size]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.size === String(size));
+      });
+    }
+    applyFontSize(savedFontSize);
+
+    function applyLang(lang) {
+      currentLang = lang === 'mr' ? 'mr' : 'en';
+      localStorage.setItem('bp_lang', currentLang);
+      htmlEl.setAttribute('lang', currentLang);
+      document.querySelectorAll('[data-lang]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.lang === currentLang);
+      });
+
+      const d = I18N[currentLang];
+      document.querySelector('.brand-text h1').textContent = d.appTitle;
+      document.querySelector('.brand-text p').innerHTML = `${d.anon} • <span id="myTag">${escapeHtml(myTag)}</span>`;
+      document.getElementById('searchInput').placeholder = d.searchPlaceholder;
+      document.querySelector('[data-filter="all"]').textContent = d.filterAll;
+      document.querySelector('[data-filter="unread"]').textContent = d.filterUnread;
+      document.querySelector('.sidebar-footer').textContent = d.sidebarFooter;
+      document.getElementById('msgInput').placeholder = d.inputPlaceholder;
+
+      // Settings modal
+      document.getElementById('setTitle').textContent = d.settings;
+      document.getElementById('setLangLabel').textContent = d.langLabel;
+      document.getElementById('setFontLabel').textContent = d.fontLabel;
+      document.getElementById('setThemeLabel').textContent = d.themeLabel;
+      document.getElementById('themeLightBtn').textContent = d.light;
+      document.getElementById('themeDarkBtn').textContent = d.dark;
+      document.getElementById('setCloseBtn').textContent = d.done;
+
+      // Mod modal
+      document.getElementById('modModalTitle').textContent = d.modTitle;
+      document.getElementById('pinInput').placeholder = d.pinPlaceholder;
+      document.getElementById('modCancelBtn').textContent = d.cancel;
+      document.getElementById('modUnlockBtn').textContent = d.unlock;
+      document.getElementById('modStatusText').textContent = d.modStatus;
+      document.getElementById('alertTitle').placeholder = d.alertTitlePh;
+      document.getElementById('alertBody').placeholder = d.alertBodyPh;
+      document.getElementById('modClearBtn').textContent = d.clearRoom;
+      document.getElementById('modLockBtn').textContent = d.lock;
+      document.getElementById('modCloseBtn').textContent = d.close;
+      document.getElementById('modPostBtn').textContent = d.postAlert;
+
+      // Room list labels
+      Object.keys(d.topics).forEach((k) => {
+        const row = document.querySelector(`.chat-row[data-topic="${k}"]`);
+        if (row) {
+          row.querySelector('.chat-row-title').textContent = d.topics[k].title;
+          row.querySelector('.chat-row-sub').textContent = d.topics[k].sub;
+        }
+      });
+
+      const activeMeta = d.topics[currentTopic] || d.topics.general;
+      document.getElementById('activeTitle').textContent = activeMeta.title;
+      document.getElementById('activeSub').textContent = activeMeta.sub;
+    }
+
+    // Settings modal controls
+    function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+    document.getElementById('settingsBtn').onclick = openSettings;
+    document.getElementById('settingsBtnChat').onclick = openSettings;
+    document.querySelectorAll('[data-lang]').forEach((b) => {
+      b.onclick = () => { applyLang(b.dataset.lang); loadMessages(true); };
+    });
+    document.querySelectorAll('[data-size]').forEach((b) => {
+      b.onclick = () => applyFontSize(b.dataset.size);
+    });
+    document.querySelectorAll('[data-theme-opt]').forEach((b) => {
+      b.onclick = () => applyTheme(b.dataset.themeOpt);
+    });
+
+    // Anonymous villager tag (unchanged)
     let myTag = localStorage.getItem('bp_tag');
     if (!myTag) {
       myTag = 'Villager #' + (Math.floor(Math.random() * 900) + 100);
@@ -100,47 +1187,123 @@
     }
     document.getElementById('myTag').textContent = myTag;
 
-    let currentTopic = 'all';
+    let currentTopic = 'general';
     let lastId = 0;
     let modPin = '';
+    let lastSenderKey = null;
+    let lastDateLabel = null;
     const chatEl = document.getElementById('chat');
+    const appShell = document.getElementById('appShell');
+
+    const TOPIC_META = {
+      general: { title: 'General', sub: 'Daily village talk & anonymous help', avatar: 'G', cls: 'av-general' },
+      water_roads: { title: 'Water & Roads', sub: 'Water supply, taps & road updates', avatar: 'W', cls: 'av-water' },
+      electricity: { title: 'Electricity', sub: 'Power cuts & streetlight reports', avatar: 'E', cls: 'av-electric' },
+      alerts: { title: 'Alerts', sub: 'Official moderator announcements', avatar: '!', cls: 'av-alerts' }
+    };
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+      return String(str).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function senderColor(tag) {
+      let hash = 0;
+      for (let i = 0; i < tag.length; i++) hash = tag.charCodeAt(i) + ((hash << 5) - hash);
+      const idx = (Math.abs(hash) % 5) + 1;
+      return `var(--sender-${idx})`;
+    }
+
+    function getDateLabel(iso) {
+      if (!iso) return 'Today';
+      const d = new Date(iso + 'Z');
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const diffDays = Math.round((today - target) / 86400000);
+      if (diffDays === 0) return t('today');
+      if (diffDays === 1) return t('yesterday');
+      return d.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function ensureEmptyState() {
+      if (!chatEl.querySelector('.msg')) {
+        if (!chatEl.querySelector('.empty-state')) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = t('emptyState');
+          chatEl.appendChild(empty);
+        }
+      } else {
+        chatEl.querySelector('.empty-state')?.remove();
+      }
     }
 
     function renderMessage(m) {
       if (document.getElementById('msg-' + m.id)) return;
+      chatEl.querySelector('.empty-state')?.remove();
+
+      // Date divider pill
+      const dateLabel = getDateLabel(m.created_at);
+      if (dateLabel !== lastDateLabel) {
+        const divider = document.createElement('div');
+        divider.className = 'date-divider';
+        divider.textContent = dateLabel;
+        chatEl.appendChild(divider);
+        lastDateLabel = dateLabel;
+        lastSenderKey = null;
+      }
+
       const div = document.createElement('div');
       div.id = 'msg-' + m.id;
       const isMine = m.sender_tag === myTag && !m.is_alert;
-      div.className = 'msg' + (m.is_alert ? ' alert' : isMine ? ' mine' : '');
+      const senderKey = m.is_alert ? '__alert__' : m.sender_tag + ':' + m.topic;
+      const isGroupStart = senderKey !== lastSenderKey;
+      lastSenderKey = m.is_alert ? null : senderKey;
+
+      div.className = 'msg' +
+        (m.is_alert ? ' alert' : isMine ? ' mine' : '') +
+        (isGroupStart ? ' group-start' : ' grouped');
 
       const time = m.created_at
         ? new Date(m.created_at + 'Z').toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         : '';
-      const delHtml = modPin ? `<button class="del-btn" onclick="deleteMsg(${m.id})">Delete</button>` : '';
+      const canDelete = modPin || isMine;
+      const delHtml = canDelete ? `<button class="del-btn" onclick="deleteMsg(${m.id})">${t('del')}</button>` : '';
       const titleHtml = m.is_alert ? `<div class="msg-title">${escapeHtml(m.title || 'Community Alert')}</div>` : '';
+      const senderHtml = (!isMine && !m.is_alert && isGroupStart)
+        ? `<div class="msg-sender" style="color:${senderColor(m.sender_tag)}">
+             <span>${escapeHtml(m.sender_tag)}</span>
+           </div>`
+        : '';
+      const ticksHtml = isMine
+        ? `<span class="ticks" title="Sent"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 9 6 13 13 5"/><polyline points="6 9 10 13 17 5"/></svg></span>`
+        : '';
 
       div.innerHTML = `
-        <div class="msg-meta">
-          <span>${escapeHtml(m.sender_tag)} • ${escapeHtml(m.topic.replace('_', ' '))}</span>
-          <span>${time}${delHtml}</span>
-        </div>
+        ${senderHtml}
         ${titleHtml}
+        <span class="msg-footer">${time}${ticksHtml}${delHtml}</span>
         <div class="msg-text">${escapeHtml(m.content)}</div>
       `;
       chatEl.appendChild(div);
       chatEl.scrollTop = chatEl.scrollHeight;
+
+      // Update sidebar preview
+      const subEl = document.getElementById('sub-' + m.topic);
+      const timeEl = document.getElementById('time-' + m.topic);
+      if (subEl) subEl.textContent = `${m.sender_tag}: ${m.content}`;
+      if (timeEl && time) timeEl.textContent = time;
     }
 
     async function loadMessages(reset = false) {
       if (reset) {
         lastId = 0;
+        lastSenderKey = null;
+        lastDateLabel = null;
         chatEl.innerHTML = '';
       }
       try {
@@ -150,29 +1313,76 @@
           renderMessage(m);
           if (m.id > lastId) lastId = m.id;
         });
+        ensureEmptyState();
       } catch {}
     }
 
+    const msgInput = document.getElementById('msgInput');
+    function autoGrow() {
+      msgInput.style.height = 'auto';
+      msgInput.style.height = Math.min(msgInput.scrollHeight, 112) + 'px';
+    }
+    msgInput.addEventListener('input', autoGrow);
+
     async function sendMessage() {
-      const input = document.getElementById('msgInput');
-      const content = input.value.trim();
+      const content = msgInput.value.trim();
       if (!content) return;
-      input.value = '';
-      const topicToSend = currentTopic === 'all' ? 'general' : currentTopic;
-      await fetch('/api/messages', {
+      msgInput.value = '';
+      autoGrow();
+      const res = await fetch('/api/messages', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sender_tag: myTag, topic: topicToSend, content })
+        body: JSON.stringify({ sender_tag: myTag, topic: currentTopic, content })
       });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        if (err.code === 'PROFANITY') {
+          alert(currentLang === 'mr'
+            ? 'अश्लील किंवा शिवीगाळ असलेला संदेश परवानगी नाही. हा संदेश आपोआप हटवला गेला आहे.'
+            : 'Abusive or bad language is not allowed. Your message was automatically removed.');
+        } else if (err.error) {
+          alert(err.error);
+        }
+        return;
+      }
       loadMessages();
     }
 
     async function deleteMsg(id) {
+      if (!confirm(t('confirmDel'))) return;
+      const headers = modPin ? { 'x-mod-pin': modPin } : { 'x-sender-tag': myTag };
       const res = await fetch(`/api/messages?id=${id}`, {
+        method: 'DELETE',
+        headers
+      });
+      if (res.ok) {
+        document.getElementById('msg-' + id)?.remove();
+        ensureEmptyState();
+      }
+    }
+
+    async function clearCurrentRoom() {
+      if (!modPin) return;
+      if (!confirm(t('confirmClear'))) return;
+      const res = await fetch(`/api/messages?topic=${currentTopic}&clear=1`, {
         method: 'DELETE',
         headers: { 'x-mod-pin': modPin }
       });
-      if (res.ok) document.getElementById('msg-' + id)?.remove();
+      if (res.ok) {
+        closeMod();
+        loadMessages(true);
+      } else {
+        alert('Wrong PIN or failed to clear room.');
+      }
+    }
+
+    function lockMod() {
+      modPin = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('alertStep').style.display = 'none';
+      document.getElementById('pinStep').style.display = 'block';
+      closeMod();
+      loadMessages(true);
     }
 
     async function postAlert() {
@@ -195,21 +1405,61 @@
     }
 
     document.getElementById('sendBtn').onclick = sendMessage;
-    document.getElementById('msgInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') sendMessage();
+    msgInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
     });
 
-    document.querySelectorAll('.tab').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentTopic = btn.dataset.topic;
-        loadMessages(true);
+    // Topic switching (preserves exact API behavior)
+    function selectTopic(topic, btn) {
+      document.querySelectorAll('.chat-row').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      currentTopic = topic;
+      const meta = TOPIC_META[topic] || TOPIC_META.general;
+      document.getElementById('activeTitle').textContent = meta.title;
+      document.getElementById('activeSub').textContent = meta.sub;
+      const av = document.getElementById('activeAvatar');
+      av.textContent = meta.avatar;
+      av.className = 'avatar sm ' + meta.cls;
+      appShell.classList.add('show-chat');
+      loadMessages(true);
+    }
+
+    document.querySelectorAll('.chat-row').forEach((btn) => {
+      btn.onclick = () => selectTopic(btn.dataset.topic, btn);
+    });
+
+    // Mobile back button
+    document.getElementById('backBtn').onclick = () => {
+      appShell.classList.remove('show-chat');
+    };
+
+    // Sidebar search filter
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.chat-row').forEach((row) => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    });
+
+    // Sidebar filter pills
+    document.querySelectorAll('.filter-pill').forEach((pill) => {
+      pill.onclick = () => {
+        document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        document.querySelectorAll('.chat-row').forEach((row) => {
+          row.style.display = 'flex';
+        });
       };
     });
 
     // Moderator Modal
-    document.getElementById('modBtn').onclick = () => document.getElementById('modModal').classList.add('open');
+    function openMod() { document.getElementById('modModal').classList.add('open'); }
+    document.getElementById('modBtn').onclick = openMod;
+    document.getElementById('modBtnChat').onclick = openMod;
     function closeMod() { document.getElementById('modModal').classList.remove('open'); }
     function unlockMod() {
       modPin = document.getElementById('pinInput').value.trim();
@@ -219,7 +1469,7 @@
       loadMessages(true);
     }
 
-    // Web Push Subscription
+    // Web Push Subscription (unchanged)
     function urlBase64ToUint8Array(base64String) {
       const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
       const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -227,7 +1477,7 @@
       return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
     }
 
-    document.getElementById('bellBtn').onclick = async () => {
+    async function enableAlerts() {
       if (!('Notification' in window) || !('serviceWorker' in navigator)) {
         return alert('Notifications are not supported on this browser.');
       }
@@ -237,6 +1487,7 @@
       const reg = await navigator.serviceWorker.ready;
       if (VAPID_PUBLIC_KEY === 'YOUR_VAPID_PUBLIC_KEY') {
         document.getElementById('bellBtn').classList.add('active');
+        document.getElementById('bellBtnChat').classList.add('active');
         return alert('Alerts enabled in browser. Add your VAPID public key to enable background push.');
       }
       const sub = await reg.pushManager.subscribe({
@@ -249,8 +1500,12 @@
         body: JSON.stringify(sub)
       });
       document.getElementById('bellBtn').classList.add('active');
-    };
+      document.getElementById('bellBtnChat').classList.add('active');
+    }
+    document.getElementById('bellBtn').onclick = enableAlerts;
+    document.getElementById('bellBtnChat').onclick = enableAlerts;
 
+    applyLang(currentLang);
     loadMessages(true);
     setInterval(() => loadMessages(false), 3000);
   </script>
