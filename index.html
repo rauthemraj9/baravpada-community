@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#075e54" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>Baravpada Community</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0b141a; color: #e9edef; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: #075e54; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .title-wrap h1 { font-size: 16px; font-weight: 700; }
+    .title-wrap p { font-size: 11px; color: #d1fae5; }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn { background: rgba(255,255,255,0.14); border: none; color: #fff; border-radius: 8px; padding: 7px 10px; font-size: 13px; cursor: pointer; }
+    .icon-btn.active { background: #25d366; color: #0b141a; font-weight: 700; }
+    nav.tabs { display: flex; gap: 6px; padding: 8px 10px; background: #111b21; overflow-x: auto; border-bottom: 1px solid #202c33; }
+    .tab { background: #202c33; color: #aebac1; border: none; padding: 6px 12px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+    .tab.active { background: #00a884; color: #0b141a; font-weight: 600; }
+    #chat { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .msg { max-width: 82%; padding: 8px 11px; border-radius: 10px; background: #202c33; align-self: flex-start; word-wrap: break-word; }
+    .msg.mine { background: #005c4b; align-self: flex-end; }
+    .msg.alert { background: #3b2f13; border: 1px solid #f59e0b; align-self: center; max-width: 94%; width: 100%; }
+    .msg-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: #8696a0; margin-bottom: 3px; }
+    .msg.mine .msg-meta { color: #a7f3d0; }
+    .msg.alert .msg-title { font-size: 12px; font-weight: 700; color: #fbbf24; margin-bottom: 3px; }
+    .msg-text { font-size: 14px; line-height: 1.38; white-space: pre-wrap; }
+    .del-btn { background: none; border: none; color: #f87171; cursor: pointer; font-size: 12px; padding-left: 6px; }
+    footer { background: #1f2c33; padding: 8px 10px; display: flex; gap: 8px; align-items: center; }
+    #msgInput { flex: 1; background: #2a3942; border: none; color: #e9edef; padding: 10px 14px; border-radius: 22px; font-size: 14px; outline: none; }
+    #sendBtn { background: #00a884; border: none; color: #0b141a; font-weight: 700; padding: 10px 16px; border-radius: 22px; cursor: pointer; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #111b21; border: 1px solid #2a3942; border-radius: 14px; width: 100%; max-width: 380px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .modal h2 { font-size: 15px; }
+    .modal input, .modal textarea { background: #202c33; border: 1px solid #2a3942; color: #fff; border-radius: 8px; padding: 9px 10px; font-size: 14px; width: 100%; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .btn-primary { background: #00a884; color: #0b141a; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-ghost { background: #2a3942; color: #e9edef; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-wrap">
+      <h1>Baravpada Community</h1>
+      <p>By villagers, for villagers • Anonymous (<span id="myTag"></span>)</p>
+    </div>
+    <div class="header-actions">
+      <button id="bellBtn" class="icon-btn" title="Turn on notifications">Alerts</button>
+      <button id="modBtn" class="icon-btn" title="Moderator panel">Mod</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-topic="all">All Chat</button>
+    <button class="tab" data-topic="general">General</button>
+    <button class="tab" data-topic="water_roads">Water &amp; Roads</button>
+    <button class="tab" data-topic="electricity">Electricity</button>
+    <button class="tab" data-topic="alerts">Alerts</button>
+  </nav>
+
+  <main id="chat"></main>
+
+  <footer>
+    <input id="msgInput" type="text" maxlength="1000" placeholder="Type anonymously..." autocomplete="off" />
+    <button id="sendBtn">Send</button>
+  </footer>
+
+  <!-- Moderator Modal -->
+  <div id="modModal" class="modal-bg">
+    <div class="modal">
+      <h2>Moderator Panel</h2>
+      <div id="pinStep">
+        <input id="pinInput" type="password" placeholder="Enter Moderator PIN" />
+        <div class="modal-actions" style="margin-top:8px;">
+          <button class="btn-ghost" onclick="closeMod()">Cancel</button>
+          <button class="btn-primary" onclick="unlockMod()">Unlock</button>
+        </div>
+      </div>
+      <div id="alertStep" style="display:none; flex-direction:column; gap:8px;">
+        <p style="font-size:12px; color:#8696a0;">Unlocked. You can now delete messages or post a custom community alert.</p>
+        <input id="alertTitle" type="text" placeholder="Alert title (e.g. Water Supply Update)" />
+        <textarea id="alertBody" rows="3" placeholder="Type alert message for villagers..."></textarea>
+        <div class="modal-actions">
+          <button class="btn-ghost" onclick="closeMod()">Close</button>
+          <button class="btn-primary" onclick="postAlert()">Post Alert</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VAPID_PUBLIC_KEY = 'YOUR_VAPID_PUBLIC_KEY';
+
+    let myTag = localStorage.getItem('bp_tag');
+    if (!myTag) {
+      myTag = 'Villager #' + (Math.floor(Math.random() * 900) + 100);
+      localStorage.setItem('bp_tag', myTag);
+    }
+    document.getElementById('myTag').textContent = myTag;
+
+    let currentTopic = 'all';
+    let lastId = 0;
+    let modPin = '';
+    const chatEl = document.getElementById('chat');
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function renderMessage(m) {
+      if (document.getElementById('msg-' + m.id)) return;
+      const div = document.createElement('div');
+      div.id = 'msg-' + m.id;
+      const isMine = m.sender_tag === myTag && !m.is_alert;
+      div.className = 'msg' + (m.is_alert ? ' alert' : isMine ? ' mine' : '');
+
+      const time = m.created_at
+        ? new Date(m.created_at + 'Z').toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        : '';
+      const delHtml = modPin ? `<button class="del-btn" onclick="deleteMsg(${m.id})">Delete</button>` : '';
+      const titleHtml = m.is_alert ? `<div class="msg-title">${escapeHtml(m.title || 'Community Alert')}</div>` : '';
+
+      div.innerHTML = `
+        <div class="msg-meta">
+          <span>${escapeHtml(m.sender_tag)} • ${escapeHtml(m.topic.replace('_', ' '))}</span>
+          <span>${time}${delHtml}</span>
+        </div>
+        ${titleHtml}
+        <div class="msg-text">${escapeHtml(m.content)}</div>
+      `;
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    async function loadMessages(reset = false) {
+      if (reset) {
+        lastId = 0;
+        chatEl.innerHTML = '';
+      }
+      try {
+        const res = await fetch(`/api/messages?since=${lastId}&topic=${currentTopic}`);
+        const data = await res.json();
+        (data.messages || []).forEach((m) => {
+          renderMessage(m);
+          if (m.id > lastId) lastId = m.id;
+        });
+      } catch {}
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('msgInput');
+      const content = input.value.trim();
+      if (!content) return;
+      input.value = '';
+      const topicToSend = currentTopic === 'all' ? 'general' : currentTopic;
+      await fetch('/api/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sender_tag: myTag, topic: topicToSend, content })
+      });
+      loadMessages();
+    }
+
+    async function deleteMsg(id) {
+      const res = await fetch(`/api/messages?id=${id}`, {
+        method: 'DELETE',
+        headers: { 'x-mod-pin': modPin }
+      });
+      if (res.ok) document.getElementById('msg-' + id)?.remove();
+    }
+
+    async function postAlert() {
+      const title = document.getElementById('alertTitle').value.trim();
+      const content = document.getElementById('alertBody').value.trim();
+      if (!content) return;
+      const res = await fetch('/api/announce', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-mod-pin': modPin },
+        body: JSON.stringify({ title, content })
+      });
+      if (res.ok) {
+        document.getElementById('alertTitle').value = '';
+        document.getElementById('alertBody').value = '';
+        closeMod();
+        loadMessages();
+      } else {
+        alert('Wrong PIN or failed to post alert.');
+      }
+    }
+
+    document.getElementById('sendBtn').onclick = sendMessage;
+    document.getElementById('msgInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTopic = btn.dataset.topic;
+        loadMessages(true);
+      };
+    });
+
+    // Moderator Modal
+    document.getElementById('modBtn').onclick = () => document.getElementById('modModal').classList.add('open');
+    function closeMod() { document.getElementById('modModal').classList.remove('open'); }
+    function unlockMod() {
+      modPin = document.getElementById('pinInput').value.trim();
+      if (!modPin) return;
+      document.getElementById('pinStep').style.display = 'none';
+      document.getElementById('alertStep').style.display = 'flex';
+      loadMessages(true);
+    }
+
+    // Web Push Subscription
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const raw = atob(base64);
+      return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
+    }
+
+    document.getElementById('bellBtn').onclick = async () => {
+      if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+        return alert('Notifications are not supported on this browser.');
+      }
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') return alert('Please allow notifications in browser settings.');
+
+      const reg = await navigator.serviceWorker.ready;
+      if (VAPID_PUBLIC_KEY === 'YOUR_VAPID_PUBLIC_KEY') {
+        document.getElementById('bellBtn').classList.add('active');
+        return alert('Alerts enabled in browser. Add your VAPID public key to enable background push.');
+      }
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+      await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(sub)
+      });
+      document.getElementById('bellBtn').classList.add('active');
+    };
+
+    loadMessages(true);
+    setInterval(() => loadMessages(false), 3000);
+  </script>
+</body>
+</html>
