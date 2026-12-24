@@ -2,989 +2,900 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#008069" id="metaTheme" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f6b4f" id="metaTheme" />
   <link rel="manifest" href="/manifest.json" />
-  <title>Baravpada Community</title>
+  <title>Baravpada — Village Community &amp; Stories</title>
   <style>
-    /* =====================================================================
-       COLOR SYSTEM & THEME VARIABLES (Edit these to tweak the look & feel)
-       ===================================================================== */
     :root {
-      /* Brand / Accent */
-      --wa-teal: #008069;
-      --wa-teal-dark: #006a57;
-      --wa-accent: #00a884;
+      --brand: #059669;
+      --brand-dark: #047857;
+      --brand-glow: rgba(5, 150, 105, 0.35);
+      --brand-soft: rgba(5, 150, 105, 0.1);
       --wa-green: #25d366;
-      --wa-tick: #53bdeb;
-
-      /* Surfaces */
-      --bg-app: #eae6df;
-      --bg-sidebar: #ffffff;
-      --bg-header: #f0f2f5;
-      --bg-chat-header: #f0f2f5;
-      --bg-composer: #f0f2f5;
-      --bg-input: #ffffff;
-      --bg-search: #f0f2f5;
-      --bg-hover: #f5f6f6;
-      --bg-active: #f0f2f5;
-      --bg-pill: #f0f2f5;
-      --bg-pill-active: #d9fdd3;
-      --bg-modal: #ffffff;
-      --bg-modal-overlay: rgba(11, 20, 26, 0.55);
-
-      /* Message Bubbles */
-      --bg-bubble-out: #d9fdd3;
-      --bg-bubble-in: #ffffff;
-      --bg-alert: #fef3c7;
-      --border-alert: #f59e0b;
-      --text-alert-title: #92400e;
-      --bg-date-pill: rgba(255, 255, 255, 0.92);
-
-      /* Wallpaper */
-      --bg-wallpaper: #efeae2;
-      --wallpaper-pattern: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23999082' stroke-width='1.2' stroke-opacity='0.14'%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Cpath d='M60 15c6 0 10 4 10 9s-4 9-10 9l-5 4 1-5c-3-2-6-5-6-8 0-5 4-9 10-9z'/%3E%3Cpath d='M95 25l5-5 5 5-5 5z'/%3E%3Cpath d='M18 68l8-4 4 8-8 4z'/%3E%3Ccircle cx='65' cy='65' r='5'/%3E%3Cpath d='M92 68c4-6 12-6 16 0'/%3E%3Cpath d='M25 98l6 6M31 98l-6 6'/%3E%3Crect x='60' y='92' width='12' height='10' rx='2'/%3E%3Cpath d='M96 98h14'/%3E%3C/g%3E%3C/svg%3E");
-
-      /* Borders */
-      --border-subtle: #e9edef;
-      --border-input: #d1d7db;
-
-      /* Text */
-      --text-primary: #111b21;
-      --text-secondary: #667781;
-      --text-meta: #667781;
-      --text-pill-active: #008069;
-      --text-on-accent: #ffffff;
-      --text-danger: #dc2626;
-      --bubble-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
-
-      /* Scrollbars */
-      --scrollbar-thumb: rgba(11, 20, 26, 0.2);
-
-      /* Sender name colors for anonymous villagers */
-      --sender-1: #008069;
-      --sender-2: #0284c7;
-      --sender-3: #9333ea;
-      --sender-4: #d97706;
-      --sender-5: #e11d48;
-
-      /* Chat font size (adjustable in Settings) */
-      --msg-font-size: 16px;
+      --gold: #f59e0b;
+      --bg: #f8faf9;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f3;
+      --text: #0f1f18;
+      --muted: #556b60;
+      --border: rgba(15, 31, 24, 0.09);
+      --shadow: 0 12px 34px rgba(10, 40, 26, 0.07);
+      --shadow-lg: 0 24px 60px rgba(10, 40, 26, 0.14);
+      --radius: 20px;
     }
 
     [data-theme="dark"] {
-      --wa-teal: #00a884;
-      --wa-teal-dark: #008069;
-      --wa-accent: #00a884;
-      --wa-green: #25d366;
-      --wa-tick: #53bdeb;
-
-      --bg-app: #0c1317;
-      --bg-sidebar: #111b21;
-      --bg-header: #202c33;
-      --bg-chat-header: #202c33;
-      --bg-composer: #202c33;
-      --bg-input: #2a3942;
-      --bg-search: #202c33;
-      --bg-hover: #202c33;
-      --bg-active: #2a3942;
-      --bg-pill: #202c33;
-      --bg-pill-active: #0a332c;
-      --bg-modal: #233138;
-      --bg-modal-overlay: rgba(11, 20, 26, 0.78);
-
-      --bg-bubble-out: #005c4b;
-      --bg-bubble-in: #202c33;
-      --bg-alert: #33270d;
-      --border-alert: #f59e0b;
-      --text-alert-title: #fbbf24;
-      --bg-date-pill: rgba(24, 34, 41, 0.92);
-
-      --bg-wallpaper: #0b141a;
-      --wallpaper-pattern: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e9edef' stroke-width='1.1' stroke-opacity='0.05'%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Cpath d='M60 15c6 0 10 4 10 9s-4 9-10 9l-5 4 1-5c-3-2-6-5-6-8 0-5 4-9 10-9z'/%3E%3Cpath d='M95 25l5-5 5 5-5 5z'/%3E%3Cpath d='M18 68l8-4 4 8-8 4z'/%3E%3Ccircle cx='65' cy='65' r='5'/%3E%3Cpath d='M92 68c4-6 12-6 16 0'/%3E%3Cpath d='M25 98l6 6M31 98l-6 6'/%3E%3Crect x='60' y='92' width='12' height='10' rx='2'/%3E%3Cpath d='M96 98h14'/%3E%3C/g%3E%3C/svg%3E");
-
-      --border-subtle: #222d34;
-      --border-input: #2a3942;
-
-      --text-primary: #e9edef;
-      --text-secondary: #8696a0;
-      --text-meta: #8696a0;
-      --text-pill-active: #00a884;
-      --text-on-accent: #111b21;
-      --text-danger: #f87171;
-      --bubble-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.28);
-
-      --scrollbar-thumb: rgba(255, 255, 255, 0.16);
-
-      --sender-1: #00d2a0;
-      --sender-2: #53bdeb;
-      --sender-3: #c084fc;
-      --sender-4: #fbbf24;
-      --sender-5: #fb7185;
+      --brand: #10b981;
+      --brand-dark: #059669;
+      --brand-glow: rgba(16, 185, 129, 0.32);
+      --brand-soft: rgba(16, 185, 129, 0.14);
+      --bg: #07100c;
+      --surface: #0e1a14;
+      --surface-alt: #14241c;
+      --text: #ecfdf5;
+      --muted: #8ea89a;
+      --border: rgba(255, 255, 255, 0.09);
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 26px 70px rgba(0, 0, 0, 0.65);
     }
 
-    /* =====================================================================
-       BASE & RESET
-       ===================================================================== */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-app);
-      color: var(--text-primary);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
 
-    button, input, textarea {
-      font-family: inherit;
-      color: inherit;
+    /* Tactile click motion */
+    button:active, .btn-lg:active, .place-card:active { transform: scale(0.97); }
+
+    /* ---------------- SCROLL REVEAL ---------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(.22,1,.36,1), transform 0.6s cubic-bezier(.22,1,.36,1);
     }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Custom slim scrollbars */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
-
-    /* =====================================================================
-       APP SHELL (Desktop split view / Mobile single view)
-       ===================================================================== */
-    .app {
-      display: flex;
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background: var(--bg-sidebar);
+    /* ---------------- NAVBAR ---------------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px) saturate(150%);
+      background: color-mix(in srgb, var(--surface) 78%, transparent);
+      border-bottom: 1px solid var(--border);
     }
-
-    /* ---------------- LEFT SIDEBAR ---------------- */
-    .sidebar {
-      width: 34%;
-      min-width: 300px;
-      max-width: 420px;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg-sidebar);
-      border-right: 1px solid var(--border-subtle);
-      flex-shrink: 0;
-      z-index: 2;
-    }
-
-    .sidebar-header {
-      height: 60px;
-      padding: 10px 14px;
-      background: var(--bg-header);
-      border-bottom: 1px solid var(--border-subtle);
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
+      gap: 14px;
     }
-
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.025em;
     }
-
-    .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 16px;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--brand), #34d399);
       color: #fff;
-      background: var(--wa-teal);
-      flex-shrink: 0;
-      user-select: none;
-    }
-
-    .avatar.sm { width: 38px; height: 38px; font-size: 15px; }
-    .avatar.lg { width: 46px; height: 46px; font-size: 18px; }
-    .avatar.av-all { background: #008069; }
-    .avatar.av-general { background: #0284c7; }
-    .avatar.av-water { background: #0891b2; }
-    .avatar.av-electric { background: #d97706; }
-    .avatar.av-alerts { background: #dc2626; }
-
-    .brand-text {
-      min-width: 0;
-    }
-    .brand-text h1 {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-text p {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
       display: grid;
       place-items: center;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      font-size: 17px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px var(--brand-glow);
     }
-    .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .icon-btn.active { background: var(--bg-pill-active); color: var(--text-pill-active); }
-    .icon-btn svg { width: 20px; height: 20px; }
-
-    /* Search box */
-    .search-wrap {
-      padding: 8px 12px 6px;
-      background: var(--bg-sidebar);
-      flex-shrink: 0;
-    }
-    .search-box {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: var(--bg-search);
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { transition: color 0.18s; }
+    .nav-links a:hover { color: var(--brand); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
       border-radius: 999px;
-      padding: 7px 14px;
-      color: var(--text-secondary);
-    }
-    .search-box svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .search-box input {
-      border: none;
-      outline: none;
-      background: transparent;
-      width: 100%;
-      font-size: 13.5px;
-      color: var(--text-primary);
-    }
-    .search-box input::placeholder { color: var(--text-secondary); }
-
-    /* Filter pills */
-    .filter-pills {
-      display: flex;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      padding: 4px 12px 10px;
-      border-bottom: 1px solid var(--border-subtle);
-      overflow-x: auto;
-      flex-shrink: 0;
+      transition: all 0.18s ease;
     }
-    .filter-pills::-webkit-scrollbar { height: 0; }
-    .filter-pill {
-      border: none;
-      background: var(--bg-pill);
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s, color 0.15s;
+    .pill-btn:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
+    .pill-btn.primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px var(--brand-glow);
     }
-    .filter-pill:hover { opacity: 0.9; }
-    .filter-pill.active {
-      background: var(--bg-pill-active);
-      color: var(--text-pill-active);
-      font-weight: 600;
-    }
+    .pill-btn.primary:hover { filter: brightness(1.06); color: #fff; }
 
-    /* Chat list */
-    .chat-list {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .chat-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 14px;
-      border: none;
-      border-bottom: 1px solid var(--border-subtle);
-      background: transparent;
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.12s;
-    }
-    .chat-row:hover { background: var(--bg-hover); }
-    .chat-row.active { background: var(--bg-active); }
-
-    .chat-row-body {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .chat-row-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .chat-row-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .chat-row-time {
-      font-size: 11px;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-    .chat-row-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sidebar-footer {
-      padding: 9px 14px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    /* ---------------- RIGHT CHAT PANE ---------------- */
-    .chat-pane {
-      flex: 1;
-      min-width: 0;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg-wallpaper);
-      background-image: var(--wallpaper-pattern);
-      background-size: 180px 180px;
+    /* ---------------- MODERN ANIMATED HERO ---------------- */
+    .hero {
       position: relative;
-    }
-
-    .chat-header {
-      height: 60px;
-      padding: 8px 14px;
-      background: var(--bg-chat-header);
-      border-bottom: 1px solid var(--border-subtle);
+      min-height: 580px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-      z-index: 2;
-    }
-
-    .chat-header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .back-btn {
-      display: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .back-btn:hover { background: var(--bg-hover); }
-    .back-btn svg { width: 22px; height: 22px; }
-
-    .chat-header-info { min-width: 0; }
-    .chat-header-info h2 {
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.25;
-      white-space: nowrap;
+      color: #ffffff;
       overflow: hidden;
-      text-overflow: ellipsis;
+      background:
+        linear-gradient(135deg, rgba(4, 34, 24, 0.88), rgba(5, 86, 59, 0.72)),
+        var(--hero-bg, radial-gradient(circle at 75% 25%, #10b981 0%, #064e3b 48%, #021a13 100%));
+      background-size: cover;
+      background-position: center;
+      cursor: default;
     }
-    .chat-header-info p {
-      font-size: 12px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .hero.has-photo { cursor: zoom-in; }
 
-    /* Messages feed */
-    #chat {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 5% 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .date-divider {
-      align-self: center;
-      margin: 10px 0 8px;
-      padding: 5px 12px;
-      border-radius: 8px;
-      background: var(--bg-date-pill);
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      font-weight: 500;
-      box-shadow: var(--bubble-shadow);
-      user-select: none;
-    }
-
-    .empty-state {
-      margin: auto;
-      text-align: center;
-      background: var(--bg-date-pill);
-      color: var(--text-secondary);
-      padding: 14px 18px;
-      border-radius: 12px;
-      max-width: 320px;
-      font-size: 13px;
-      line-height: 1.45;
-      box-shadow: var(--bubble-shadow);
-    }
-
-    /* Message bubbles */
-    .msg {
-      position: relative;
-      max-width: 72%;
-      min-width: 90px;
-      padding: 6px 9px 6px 10px;
-      border-radius: 8px;
-      background: var(--bg-bubble-in);
-      color: var(--text-primary);
-      align-self: flex-start;
-      word-wrap: break-word;
-      overflow-wrap: anywhere;
-      box-shadow: var(--bubble-shadow);
-    }
-    .msg.grouped { margin-top: 1px; }
-    .msg.group-start { margin-top: 8px; border-top-left-radius: 0; }
-    .msg.group-start::before {
-      content: "";
+    /* Animated glowing orbs */
+    .orb {
       position: absolute;
-      top: 0;
-      left: -8px;
-      border-width: 0 8px 10px 0;
-      border-style: solid;
-      border-color: transparent var(--bg-bubble-in) transparent transparent;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      pointer-events: none;
+      animation: floatOrb 10s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 380px; height: 380px; background: #34d399; top: -80px; right: -40px; }
+    .orb-2 { width: 300px; height: 300px; background: #fbbf24; bottom: -90px; left: 8%; animation-delay: -4s; opacity: 0.25; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(30px, -25px) scale(1.12); }
     }
 
-    .msg.mine {
-      background: var(--bg-bubble-out);
-      align-self: flex-end;
-    }
-    .msg.mine.group-start {
-      border-top-left-radius: 8px;
-      border-top-right-radius: 0;
-    }
-    .msg.mine.group-start::before {
-      left: auto;
-      right: -8px;
-      border-width: 0 0 10px 8px;
-      border-color: transparent transparent transparent var(--bg-bubble-out);
-    }
-
-    .msg.alert {
-      align-self: center;
-      max-width: 88%;
-      width: auto;
-      margin: 10px 0;
-      padding: 10px 14px;
-      background: var(--bg-alert);
-      border: 1px solid var(--border-alert);
-      border-radius: 10px;
-    }
-    .msg.alert::before { display: none; }
-
-    .msg-sender {
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 2px;
-      display: flex;
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 76px 22px 96px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
       align-items: center;
-      gap: 6px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+      animation: pulseDot 1.8s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5.6vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: clamp(16px, 2vw, 19.5px);
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-lg {
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.18s;
+    }
+    .btn-lg:hover { transform: translateY(-2px); }
+    .btn-wa {
+      background: var(--wa-green);
+      color: #052e16;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+    .hero-card h3 {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #a7f3d0;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+    .hero-notice {
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .hero-notice:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-notice strong { display: block; font-size: 15px; margin-bottom: 2px; }
+    .hero-notice span { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
+
+    /* ---------------- FLOATING STATS ---------------- */
+    .stats-wrap {
+      max-width: 1200px;
+      margin: -42px auto 0;
+      padding: 0 22px;
+      position: relative;
+      z-index: 3;
+    }
+    .stats-grid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+    }
+    .stat {
+      padding: 24px 18px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      transition: background 0.18s;
+    }
+    .stat:hover { background: var(--surface-alt); }
+    .stat:last-child { border-right: none; }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -0.02em;
+    }
+    .stat span { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* ---------------- SECTIONS ---------------- */
+    section.block {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 76px 22px 12px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
       flex-wrap: wrap;
     }
-    .msg-topic-badge {
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--bg-header);
-      padding: 1px 6px;
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3.4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .section-head p { color: var(--muted); font-size: 15px; max-width: 520px; }
+
+    /* ---------------- UPDATES CARDS ---------------- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--brand);
+      box-shadow: var(--shadow-lg);
+    }
+    .tag {
+      align-self: flex-start;
+      padding: 5px 12px;
       border-radius: 999px;
-      text-transform: capitalize;
-    }
-
-    .msg-title {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--text-alert-title);
-      margin-bottom: 3px;
+      background: var(--brand-soft);
+      color: var(--brand);
     }
+    .tag.gold { background: rgba(245, 158, 11, 0.14); color: var(--gold); }
+    .card h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+    .card p { font-size: 14.5px; color: var(--muted); flex: 1; }
+    .card-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
 
-    .msg-text {
-      font-size: var(--msg-font-size);
-      line-height: 1.42;
-      white-space: pre-wrap;
+    /* ---------------- KEY PLACES GALLERY (CLICK TO EXPAND) ---------------- */
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 0.24s cubic-bezier(.22,1,.36,1), box-shadow 0.24s ease;
     }
+    .place-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .place-img-wrap {
+      height: 220px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    .place-img {
+      height: 100%;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.55s cubic-bezier(.22,1,.36,1);
+    }
+    .place-card:hover .place-img { transform: scale(1.08); }
+    .place-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.58), transparent 55%);
+      color: #fff;
+    }
+    .place-badge {
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.48);
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .zoom-hint {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      display: grid; place-items: center;
+      font-size: 14px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .place-card:hover .zoom-hint { opacity: 1; transform: scale(1); }
+    .place-body { padding: 18px 20px 20px; }
+    .place-body h3 { font-size: 17.5px; font-weight: 700; margin-bottom: 5px; }
+    .place-body p { font-size: 14px; color: var(--muted); }
 
-    /* Settings & Mod helper classes */
-    .setting-row { display: flex; flex-direction: column; gap: 6px; }
-    .setting-label { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
-    .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .seg-btn {
-      flex: 1;
-      min-width: 68px;
-      background: var(--bg-pill);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 13px;
-      cursor: pointer;
+    /* ---------------- FULLSCREEN LIGHTBOX ---------------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 12, 8, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
-    .seg-btn.active {
-      background: var(--bg-pill-active);
-      color: var(--text-pill-active);
-      border-color: var(--wa-accent);
-      font-weight: 600;
+    .lightbox.open { display: flex; opacity: 1; }
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: zoomIn 0.28s cubic-bezier(.22,1,.36,1);
     }
-    .btn-danger {
-      background: #dc2626;
-      color: #ffffff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
-    .btn-danger:hover { background: #b91c1c; }
-
-    .msg-footer {
+    .lightbox-media {
+      width: 100%;
+      max-height: 70dvh;
+      min-height: 280px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 4px;
-      margin-top: 2px;
-      font-size: 10.5px;
-      color: var(--text-meta);
-      font-variant-numeric: tabular-nums;
-      float: right;
-      margin-left: 10px;
+      justify-content: center;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
     }
-    .ticks {
-      display: inline-flex;
-      color: var(--wa-tick);
-      line-height: 1;
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 70dvh;
+      object-fit: contain;
+      display: block;
     }
-    .ticks svg { width: 14px; height: 14px; }
-
-    .del-btn {
-      background: none;
-      border: none;
-      color: var(--text-danger);
-      cursor: pointer;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 0 4px 0 6px;
+    .lightbox-caption {
+      text-align: center;
+      color: #fff;
+      max-width: 680px;
     }
-    .del-btn:hover { text-decoration: underline; }
-
-    /* ---------------- BOTTOM COMPOSER ---------------- */
-    footer.composer {
-      background: var(--bg-composer);
-      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      flex-shrink: 0;
-      z-index: 2;
-    }
-
-    .composer-pill {
-      flex: 1;
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      background: var(--bg-input);
-      border-radius: 24px;
-      padding: 6px 12px;
-      min-height: 44px;
-      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
-    }
-
-    .composer-icon {
-      width: 30px;
-      height: 30px;
-      border: none;
-      border-radius: 50%;
-      background: transparent;
-      color: var(--text-secondary);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .composer-icon:hover { color: var(--text-primary); }
-    .composer-icon svg { width: 20px; height: 20px; }
-
-    #msgInput {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--text-primary);
-      font-size: 14.5px;
-      line-height: 1.4;
-      max-height: 112px;
-      min-height: 22px;
-      resize: none;
-      padding: 4px 2px;
-      overflow-y: auto;
-    }
-    #msgInput::placeholder { color: var(--text-secondary); }
-
-    #sendBtn {
+    .lightbox-caption h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .lightbox-caption p { font-size: 14px; color: rgba(255, 255, 255, 0.78); }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 22px;
       width: 44px;
       height: 44px;
       border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* ---------------- FOOTER ---------------- */
+    footer.site-footer {
+      margin-top: 84px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 22px 24px;
+      position: relative;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .dev-credit {
+      position: fixed;
+      left: 12px;
+      bottom: 8px;
+      z-index: 35;
+      font-size: 10px;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      opacity: 0.65;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ---------------- FLOATING WHATSAPP CHAT (UNCHANGED) ---------------- */
+    .chat-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
       border: none;
-      background: var(--wa-accent);
-      color: #ffffff;
+      background: var(--wa-green);
+      color: #052e16;
       display: grid;
       place-items: center;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.15s, transform 0.1s;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+      transition: transform 0.16s, box-shadow 0.16s;
     }
-    #sendBtn:hover { background: var(--wa-teal-dark); }
-    #sendBtn:active { transform: scale(0.95); }
-    #sendBtn svg { width: 20px; height: 20px; margin-left: 2px; }
+    .chat-fab:hover { transform: scale(1.08); }
+    .chat-fab svg { width: 30px; height: 30px; }
+    .chat-fab-label {
+      position: fixed;
+      right: 94px;
+      bottom: 34px;
+      z-index: 59;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .chat-drawer {
+      position: fixed;
+      right: 22px;
+      bottom: 96px;
+      z-index: 70;
+      width: 410px;
+      height: min(620px, calc(100dvh - 120px));
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+      background: var(--surface);
+      display: none;
+      flex-direction: column;
+    }
+    .chat-drawer.open { display: flex; }
+    .chat-drawer-bar {
+      height: 40px;
+      background: #008069;
+      color: #fff;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .chat-drawer-bar button {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chat-drawer iframe { flex: 1; width: 100%; border: none; background: #fff; }
 
-    /* ---------------- MODALS ---------------- */
+    /* ---------------- ADMIN CMS MODAL ---------------- */
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: var(--bg-modal-overlay);
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 30;
     }
     .modal-bg.open { display: flex; }
-
     .modal {
-      background: var(--bg-modal);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
       width: 100%;
-      max-width: 390px;
-      padding: 18px;
+      max-width: 780px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      gap: 16px;
+      box-shadow: var(--shadow-lg);
+      animation: zoomIn 0.22s ease;
     }
-    .modal h2 { font-size: 16px; font-weight: 700; }
-    .modal input, .modal textarea {
-      background: var(--bg-input);
-      border: 1px solid var(--border-input);
-      color: var(--text-primary);
-      border-radius: 8px;
-      padding: 9px 11px;
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .admin-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .field input, .field textarea, .field select {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
       font-size: 14px;
-      width: 100%;
       outline: none;
     }
-    .modal input:focus, .modal textarea:focus { border-color: var(--wa-accent); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
-
-    .btn-primary {
-      background: var(--wa-accent);
-      color: #ffffff;
+    .field input:focus, .field textarea:focus { border-color: var(--brand); }
+    .admin-list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      background: var(--surface-alt);
+    }
+    .btn-sm-danger {
+      background: #dc2626;
+      color: #fff;
       border: none;
-      padding: 8px 16px;
+      padding: 6px 10px;
       border-radius: 8px;
+      font-size: 12px;
       font-weight: 600;
-      font-size: 13.5px;
       cursor: pointer;
     }
-    .btn-primary:hover { background: var(--wa-teal-dark); }
-    .btn-ghost {
-      background: var(--bg-pill);
-      color: var(--text-primary);
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* =====================================================================
-       MOBILE (< 900px): Single-view navigation
-       ===================================================================== */
-    @media (max-width: 899px) {
-      .sidebar {
-        width: 100%;
-        min-width: 0;
-        max-width: none;
-        border-right: none;
-      }
-      .chat-pane {
-        display: none;
-        width: 100%;
-      }
-      .app.show-chat .sidebar { display: none; }
-      .app.show-chat .chat-pane { display: flex; }
-      .back-btn { display: grid; }
-      #chat { padding: 12px 12px 14px; }
-      .msg { max-width: 85%; }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; padding: 52px 20px 76px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-bottom: 1px solid var(--border); }
+      .chat-drawer { inset: 0; width: 100%; height: 100dvh; border-radius: 0; }
+      .chat-fab-label { display: none; }
+      .row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="app show-chat" id="appShell">
-    <!-- ==================== LEFT SIDEBAR ==================== -->
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <div class="brand">
-          <div class="avatar av-all">BC</div>
-          <div class="brand-text">
-            <h1>Baravpada Community</h1>
-            <p>Anonymous • <span id="myTag"></span></p>
-          </div>
-        </div>
-        <div class="header-actions">
-          <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">B</span>
+        <span id="navBrand">Baravpada</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#updates" data-i18n="navUpdates">Updates</a>
+        <a href="#places" data-i18n="navPlaces">Key Places</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="pill-btn" id="langBtn">मराठी</button>
+        <button class="pill-btn" id="themeBtn" title="Toggle theme">🌙</button>
+        <button class="pill-btn primary" id="adminOpenBtn">⚙ Admin</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <header class="hero" id="home" onclick="handleHeroClick(event)">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><span class="dot"></span><span id="heroBadge">Made by villagers, for Baravpada &amp; visitors</span></div>
+        <h1 id="heroTitle">Welcome to Baravpada</h1>
+        <p class="lead" id="heroTagline">A community-built space to explore our village, share stories, discover key places, stay updated, and chat anonymously.</p>
+        <div class="hero-cta">
+          <button class="btn-lg btn-wa" onclick="event.stopPropagation(); toggleChat(true)">
+            <span>💬</span>
+            <span data-i18n="ctaChat">Open Anonymous Chat</span>
           </button>
-          <button id="themeBtn" class="icon-btn" title="Toggle light / dark theme" aria-label="Toggle theme">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <button id="bellBtn" class="icon-btn" title="Turn on notifications" aria-label="Alerts">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          </button>
-          <button id="modBtn" class="icon-btn" title="Moderator panel" aria-label="Moderator panel">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </button>
+          <a href="#places" class="btn-lg btn-glass" onclick="event.stopPropagation();" data-i18n="ctaPlaces">Explore Key Places</a>
         </div>
       </div>
 
-      <div class="search-wrap">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="searchInput" type="text" placeholder="Search or start new chat" autocomplete="off" />
-        </div>
+      <div class="hero-card" onclick="event.stopPropagation();">
+        <h3 data-i18n="latestAlerts">Latest Around the Village</h3>
+        <div id="heroHighlights"></div>
       </div>
+    </div>
+  </header>
 
-      <div class="filter-pills" id="filterPills">
-        <button class="filter-pill active" data-filter="all">All</button>
-        <button class="filter-pill" data-filter="unread">Unread</button>
-      </div>
-
-      <nav class="chat-list" id="tabs">
-        <button class="chat-row active" data-topic="general">
-          <div class="avatar lg av-general">G</div>
-          <div class="chat-row-body">
-            <div class="chat-row-top">
-              <span class="chat-row-title">General</span>
-              <span class="chat-row-time" id="time-general">Live</span>
-            </div>
-            <div class="chat-row-sub" id="sub-general">Daily village talk &amp; help</div>
-          </div>
-        </button>
-
-        <button class="chat-row" data-topic="water_roads">
-          <div class="avatar lg av-water">W</div>
-          <div class="chat-row-body">
-            <div class="chat-row-top">
-              <span class="chat-row-title">Water &amp; Roads</span>
-              <span class="chat-row-time" id="time-water_roads"></span>
-            </div>
-            <div class="chat-row-sub" id="sub-water_roads">Water supply, taps &amp; road updates</div>
-          </div>
-        </button>
-
-        <button class="chat-row" data-topic="electricity">
-          <div class="avatar lg av-electric">E</div>
-          <div class="chat-row-body">
-            <div class="chat-row-top">
-              <span class="chat-row-title">Electricity</span>
-              <span class="chat-row-time" id="time-electricity"></span>
-            </div>
-            <div class="chat-row-sub" id="sub-electricity">Power cuts &amp; streetlight reports</div>
-          </div>
-        </button>
-
-        <button class="chat-row" data-topic="alerts">
-          <div class="avatar lg av-alerts">!</div>
-          <div class="chat-row-body">
-            <div class="chat-row-top">
-              <span class="chat-row-title">Alerts</span>
-              <span class="chat-row-time" id="time-alerts"></span>
-            </div>
-            <div class="chat-row-sub" id="sub-alerts">Official moderator announcements</div>
-          </div>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        By villagers, for villagers • Anonymous posting
-      </div>
-    </aside>
-
-    <!-- ==================== RIGHT CHAT PANE ==================== -->
-    <section class="chat-pane">
-      <header class="chat-header">
-        <div class="chat-header-left">
-          <button id="backBtn" class="back-btn" title="Back to chats" aria-label="Back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          </button>
-          <div class="avatar sm av-general" id="activeAvatar">G</div>
-          <div class="chat-header-info">
-            <h2 id="activeTitle">General</h2>
-            <p id="activeSub">Daily village talk &amp; anonymous help</p>
-          </div>
-        </div>
-        <div class="header-actions">
-          <button id="settingsBtnChat" class="icon-btn" title="Settings" aria-label="Settings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </button>
-          <button id="themeBtnChat" class="icon-btn" title="Toggle light / dark theme" aria-label="Toggle theme">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <button id="bellBtnChat" class="icon-btn" title="Turn on notifications" aria-label="Alerts">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          </button>
-          <button id="modBtnChat" class="icon-btn" title="Moderator panel" aria-label="Moderator panel">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
-          </button>
-        </div>
-      </header>
-
-      <main id="chat"></main>
-
-      <footer class="composer">
-        <div class="composer-pill">
-          <button class="composer-icon" type="button" title="Emoji (coming soon)" aria-label="Emoji" onclick="document.getElementById('msgInput').focus()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-          </button>
-          <textarea id="msgInput" rows="1" maxlength="1000" placeholder="Type a message anonymously..." autocomplete="off"></textarea>
-          <button class="composer-icon" type="button" title="Attach (text-only room)" aria-label="Attach" onclick="document.getElementById('msgInput').focus()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-          </button>
-        </div>
-        <button id="sendBtn" type="button" title="Send message" aria-label="Send">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-        </button>
-      </footer>
-    </section>
+  <!-- ==================== STATS ==================== -->
+  <div class="stats-wrap reveal">
+    <div class="stats-grid" id="statsGrid"></div>
   </div>
 
-  <!-- Settings Modal -->
-  <div id="settingsModal" class="modal-bg">
-    <div class="modal">
-      <h2 id="setTitle">Settings</h2>
-
-      <div class="setting-row">
-        <span class="setting-label" id="setLangLabel">Language / भाषा</span>
-        <div class="seg-group">
-          <button type="button" class="seg-btn" data-lang="en">English</button>
-          <button type="button" class="seg-btn" data-lang="mr">मराठी</button>
-        </div>
+  <!-- ==================== UPDATES ==================== -->
+  <section class="block reveal" id="updates">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" data-i18n="updEyebrow">Community Board</div>
+        <h2 data-i18n="updTitle">Stories &amp; Updates</h2>
       </div>
+      <p data-i18n="updSub">Everyday happenings, water &amp; power notes, events, and updates shared by villagers.</p>
+    </div>
+    <div class="cards-grid" id="updatesGrid"></div>
+  </section>
 
-      <div class="setting-row">
-        <span class="setting-label" id="setFontLabel">Chat Font Size / अक्षर आकार</span>
-        <div class="seg-group">
-          <button type="button" class="seg-btn" data-size="14">S</button>
-          <button type="button" class="seg-btn" data-size="16">M</button>
-          <button type="button" class="seg-btn" data-size="18">L</button>
-          <button type="button" class="seg-btn" data-size="20">XL</button>
-        </div>
+  <!-- ==================== KEY PLACES ==================== -->
+  <section class="block reveal" id="places">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" data-i18n="plcEyebrow">Gallery</div>
+        <h2 data-i18n="plcTitle">Key Places of Baravpada</h2>
       </div>
+      <p data-i18n="plcSub">Tap any card to view it fullscreen. Upload real village photos anytime from the Admin panel.</p>
+    </div>
+    <div class="cards-grid" id="placesGrid"></div>
+  </section>
 
-      <div class="setting-row">
-        <span class="setting-label" id="setThemeLabel">Theme / थीम</span>
-        <div class="seg-group">
-          <button type="button" class="seg-btn" data-theme-opt="light" id="themeLightBtn">Light</button>
-          <button type="button" class="seg-btn" data-theme-opt="dark" id="themeDarkBtn">Dark</button>
-        </div>
-      </div>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <strong id="footerTitle">Baravpada</strong>
+      <span id="footerTag">Made by villagers, for villagers &amp; visitors. Use the green chat button anytime to talk anonymously.</span>
+    </div>
+  </footer>
 
-      <div class="modal-actions">
-        <button class="btn-primary" id="setCloseBtn" onclick="closeSettings()">Done</button>
+  <!-- Tiny bottom-left developer credit -->
+  <div class="dev-credit" id="devCredit">dev-Hemraj raut</div>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close fullscreen">✕</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
       </div>
     </div>
   </div>
 
-  <!-- Moderator Modal -->
-  <div id="modModal" class="modal-bg">
-    <div class="modal">
-      <h2 id="modModalTitle">Moderator Panel</h2>
-      <div id="pinStep">
-        <input id="pinInput" type="password" placeholder="Enter Moderator PIN" />
-        <div class="modal-actions" style="margin-top:10px;">
-          <button class="btn-ghost" onclick="closeMod()" id="modCancelBtn">Cancel</button>
-          <button class="btn-primary" onclick="unlockMod()" id="modUnlockBtn">Unlock</button>
-        </div>
+  <!-- ==================== FLOATING WHATSAPP CHAT (UNCHANGED) ==================== -->
+  <button class="chat-fab-label" id="chatFabLabel" onclick="toggleChat(true)" data-i18n="fabLabel">Anonymous Chat</button>
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()" title="Open Baravpada Anonymous Chat" aria-label="Open Chat">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.13c-.24.67-1.4 1.28-1.94 1.36-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.37z"/>
+    </svg>
+  </button>
+
+  <div class="chat-drawer" id="chatDrawer">
+    <div class="chat-drawer-bar">
+      <span>💬 Baravpada Anonymous Chat</span>
+      <div style="display:flex; gap:6px;">
+        <button onclick="window.open('/chat.html','_blank')" title="Open full screen">Full</button>
+        <button onclick="toggleChat(false)">✕</button>
       </div>
-      <div id="alertStep" style="display:none; flex-direction:column; gap:10px;">
-        <p id="modStatusText" style="font-size:12.5px; color:var(--text-secondary);">Unlocked. You can delete any message, clear a room, or post an official alert.</p>
-        <input id="alertTitle" type="text" placeholder="Alert title (e.g. Water Supply Update)" />
-        <textarea id="alertBody" rows="3" placeholder="Type alert message for villagers..."></textarea>
-        <div class="modal-actions" style="justify-content:space-between; flex-wrap:wrap;">
-          <div style="display:flex; gap:6px;">
-            <button class="btn-danger" type="button" onclick="clearCurrentRoom()" id="modClearBtn">Clear Room</button>
-            <button class="btn-ghost" type="button" onclick="lockMod()" id="modLockBtn">Lock</button>
+    </div>
+    <iframe id="chatFrame" src="about:blank" title="Baravpada Community Chat"></iframe>
+  </div>
+
+  <!-- ==================== ADMIN CMS MODAL ==================== -->
+  <div class="modal-bg" id="adminModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>⚙ Site Admin Control Center</h2>
+        <button class="pill-btn" onclick="closeAdmin()">✕ Close</button>
+      </div>
+
+      <div id="adminPinStep">
+        <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">Enter Admin PIN (default: <strong>1234</strong>) to customize everything on this site without editing code.</p>
+        <div class="field">
+          <label>Admin PIN</label>
+          <input type="password" id="adminPinInput" placeholder="Enter PIN" />
+        </div>
+        <button class="pill-btn primary" onclick="unlockAdmin()">Unlock Admin</button>
+      </div>
+
+      <div id="adminBody" style="display:none; flex-direction:column; gap:14px;">
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-atab="hero">Branding &amp; Hero</button>
+          <button class="admin-tab" data-atab="stats">Stats</button>
+          <button class="admin-tab" data-atab="updates">Updates</button>
+          <button class="admin-tab" data-atab="places">Key Places</button>
+          <button class="admin-tab" data-atab="security">Security &amp; Backup</button>
+        </div>
+
+        <!-- Tab: Branding & Hero -->
+        <div id="atab-hero" class="atab-pane">
+          <div class="row-2">
+            <div class="field"><label>Brand / Village Name</label><input id="edBrand" /></div>
+            <div class="field"><label>Accent Color</label><input type="color" id="edAccent" style="height:40px;padding:3px;" /></div>
           </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-ghost" onclick="closeMod()" id="modCloseBtn">Close</button>
-            <button class="btn-primary" onclick="postAlert()" id="modPostBtn">Post Alert</button>
+          <div class="field"><label>Hero Badge Text</label><input id="edBadge" /></div>
+          <div class="field"><label>Hero Headline</label><input id="edHeroTitle" /></div>
+          <div class="field"><label>Hero Subtitle</label><textarea id="edHeroTagline" rows="2"></textarea></div>
+          <div class="field"><label>Footer Message</label><input id="edFooter" /></div>
+          <div class="field"><label>Hero Background Image URL (optional)</label><input id="edHeroImgUrl" placeholder="https://..." /></div>
+          <div class="field"><label>OR Upload Village Photo</label><input type="file" id="edHeroImgFile" accept="image/*" /></div>
+          <button class="pill-btn primary" onclick="saveHero()">Save Branding &amp; Hero</button>
+        </div>
+
+        <!-- Tab: Stats -->
+        <div id="atab-stats" class="atab-pane" style="display:none;">
+          <div id="adminStatsInputs"></div>
+          <button class="pill-btn primary" onclick="saveStats()">Save Stats</button>
+        </div>
+
+        <!-- Tab: Updates -->
+        <div id="atab-updates" class="atab-pane" style="display:none;">
+          <div class="row-2">
+            <div class="field"><label>Title</label><input id="newUpdTitle" placeholder="e.g. Morning Water Timing" /></div>
+            <div class="field"><label>Tag</label><select id="newUpdTag"><option>Water</option><option>Electricity</option><option>Event</option><option>Story</option><option>Notice</option></select></div>
+          </div>
+          <div class="field"><label>Description</label><textarea id="newUpdText" rows="2" placeholder="Write update for villagers &amp; visitors..."></textarea></div>
+          <button class="pill-btn primary" onclick="addUpdate()" style="margin-bottom:14px;">+ Add Update</button>
+          <div id="adminUpdatesList"></div>
+        </div>
+
+        <!-- Tab: Places -->
+        <div id="atab-places" class="atab-pane" style="display:none;">
+          <div class="row-2">
+            <div class="field"><label>Place Name</label><input id="newPlaceName" placeholder="e.g. Village Lake" /></div>
+            <div class="field"><label>Category</label><input id="newPlaceCat" placeholder="e.g. Nature / Landmark" /></div>
+          </div>
+          <div class="field"><label>Description</label><textarea id="newPlaceDesc" rows="2" placeholder="Short story about this place..."></textarea></div>
+          <div class="field"><label>Photo URL (optional)</label><input id="newPlaceUrl" placeholder="https://..." /></div>
+          <div class="field"><label>OR Upload Photo</label><input type="file" id="newPlaceFile" accept="image/*" /></div>
+          <button class="pill-btn primary" onclick="addPlace()" style="margin-bottom:14px;">+ Add Place</button>
+          <div id="adminPlacesList"></div>
+        </div>
+
+        <!-- Tab: Security & Backup -->
+        <div id="atab-security" class="atab-pane" style="display:none;">
+          <div class="row-2">
+            <div class="field"><label>New Admin PIN</label><input type="password" id="newPinInput" placeholder="Min 4 characters" /></div>
+            <div class="field" style="justify-content:flex-end;"><button class="pill-btn primary" onclick="changeAdminPin()">Update PIN</button></div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="pill-btn primary" onclick="exportData()">⬇ Export JSON</button>
+            <label class="pill-btn" style="cursor:pointer;">⬆ Import JSON<input type="file" id="importJsonFile" accept=".json" style="display:none;" onchange="importData(event)"></label>
+            <button class="pill-btn" onclick="resetData()">↺ Reset Defaults</button>
           </div>
         </div>
       </div>
@@ -992,522 +903,373 @@
   </div>
 
   <script>
-    const VAPID_PUBLIC_KEY = 'BMGGAXkkSd-5grTWbPmTEebcNH3-pkfXxD9Xq1_6YkFKCm1bqYJc4mBeqc_H-mUhvyCIoGAvb4he-BnEfEacDas';
+    const STORAGE_KEY = 'bp_site_data_v2';
+    const PIN_KEY = 'bp_admin_pin';
+    const getAdminPin = () => localStorage.getItem(PIN_KEY) || '1234';
 
-    // Theme persistence (Light mode default)
-    const htmlEl = document.documentElement;
-    const savedTheme = localStorage.getItem('bp_theme') || 'light';
-    function applyTheme(theme) {
-      htmlEl.setAttribute('data-theme', theme);
-      localStorage.setItem('bp_theme', theme);
-      const meta = document.getElementById('metaTheme');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#111b21' : '#008069');
-      document.querySelectorAll('[data-theme-opt]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.themeOpt === theme);
-      });
-    }
-    applyTheme(savedTheme);
-    function toggleTheme() {
-      applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    }
-    document.getElementById('themeBtn').onclick = toggleTheme;
-    document.getElementById('themeBtnChat').onclick = toggleTheme;
+    const DEFAULT_DATA = {
+      brand: 'Baravpada',
+      accent: '#059669',
+      badge: 'Made by villagers, for Baravpada & visitors',
+      heroTitle: 'Welcome to Baravpada',
+      heroTagline: 'A community-built space to explore our village, share stories, discover key places, stay updated, and chat anonymously.',
+      footerTag: 'Made by villagers, for villagers & visitors. Use the green chat button anytime to talk anonymously.',
+      heroBg: '',
+      stats: [
+        { value: '24×7', label: 'Anonymous Chat' },
+        { value: '4', label: 'Chat Rooms' },
+        { value: '100%', label: 'Community Made' },
+        { value: 'Live', label: 'Village Updates' }
+      ],
+      updates: [
+        { id: 1, tag: 'Water', title: 'Morning Water Supply Schedule', text: 'Regular water supply runs daily from 6:30 AM to 8:30 AM. Please close taps after filling.', date: 'Today' },
+        { id: 2, tag: 'Electricity', title: 'Streetlight Update', text: 'Noticed a dark streetlight near the main road? Share it in the Electricity chat room so everyone knows.', date: 'Updated' },
+        { id: 3, tag: 'Event', title: 'Sunday Cleanliness Meetup', text: 'Neighbors are meeting this Sunday morning to keep Baravpada clean, green, and welcoming for visitors.', date: 'This Week' }
+      ],
+      places: [
+        { id: 1, name: 'Village Main Chowk', category: 'Landmark', desc: 'The heart of Baravpada where neighbors meet, share stories, and celebrate festivals.', bg: 'linear-gradient(135deg,#059669,#34d399)' },
+        { id: 2, name: 'Village Temple', category: 'Heritage', desc: 'A peaceful spiritual spot hosting annual yatras and community gatherings.', bg: 'linear-gradient(135deg,#b45309,#fbbf24)' },
+        { id: 3, name: 'Water Tank & Well', category: 'Village Life', desc: 'A familiar sight serving daily water needs across every lane of Baravpada.', bg: 'linear-gradient(135deg,#0284c7,#38bdf8)' },
+        { id: 4, name: 'Village School', category: 'Education', desc: 'Where the next generation of Baravpada learns, plays, and grows together.', bg: 'linear-gradient(135deg,#4f46e5,#818cf8)' }
+      ]
+    };
 
-    // Language (English / Marathi)
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        return { ...structuredClone(DEFAULT_DATA), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+    function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+
+    let siteData = loadData();
+    let lang = localStorage.getItem('bp_lang') || 'en';
+
     const I18N = {
       en: {
-        appTitle: 'Baravpada Community',
-        anon: 'Anonymous',
-        searchPlaceholder: 'Search or start new chat',
-        filterAll: 'All',
-        filterUnread: 'Unread',
-        sidebarFooter: 'By villagers, for villagers • Anonymous posting',
-        inputPlaceholder: 'Type a message anonymously...',
-        emptyState: 'No messages here yet. Start the conversation anonymously below.',
-        today: 'Today',
-        yesterday: 'Yesterday',
-        del: 'Delete',
-        confirmDel: 'Delete this message?',
-        confirmClear: 'Clear ALL messages in this room?',
-        settings: 'Settings',
-        langLabel: 'Language / भाषा',
-        fontLabel: 'Chat Font Size / अक्षर आकार',
-        themeLabel: 'Theme / थीम',
-        light: 'Light',
-        dark: 'Dark',
-        done: 'Done',
-        modTitle: 'Moderator Panel',
-        pinPlaceholder: 'Enter Moderator PIN',
-        cancel: 'Cancel',
-        unlock: 'Unlock',
-        modStatus: 'Unlocked. You can delete any message, clear a room, or post an official alert.',
-        alertTitlePh: 'Alert title (e.g. Water Supply Update)',
-        alertBodyPh: 'Type alert message for villagers...',
-        clearRoom: 'Clear Room',
-        lock: 'Lock',
-        close: 'Close',
-        postAlert: 'Post Alert',
-        topics: {
-          general: { title: 'General', sub: 'Daily village talk & anonymous help' },
-          water_roads: { title: 'Water & Roads', sub: 'Water supply, taps & road updates' },
-          electricity: { title: 'Electricity', sub: 'Power cuts & streetlight reports' },
-          alerts: { title: 'Alerts', sub: 'Official moderator announcements' }
-        }
+        navHome: 'Home', navUpdates: 'Updates', navPlaces: 'Key Places',
+        ctaChat: 'Open Anonymous Chat', ctaPlaces: 'Explore Key Places',
+        latestAlerts: 'Latest Around the Village',
+        updEyebrow: 'Community Board', updTitle: 'Stories & Updates',
+        updSub: 'Everyday happenings, water & power notes, events, and updates shared by villagers.',
+        plcEyebrow: 'Gallery', plcTitle: 'Key Places of Baravpada',
+        plcSub: 'Tap any card to view it fullscreen. Upload real village photos anytime from the Admin panel.',
+        fabLabel: 'Anonymous Chat'
       },
       mr: {
-        appTitle: 'बरवपाडा कम्युनिटी',
-        anon: 'निनावी',
-        searchPlaceholder: 'चॅट शोधा...',
-        filterAll: 'सर्व',
-        filterUnread: 'न वाचलेले',
-        sidebarFooter: 'गावकऱ्यांसाठी, गावकऱ्यांकडून • निनावी संदेश',
-        inputPlaceholder: 'येथे संदेश लिहा...',
-        emptyState: 'येथे अजून कोणतेही संदेश नाहीत. खाली पहिला संदेश पाठवा.',
-        today: 'आज',
-        yesterday: 'काल',
-        del: 'हटवा',
-        confirmDel: 'हा संदेश हटवायचा का?',
-        confirmClear: 'या खोलीतील सर्व संदेश हटवायचे का?',
-        settings: 'सेटिंग्ज',
-        langLabel: 'भाषा / Language',
-        fontLabel: 'अक्षरांचा आकार / Font Size',
-        themeLabel: 'थीम / Theme',
-        light: 'लाईट',
-        dark: 'डार्क',
-        done: 'पूर्ण',
-        modTitle: 'मॉडरेटर पॅनेल',
-        pinPlaceholder: 'मॉडरेटर PIN टाका',
-        cancel: 'रद्द करा',
-        unlock: 'उघडा',
-        modStatus: 'अनलॉक झाले. तुम्ही कोणताही संदेश हटवू शकता, खोली साफ करू शकता किंवा सूचना टाकू शकता.',
-        alertTitlePh: 'सूचनेचे शीर्षक (उदा. पाणी पुरवठा)',
-        alertBodyPh: 'गावकऱ्यांसाठी सूचना लिहा...',
-        clearRoom: 'खोली साफ करा',
-        lock: 'लॉक करा',
-        close: 'बंद करा',
-        postAlert: 'सूचना पाठवा',
-        topics: {
-          general: { title: 'सामान्य गप्पा', sub: 'दररोजच्या गावातील गप्पा व मदत' },
-          water_roads: { title: 'पाणी व रस्ते', sub: 'पाणी पुरवठा, नळ व रस्त्यांची माहिती' },
-          electricity: { title: 'वीज (लाईट)', sub: 'वीज पुरवठा व स्ट्रीट लाईट तक्रारी' },
-          alerts: { title: 'सूचना (Alerts)', sub: 'महत्त्वाच्या अधिकृत सूचना' }
-        }
+        navHome: 'मुख्यपृष्ठ', navUpdates: 'अपडेट्स', navPlaces: 'महत्त्वाची ठिकाणे',
+        ctaChat: 'निनावी चॅट उघडा', ctaPlaces: 'ठिकाणे पहा',
+        latestAlerts: 'गावातील ताज्या गोष्टी',
+        updEyebrow: 'कम्युनिटी बोर्ड', updTitle: 'बातम्या व अपडेट्स',
+        updSub: 'गावातील दैनंदिन घडामोडी, पाणी-वीज माहिती आणि कार्यक्रमांचे अपडेट्स.',
+        plcEyebrow: 'गॅलरी', plcTitle: 'बरवपाड्याची महत्त्वाची ठिकाणे',
+        plcSub: 'कोणताही फोटो पूर्ण स्क्रीनवर पाहण्यासाठी क्लिक करा. अ‍ॅडमिनमधून खरे फोटो जोडा.',
+        fabLabel: 'निनावी चॅट'
       }
     };
 
-    let currentLang = localStorage.getItem('bp_lang') || 'en';
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     }
 
-    // Font size persistence (default 16px — bigger & easier to read)
-    const savedFontSize = localStorage.getItem('bp_font_size') || '16';
-    function applyFontSize(size) {
-      document.documentElement.style.setProperty('--msg-font-size', size + 'px');
-      localStorage.setItem('bp_font_size', size);
-      document.querySelectorAll('[data-size]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.size === String(size));
+    function renderPortal() {
+      document.documentElement.style.setProperty('--brand', siteData.accent || '#059669');
+      document.getElementById('navBrand').textContent = siteData.brand;
+      document.getElementById('footerTitle').textContent = siteData.brand;
+      document.getElementById('footerTag').textContent = siteData.footerTag;
+      document.getElementById('heroBadge').textContent = siteData.badge;
+      document.getElementById('heroTitle').textContent = siteData.heroTitle;
+      document.getElementById('heroTagline').textContent = siteData.heroTagline;
+
+      const heroEl = document.getElementById('home');
+      if (siteData.heroBg) {
+        heroEl.style.setProperty('--hero-bg', `url("${siteData.heroBg}")`);
+        heroEl.classList.add('has-photo');
+      } else {
+        heroEl.style.removeProperty('--hero-bg');
+        heroEl.classList.remove('has-photo');
+      }
+
+      document.getElementById('heroHighlights').innerHTML = siteData.updates.slice(0, 3).map((u) => `
+        <div class="hero-notice"><strong>${esc(u.title)}</strong><span>${esc(u.text)}</span></div>
+      `).join('');
+
+      document.getElementById('statsGrid').innerHTML = siteData.stats.map((s) => `
+        <div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>
+      `).join('');
+
+      document.getElementById('updatesGrid').innerHTML = siteData.updates.map((u) => `
+        <article class="card">
+          <span class="tag ${u.tag === 'Electricity' || u.tag === 'Event' ? 'gold' : ''}">${esc(u.tag)}</span>
+          <h3>${esc(u.title)}</h3>
+          <p>${esc(u.text)}</p>
+          <div class="card-meta">${esc(u.date || 'Recent')}</div>
+        </article>
+      `).join('');
+
+      document.getElementById('placesGrid').innerHTML = siteData.places.map((p, i) => {
+        const bgStyle = p.img
+          ? `background-image:url('${p.img.replace(/'/g, "\\'")}')`
+          : `background:${p.bg || 'linear-gradient(135deg,#059669,#34d399)'}`;
+        return `
+          <article class="place-card" onclick="openPlaceLightbox(${i})">
+            <div class="place-img-wrap">
+              <div class="place-img" style="${bgStyle}"></div>
+              <div class="place-overlay">
+                <span class="place-badge">${esc(p.category)}</span>
+                <span class="zoom-hint">⤢</span>
+              </div>
+            </div>
+            <div class="place-body">
+              <h3>${esc(p.name)}</h3>
+              <p>${esc(p.desc)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
       });
-    }
-    applyFontSize(savedFontSize);
-
-    function applyLang(lang) {
-      currentLang = lang === 'mr' ? 'mr' : 'en';
-      localStorage.setItem('bp_lang', currentLang);
-      htmlEl.setAttribute('lang', currentLang);
-      document.querySelectorAll('[data-lang]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.lang === currentLang);
-      });
-
-      const d = I18N[currentLang];
-      document.querySelector('.brand-text h1').textContent = d.appTitle;
-      document.querySelector('.brand-text p').innerHTML = `${d.anon} • <span id="myTag">${escapeHtml(myTag)}</span>`;
-      document.getElementById('searchInput').placeholder = d.searchPlaceholder;
-      document.querySelector('[data-filter="all"]').textContent = d.filterAll;
-      document.querySelector('[data-filter="unread"]').textContent = d.filterUnread;
-      document.querySelector('.sidebar-footer').textContent = d.sidebarFooter;
-      document.getElementById('msgInput').placeholder = d.inputPlaceholder;
-
-      // Settings modal
-      document.getElementById('setTitle').textContent = d.settings;
-      document.getElementById('setLangLabel').textContent = d.langLabel;
-      document.getElementById('setFontLabel').textContent = d.fontLabel;
-      document.getElementById('setThemeLabel').textContent = d.themeLabel;
-      document.getElementById('themeLightBtn').textContent = d.light;
-      document.getElementById('themeDarkBtn').textContent = d.dark;
-      document.getElementById('setCloseBtn').textContent = d.done;
-
-      // Mod modal
-      document.getElementById('modModalTitle').textContent = d.modTitle;
-      document.getElementById('pinInput').placeholder = d.pinPlaceholder;
-      document.getElementById('modCancelBtn').textContent = d.cancel;
-      document.getElementById('modUnlockBtn').textContent = d.unlock;
-      document.getElementById('modStatusText').textContent = d.modStatus;
-      document.getElementById('alertTitle').placeholder = d.alertTitlePh;
-      document.getElementById('alertBody').placeholder = d.alertBodyPh;
-      document.getElementById('modClearBtn').textContent = d.clearRoom;
-      document.getElementById('modLockBtn').textContent = d.lock;
-      document.getElementById('modCloseBtn').textContent = d.close;
-      document.getElementById('modPostBtn').textContent = d.postAlert;
-
-      // Room list labels
-      Object.keys(d.topics).forEach((k) => {
-        const row = document.querySelector(`.chat-row[data-topic="${k}"]`);
-        if (row) {
-          row.querySelector('.chat-row-title').textContent = d.topics[k].title;
-          row.querySelector('.chat-row-sub').textContent = d.topics[k].sub;
-        }
-      });
-
-      const activeMeta = d.topics[currentTopic] || d.topics.general;
-      document.getElementById('activeTitle').textContent = activeMeta.title;
-      document.getElementById('activeSub').textContent = activeMeta.sub;
+      document.getElementById('langBtn').textContent = lang === 'en' ? 'मराठी' : 'English';
     }
 
-    // Settings modal controls
-    function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
-    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
-    document.getElementById('settingsBtn').onclick = openSettings;
-    document.getElementById('settingsBtnChat').onclick = openSettings;
-    document.querySelectorAll('[data-lang]').forEach((b) => {
-      b.onclick = () => { applyLang(b.dataset.lang); loadMessages(true); };
-    });
-    document.querySelectorAll('[data-size]').forEach((b) => {
-      b.onclick = () => applyFontSize(b.dataset.size);
-    });
-    document.querySelectorAll('[data-theme-opt]').forEach((b) => {
-      b.onclick = () => applyTheme(b.dataset.themeOpt);
-    });
-
-    // Anonymous villager tag (unchanged)
-    let myTag = localStorage.getItem('bp_tag');
-    if (!myTag) {
-      myTag = 'Villager #' + (Math.floor(Math.random() * 900) + 100);
-      localStorage.setItem('bp_tag', myTag);
+    // Fullscreen Lightbox
+    function openLightbox({ img, bg, title, desc }) {
+      const media = document.getElementById('lightboxMedia');
+      media.innerHTML = '';
+      if (img) {
+        media.style.background = 'transparent';
+        const imageEl = document.createElement('img');
+        imageEl.src = img;
+        imageEl.alt = title || 'Baravpada photo';
+        media.appendChild(imageEl);
+      } else {
+        media.style.background = bg || 'linear-gradient(135deg,#059669,#34d399)';
+      }
+      document.getElementById('lightboxTitle').textContent = title || '';
+      document.getElementById('lightboxDesc').textContent = desc || '';
+      document.getElementById('lightbox').classList.add('open');
     }
-    document.getElementById('myTag').textContent = myTag;
+    function openPlaceLightbox(i) {
+      const p = siteData.places[i];
+      if (!p) return;
+      openLightbox({ img: p.img, bg: p.bg, title: p.name, desc: p.desc });
+    }
+    function handleHeroClick() {
+      if (siteData.heroBg) {
+        openLightbox({ img: siteData.heroBg, title: siteData.heroTitle, desc: siteData.heroTagline });
+      }
+    }
+    function closeLightbox(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+        closeAdmin();
+      }
+    });
 
-    let currentTopic = 'general';
-    let lastId = 0;
-    let modPin = '';
-    let lastSenderKey = null;
-    let lastDateLabel = null;
-    const chatEl = document.getElementById('chat');
-    const appShell = document.getElementById('appShell');
+    // Scroll reveal animation
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    const TOPIC_META = {
-      general: { title: 'General', sub: 'Daily village talk & anonymous help', avatar: 'G', cls: 'av-general' },
-      water_roads: { title: 'Water & Roads', sub: 'Water supply, taps & road updates', avatar: 'W', cls: 'av-water' },
-      electricity: { title: 'Electricity', sub: 'Power cuts & streetlight reports', avatar: 'E', cls: 'av-electric' },
-      alerts: { title: 'Alerts', sub: 'Official moderator announcements', avatar: '!', cls: 'av-alerts' }
+    // Theme & Language
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('bp_theme', t);
+      document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+    applyTheme(localStorage.getItem('bp_theme') || 'light');
+    document.getElementById('themeBtn').onclick = () => {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    };
+    document.getElementById('langBtn').onclick = () => {
+      lang = lang === 'en' ? 'mr' : 'en';
+      localStorage.setItem('bp_lang', lang);
+      renderPortal();
     };
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    }
-
-    function senderColor(tag) {
-      let hash = 0;
-      for (let i = 0; i < tag.length; i++) hash = tag.charCodeAt(i) + ((hash << 5) - hash);
-      const idx = (Math.abs(hash) % 5) + 1;
-      return `var(--sender-${idx})`;
-    }
-
-    function getDateLabel(iso) {
-      if (!iso) return 'Today';
-      const d = new Date(iso + 'Z');
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const target = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-      const diffDays = Math.round((today - target) / 86400000);
-      if (diffDays === 0) return t('today');
-      if (diffDays === 1) return t('yesterday');
-      return d.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
-    }
-
-    function ensureEmptyState() {
-      if (!chatEl.querySelector('.msg')) {
-        if (!chatEl.querySelector('.empty-state')) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-state';
-          empty.textContent = t('emptyState');
-          chatEl.appendChild(empty);
-        }
-      } else {
-        chatEl.querySelector('.empty-state')?.remove();
+    // Floating WhatsApp Chat Drawer
+    let chatLoaded = false;
+    function toggleChat(force) {
+      const drawer = document.getElementById('chatDrawer');
+      const open = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+      drawer.classList.toggle('open', open);
+      if (open && !chatLoaded) {
+        document.getElementById('chatFrame').src = '/chat.html';
+        chatLoaded = true;
       }
     }
 
-    function renderMessage(m) {
-      if (document.getElementById('msg-' + m.id)) return;
-      chatEl.querySelector('.empty-state')?.remove();
-
-      // Date divider pill
-      const dateLabel = getDateLabel(m.created_at);
-      if (dateLabel !== lastDateLabel) {
-        const divider = document.createElement('div');
-        divider.className = 'date-divider';
-        divider.textContent = dateLabel;
-        chatEl.appendChild(divider);
-        lastDateLabel = dateLabel;
-        lastSenderKey = null;
-      }
-
-      const div = document.createElement('div');
-      div.id = 'msg-' + m.id;
-      const isMine = m.sender_tag === myTag && !m.is_alert;
-      const senderKey = m.is_alert ? '__alert__' : m.sender_tag + ':' + m.topic;
-      const isGroupStart = senderKey !== lastSenderKey;
-      lastSenderKey = m.is_alert ? null : senderKey;
-
-      div.className = 'msg' +
-        (m.is_alert ? ' alert' : isMine ? ' mine' : '') +
-        (isGroupStart ? ' group-start' : ' grouped');
-
-      const time = m.created_at
-        ? new Date(m.created_at + 'Z').toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        : '';
-      const canDelete = modPin || isMine;
-      const delHtml = canDelete ? `<button class="del-btn" onclick="deleteMsg(${m.id})">${t('del')}</button>` : '';
-      const titleHtml = m.is_alert ? `<div class="msg-title">${escapeHtml(m.title || 'Community Alert')}</div>` : '';
-      const senderHtml = (!isMine && !m.is_alert && isGroupStart)
-        ? `<div class="msg-sender" style="color:${senderColor(m.sender_tag)}">
-             <span>${escapeHtml(m.sender_tag)}</span>
-           </div>`
-        : '';
-      const ticksHtml = isMine
-        ? `<span class="ticks" title="Sent"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 9 6 13 13 5"/><polyline points="6 9 10 13 17 5"/></svg></span>`
-        : '';
-
-      div.innerHTML = `
-        ${senderHtml}
-        ${titleHtml}
-        <span class="msg-footer">${time}${ticksHtml}${delHtml}</span>
-        <div class="msg-text">${escapeHtml(m.content)}</div>
-      `;
-      chatEl.appendChild(div);
-      chatEl.scrollTop = chatEl.scrollHeight;
-
-      // Update sidebar preview
-      const subEl = document.getElementById('sub-' + m.topic);
-      const timeEl = document.getElementById('time-' + m.topic);
-      if (subEl) subEl.textContent = `${m.sender_tag}: ${m.content}`;
-      if (timeEl && time) timeEl.textContent = time;
-    }
-
-    async function loadMessages(reset = false) {
-      if (reset) {
-        lastId = 0;
-        lastSenderKey = null;
-        lastDateLabel = null;
-        chatEl.innerHTML = '';
-      }
-      try {
-        const res = await fetch(`/api/messages?since=${lastId}&topic=${currentTopic}`);
-        const data = await res.json();
-        (data.messages || []).forEach((m) => {
-          renderMessage(m);
-          if (m.id > lastId) lastId = m.id;
-        });
-        ensureEmptyState();
-      } catch {}
-    }
-
-    const msgInput = document.getElementById('msgInput');
-    function autoGrow() {
-      msgInput.style.height = 'auto';
-      msgInput.style.height = Math.min(msgInput.scrollHeight, 112) + 'px';
-    }
-    msgInput.addEventListener('input', autoGrow);
-
-    async function sendMessage() {
-      const content = msgInput.value.trim();
-      if (!content) return;
-      msgInput.value = '';
-      autoGrow();
-      const res = await fetch('/api/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sender_tag: myTag, topic: currentTopic, content })
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        if (err.code === 'PROFANITY') {
-          alert(currentLang === 'mr'
-            ? 'अश्लील किंवा शिवीगाळ असलेला संदेश परवानगी नाही. हा संदेश आपोआप हटवला गेला आहे.'
-            : 'Abusive or bad language is not allowed. Your message was automatically removed.');
-        } else if (err.error) {
-          alert(err.error);
-        }
-        return;
-      }
-      loadMessages();
-    }
-
-    async function deleteMsg(id) {
-      if (!confirm(t('confirmDel'))) return;
-      const headers = modPin ? { 'x-mod-pin': modPin } : { 'x-sender-tag': myTag };
-      const res = await fetch(`/api/messages?id=${id}`, {
-        method: 'DELETE',
-        headers
-      });
-      if (res.ok) {
-        document.getElementById('msg-' + id)?.remove();
-        ensureEmptyState();
-      }
-    }
-
-    async function clearCurrentRoom() {
-      if (!modPin) return;
-      if (!confirm(t('confirmClear'))) return;
-      const res = await fetch(`/api/messages?topic=${currentTopic}&clear=1`, {
-        method: 'DELETE',
-        headers: { 'x-mod-pin': modPin }
-      });
-      if (res.ok) {
-        closeMod();
-        loadMessages(true);
-      } else {
-        alert('Wrong PIN or failed to clear room.');
-      }
-    }
-
-    function lockMod() {
-      modPin = '';
-      document.getElementById('pinInput').value = '';
-      document.getElementById('alertStep').style.display = 'none';
-      document.getElementById('pinStep').style.display = 'block';
-      closeMod();
-      loadMessages(true);
-    }
-
-    async function postAlert() {
-      const title = document.getElementById('alertTitle').value.trim();
-      const content = document.getElementById('alertBody').value.trim();
-      if (!content) return;
-      const res = await fetch('/api/announce', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-mod-pin': modPin },
-        body: JSON.stringify({ title, content })
-      });
-      if (res.ok) {
-        document.getElementById('alertTitle').value = '';
-        document.getElementById('alertBody').value = '';
-        closeMod();
-        loadMessages();
-      } else {
-        alert('Wrong PIN or failed to post alert.');
-      }
-    }
-
-    document.getElementById('sendBtn').onclick = sendMessage;
-    msgInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage();
-      }
-    });
-
-    // Topic switching (preserves exact API behavior)
-    function selectTopic(topic, btn) {
-      document.querySelectorAll('.chat-row').forEach((b) => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      currentTopic = topic;
-      const meta = TOPIC_META[topic] || TOPIC_META.general;
-      document.getElementById('activeTitle').textContent = meta.title;
-      document.getElementById('activeSub').textContent = meta.sub;
-      const av = document.getElementById('activeAvatar');
-      av.textContent = meta.avatar;
-      av.className = 'avatar sm ' + meta.cls;
-      appShell.classList.add('show-chat');
-      loadMessages(true);
-    }
-
-    document.querySelectorAll('.chat-row').forEach((btn) => {
-      btn.onclick = () => selectTopic(btn.dataset.topic, btn);
-    });
-
-    // Mobile back button
-    document.getElementById('backBtn').onclick = () => {
-      appShell.classList.remove('show-chat');
+    // Admin Modal
+    document.getElementById('adminOpenBtn').onclick = () => {
+      document.getElementById('adminModal').classList.add('open');
     };
-
-    // Sidebar search filter
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      document.querySelectorAll('.chat-row').forEach((row) => {
-        const text = row.textContent.toLowerCase();
-        row.style.display = text.includes(q) ? 'flex' : 'none';
-      });
-    });
-
-    // Sidebar filter pills
-    document.querySelectorAll('.filter-pill').forEach((pill) => {
-      pill.onclick = () => {
-        document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
-        document.querySelectorAll('.chat-row').forEach((row) => {
-          row.style.display = 'flex';
-        });
+    function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
+    function unlockAdmin() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin !== getAdminPin()) return alert('Incorrect PIN.');
+      document.getElementById('adminPinStep').style.display = 'none';
+      document.getElementById('adminBody').style.display = 'flex';
+      populateAdmin();
+    }
+    document.querySelectorAll('.admin-tab').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.admin-tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.atab-pane').forEach((p) => p.style.display = 'none');
+        document.getElementById('atab-' + btn.dataset.atab).style.display = 'block';
       };
     });
 
-    // Moderator Modal
-    function openMod() { document.getElementById('modModal').classList.add('open'); }
-    document.getElementById('modBtn').onclick = openMod;
-    document.getElementById('modBtnChat').onclick = openMod;
-    function closeMod() { document.getElementById('modModal').classList.remove('open'); }
-    function unlockMod() {
-      modPin = document.getElementById('pinInput').value.trim();
-      if (!modPin) return;
-      document.getElementById('pinStep').style.display = 'none';
-      document.getElementById('alertStep').style.display = 'flex';
-      loadMessages(true);
-    }
-
-    // Web Push Subscription (unchanged)
-    function urlBase64ToUint8Array(base64String) {
-      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
-      const raw = atob(base64);
-      return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
-    }
-
-    async function enableAlerts() {
-      if (!('Notification' in window) || !('serviceWorker' in navigator)) {
-        return alert('Notifications are not supported on this browser.');
-      }
-      const perm = await Notification.requestPermission();
-      if (perm !== 'granted') return alert('Please allow notifications in browser settings.');
-
-      const reg = await navigator.serviceWorker.ready;
-      if (VAPID_PUBLIC_KEY === 'YOUR_VAPID_PUBLIC_KEY') {
-        document.getElementById('bellBtn').classList.add('active');
-        document.getElementById('bellBtnChat').classList.add('active');
-        return alert('Alerts enabled in browser. Add your VAPID public key to enable background push.');
-      }
-      const sub = await reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+    function fileToDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
       });
-      await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(sub)
-      });
-      document.getElementById('bellBtn').classList.add('active');
-      document.getElementById('bellBtnChat').classList.add('active');
     }
-    document.getElementById('bellBtn').onclick = enableAlerts;
-    document.getElementById('bellBtnChat').onclick = enableAlerts;
 
-    applyLang(currentLang);
-    loadMessages(true);
-    setInterval(() => loadMessages(false), 3000);
+    function populateAdmin() {
+      document.getElementById('edBrand').value = siteData.brand;
+      document.getElementById('edAccent').value = siteData.accent || '#059669';
+      document.getElementById('edBadge').value = siteData.badge;
+      document.getElementById('edHeroTitle').value = siteData.heroTitle;
+      document.getElementById('edHeroTagline').value = siteData.heroTagline;
+      document.getElementById('edFooter').value = siteData.footerTag;
+      document.getElementById('edHeroImgUrl').value = siteData.heroBg?.startsWith('http') ? siteData.heroBg : '';
+
+      document.getElementById('adminStatsInputs').innerHTML = siteData.stats.map((s, i) => `
+        <div class="row-2">
+          <div class="field"><label>Stat ${i + 1} Value</label><input id="stVal-${i}" value="${esc(s.value)}" /></div>
+          <div class="field"><label>Stat ${i + 1} Label</label><input id="stLbl-${i}" value="${esc(s.label)}" /></div>
+        </div>
+      `).join('');
+
+      document.getElementById('adminUpdatesList').innerHTML = siteData.updates.map((u, i) => `
+        <div class="admin-list-item">
+          <div><strong>${esc(u.title)}</strong><div style="font-size:12px;color:var(--muted)">${esc(u.tag)} • ${esc(u.text)}</div></div>
+          <button class="btn-sm-danger" onclick="delUpdate(${i})">Delete</button>
+        </div>
+      `).join('');
+
+      document.getElementById('adminPlacesList').innerHTML = siteData.places.map((p, i) => `
+        <div class="admin-list-item">
+          <div><strong>${esc(p.name)}</strong><div style="font-size:12px;color:var(--muted)">${esc(p.category)}</div></div>
+          <button class="btn-sm-danger" onclick="delPlace(${i})">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    async function saveHero() {
+      siteData.brand = document.getElementById('edBrand').value.trim() || siteData.brand;
+      siteData.accent = document.getElementById('edAccent').value || siteData.accent;
+      siteData.badge = document.getElementById('edBadge').value.trim() || siteData.badge;
+      siteData.heroTitle = document.getElementById('edHeroTitle').value.trim() || siteData.heroTitle;
+      siteData.heroTagline = document.getElementById('edHeroTagline').value.trim() || siteData.heroTagline;
+      siteData.footerTag = document.getElementById('edFooter').value.trim() || siteData.footerTag;
+      const file = document.getElementById('edHeroImgFile').files[0];
+      const url = document.getElementById('edHeroImgUrl').value.trim();
+      if (file) siteData.heroBg = await fileToDataUrl(file);
+      else if (url) siteData.heroBg = url;
+      saveData(siteData);
+      renderPortal();
+      alert('Saved!');
+    }
+
+    function saveStats() {
+      siteData.stats = siteData.stats.map((_, i) => ({
+        value: document.getElementById('stVal-' + i).value.trim() || '—',
+        label: document.getElementById('stLbl-' + i).value.trim() || ''
+      }));
+      saveData(siteData);
+      renderPortal();
+      alert('Stats updated!');
+    }
+
+    function addUpdate() {
+      const title = document.getElementById('newUpdTitle').value.trim();
+      const text = document.getElementById('newUpdText').value.trim();
+      const tag = document.getElementById('newUpdTag').value;
+      if (!title || !text) return;
+      siteData.updates.unshift({ id: Date.now(), tag, title, text, date: 'Just now' });
+      saveData(siteData);
+      document.getElementById('newUpdTitle').value = '';
+      document.getElementById('newUpdText').value = '';
+      renderPortal();
+      populateAdmin();
+    }
+    function delUpdate(i) { siteData.updates.splice(i, 1); saveData(siteData); renderPortal(); populateAdmin(); }
+
+    async function addPlace() {
+      const name = document.getElementById('newPlaceName').value.trim();
+      const category = document.getElementById('newPlaceCat').value.trim() || 'Landmark';
+      const desc = document.getElementById('newPlaceDesc').value.trim();
+      if (!name) return;
+      const file = document.getElementById('newPlaceFile').files[0];
+      const url = document.getElementById('newPlaceUrl').value.trim();
+      const img = file ? await fileToDataUrl(file) : url;
+      siteData.places.push({ id: Date.now(), name, category, desc, img, bg: 'linear-gradient(135deg,#059669,#34d399)' });
+      saveData(siteData);
+      document.getElementById('newPlaceName').value = '';
+      document.getElementById('newPlaceCat').value = '';
+      document.getElementById('newPlaceDesc').value = '';
+      document.getElementById('newPlaceUrl').value = '';
+      document.getElementById('newPlaceFile').value = '';
+      renderPortal();
+      populateAdmin();
+    }
+    function delPlace(i) { siteData.places.splice(i, 1); saveData(siteData); renderPortal(); populateAdmin(); }
+
+    function changeAdminPin() {
+      const np = document.getElementById('newPinInput').value.trim();
+      if (np.length < 4) return alert('PIN must be at least 4 characters.');
+      localStorage.setItem(PIN_KEY, np);
+      document.getElementById('newPinInput').value = '';
+      alert('Admin PIN updated!');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'baravpada-site-backup.json';
+      a.click();
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          siteData = { ...structuredClone(DEFAULT_DATA), ...JSON.parse(reader.result) };
+          saveData(siteData);
+          renderPortal();
+          populateAdmin();
+          alert('Backup imported!');
+        } catch { alert('Invalid JSON file.'); }
+      };
+      reader.readAsText(file);
+    }
+    function resetData() {
+      if (!confirm('Reset all site content to defaults?')) return;
+      siteData = structuredClone(DEFAULT_DATA);
+      saveData(siteData);
+      renderPortal();
+      populateAdmin();
+    }
+
+    renderPortal();
   </script>
 </body>
 </html>
