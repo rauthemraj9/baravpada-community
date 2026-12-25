@@ -113,7 +113,7 @@ export async function onRequestPost({ request, env }) {
 export async function onRequestDelete({ request, env }) {
   const pin = request.headers.get('x-mod-pin');
   const senderTag = request.headers.get('x-sender-tag');
-  const expectedPin = env.MOD_PIN || '1234';
+  const expectedPin = env.MOD_PIN || '7874';
   const isMod = pin && pin === expectedPin;
 
   const url = new URL(request.url);

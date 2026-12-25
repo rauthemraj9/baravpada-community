@@ -1,6 +1,6 @@
 export async function onRequestPost({ request, env }) {
   const pin = request.headers.get('x-mod-pin');
-  const expectedPin = env.MOD_PIN || '1234';
+  const expectedPin = env.MOD_PIN || '7874';
   if (pin !== expectedPin) {
     return Response.json({ error: 'Invalid Moderator PIN' }, { status: 401 });
   }
