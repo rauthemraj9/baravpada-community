@@ -824,9 +824,9 @@
       </div>
 
       <div id="adminPinStep">
-        <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">Enter Admin PIN (default: <strong>1234</strong>) to customize everything on this site without editing code.</p>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">Enter Admin / Moderator PIN to manage the site.</p>
         <div class="field">
-          <label>Admin PIN</label>
+          <label>Admin / Moderator PIN</label>
           <input type="password" id="adminPinInput" placeholder="Enter PIN" />
         </div>
         <button class="pill-btn primary" onclick="unlockAdmin()">Unlock Admin</button>
@@ -838,7 +838,7 @@
           <button class="admin-tab" data-atab="stats">Stats</button>
           <button class="admin-tab" data-atab="updates">Updates</button>
           <button class="admin-tab" data-atab="places">Key Places</button>
-          <button class="admin-tab" data-atab="security">Security &amp; Backup</button>
+          <button class="admin-tab" data-atab="security">Backup</button>
         </div>
 
         <!-- Tab: Branding & Hero -->
@@ -886,13 +886,9 @@
           <div id="adminPlacesList"></div>
         </div>
 
-        <!-- Tab: Security & Backup -->
+        <!-- Tab: Backup -->
         <div id="atab-security" class="atab-pane" style="display:none;">
-          <div class="row-2">
-            <div class="field"><label>New Admin PIN</label><input type="password" id="newPinInput" placeholder="Min 4 characters" /></div>
-            <div class="field" style="justify-content:flex-end;"><button class="pill-btn primary" onclick="changeAdminPin()">Update PIN</button></div>
-          </div>
-          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Export your site content as a JSON backup, import a saved backup, or reset to defaults.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button class="pill-btn primary" onclick="exportData()">⬇ Export JSON</button>
             <label class="pill-btn" style="cursor:pointer;">⬆ Import JSON<input type="file" id="importJsonFile" accept=".json" style="display:none;" onchange="importData(event)"></label>
@@ -905,8 +901,7 @@
 
   <script>
     const STORAGE_KEY = 'bp_site_data_v2';
-    const PIN_KEY = 'bp_admin_pin';
-    const getAdminPin = () => localStorage.getItem(PIN_KEY) || '1234';
+    const getAdminPin = () => '7874';
 
     const DEFAULT_DATA = {
       brand: 'Baravpada',
@@ -1231,14 +1226,6 @@
       populateAdmin();
     }
     function delPlace(i) { siteData.places.splice(i, 1); saveData(siteData); renderPortal(); populateAdmin(); }
-
-    function changeAdminPin() {
-      const np = document.getElementById('newPinInput').value.trim();
-      if (np.length < 4) return alert('PIN must be at least 4 characters.');
-      localStorage.setItem(PIN_KEY, np);
-      document.getElementById('newPinInput').value = '';
-      alert('Admin PIN updated!');
-    }
 
     function exportData() {
       const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
