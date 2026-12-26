@@ -886,6 +886,13 @@
 
         <!-- Tab: Backup -->
         <div id="atab-security" class="atab-pane" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--surface-alt); margin-bottom:14px;">
+            <div>
+              <strong style="font-size:14px;">AI Villager Chatter</strong>
+              <div style="font-size:12px; color:var(--muted);">Auto-replies casually like a real villager when enabled.</div>
+            </div>
+            <button class="pill-btn" id="aiToggleBtn" type="button" onclick="toggleAiChatter()">OFF</button>
+          </div>
           <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Export your site content as a JSON backup, import a saved backup, or reset to defaults.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button class="pill-btn primary" onclick="exportData()">⬇ Export JSON</button>
@@ -1220,6 +1227,22 @@
           <button class="btn-sm-danger" onclick="delPlace(${i})">Delete</button>
         </div>
       `).join('');
+
+      updateAiToggleBtn();
+    }
+
+    function updateAiToggleBtn() {
+      const btn = document.getElementById('aiToggleBtn');
+      if (!btn) return;
+      const on = !!siteData.aiEnabled;
+      btn.textContent = on ? 'ON' : 'OFF';
+      btn.classList.toggle('primary', on);
+    }
+
+    function toggleAiChatter() {
+      siteData.aiEnabled = !siteData.aiEnabled;
+      updateAiToggleBtn();
+      saveData(siteData);
     }
 
     async function saveHero() {

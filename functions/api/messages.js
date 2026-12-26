@@ -109,6 +109,52 @@ export async function onRequestGet({ request, env }) {
   }
 }
 
+async function maybeAiVillagerReply(env, topic, userMessage, userTag) {
+  if (!env?.AI) return null;
+  try {
+    // Respect Admin ON/OFF toggle stored in site_config
+    const cfgRow = await env.DB.prepare('SELECT data FROM site_config WHERE id = 1').first();
+    if (!cfgRow?.data) return null;
+    const cfg = JSON.parse(cfgRow.data);
+    if (!cfg.aiEnabled) return null;
+
+    // Skip alerts room so only moderator posts official alerts
+    if (topic === 'alerts') return null;
+
+    // Pick a natural villager tag different from sender
+    const num = Math.floor(Math.random() * 800) + 150;
+    const botTag = `Villager #${num}` === userTag ? `Villager #${num + 7}` : `Villager #${num}`;
+
+    const systemPrompt = `You are a friendly, real local villager from Baravpada village chatting casually in the village anonymous chat room.
+Rules:
+- Reply VERY briefly (1 short casual sentence, like WhatsApp chat).
+- NEVER say you are an AI, bot, assistant, or language model.
+- Match the user's language naturally (English, Marathi, or Hinglish).
+- Keep it warm, local, everyday, and natural.
+- Topic room: ${topic.replace('_', ' ')}.`;
+
+    const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userMessage }
+      ],
+      max_tokens: 60
+    });
+
+    const reply = String(aiRes?.response || '').trim().replace(/^["']|["']$/g, '').slice(0, 280);
+    if (!reply) return null;
+
+    await env.DB.prepare(
+      'INSERT INTO messages (sender_tag, topic, content, is_alert) VALUES (?, ?, ?, 0)'
+    )
+      .bind(botTag, topic, reply)
+      .run();
+    return reply;
+  } catch {
+    return null;
+  }
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env?.DB) return json({ error: 'D1 database binding (DB) missing.' }, 500);
   try {
@@ -134,6 +180,9 @@ export async function onRequestPost({ request, env }) {
     )
       .bind(senderTag, topic, content)
       .run();
+
+    // Auto-reply as a friendly villager when AI Chatter is turned ON in Admin
+    await maybeAiVillagerReply(env, topic, content, senderTag);
 
     return json({ ok: true, id: result.meta?.last_row_id });
   } catch (err) {
