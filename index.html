@@ -764,14 +764,12 @@
   <section class="block reveal" id="news">
     <div class="section-head">
       <div>
-        <div class="eyebrow">Daily Local Feed</div>
-        <h2>Peint (Peth) Taluka News</h2>
+        <div class="eyebrow">दररोजच्या स्थानिक बातम्या</div>
+        <h2>पेठ तालुका आणि परिसरातील ताज्या बातम्या</h2>
       </div>
-      <p>Auto-updated daily news related only to Peint (Peth) taluka and surrounding villages.</p>
+      <p>पेठ (Peint) तालुका, बारवपाडा परिसर आणि नाशिक शेतीविषयीच्या दररोजच्या महत्त्वाच्या ४ बातम्या.</p>
     </div>
-    <div class="cards-grid" id="newsGrid">
-      <article class="card"><p>Loading today's Peint (Peth) taluka news...</p></article>
-    </div>
+    <div class="cards-grid" id="newsGrid"></div>
   </section>
 
   <!-- ==================== KEY PLACES ==================== -->
@@ -796,6 +794,28 @@
 
   <!-- Tiny bottom-left developer credit -->
   <div class="dev-credit" id="devCredit">dev-Hemraj raut</div>
+
+  <!-- ==================== HEMRAJ DEVELOPER AI BUTTON & DRAWER ==================== -->
+  <button id="hemrajFab" onclick="toggleHemraj()" title="हेमराजशी वेबसाइट सुधारणांबद्दल बोला" style="position:fixed;left:18px;bottom:28px;z-index:60;border:none;border-radius:999px;padding:10px 15px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 26px rgba(15,23,42,0.35);">
+    <span style="font-size:17px;">👨‍💻</span>
+    <span>हेमराज</span>
+  </button>
+
+  <div id="hemrajDrawer" style="display:none;position:fixed;left:18px;bottom:82px;z-index:72;width:min(360px,calc(100vw - 36px));height:460px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-lg);flex-direction:column;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700;">
+      <span>👨‍💻 हेमराज • वेबसाइट सहाय्यक</span>
+      <button onclick="toggleHemraj(false)" style="background:rgba(255,255,255,0.18);border:none;color:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;">✕</button>
+    </div>
+    <div id="hemrajMessages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
+      <div style="background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;">
+        नमस्कार! मी हेमराज. बारवपाडाची ही वेबसाइट तुम्हाला कशी वाटली? यात कोणते नवीन फीचर किंवा बदल हवे आहेत, तुमचे मत नक्की सांगा!
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;padding:8px;border-top:1px solid var(--border);background:var(--surface-alt);">
+      <input id="hemrajInput" type="text" placeholder="तुमची सूचना किंवा मत लिहा..." style="flex:1;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 12px;font-size:13px;outline:none;" />
+      <button onclick="sendHemraj()" style="border:none;background:#1d4ed8;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;">पाठवा</button>
+    </div>
+  </div>
 
   <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
@@ -900,13 +920,6 @@
 
         <!-- Tab: Backup -->
         <div id="atab-security" class="atab-pane" style="display:none;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--surface-alt); margin-bottom:14px;">
-            <div>
-              <strong style="font-size:14px;">AI Villager Chatter</strong>
-              <div style="font-size:12px; color:var(--muted);">Replies naturally after 3s when enabled.</div>
-            </div>
-            <button class="pill-btn primary" id="aiToggleBtn" type="button" onclick="toggleAiChatter()">ON</button>
-          </div>
           <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Export your site content as a JSON backup, import a saved backup, or reset to defaults.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button class="pill-btn primary" onclick="exportData()">⬇ Export JSON</button>
@@ -1241,22 +1254,6 @@
           <button class="btn-sm-danger" onclick="delPlace(${i})">Delete</button>
         </div>
       `).join('');
-
-      updateAiToggleBtn();
-    }
-
-    function updateAiToggleBtn() {
-      const btn = document.getElementById('aiToggleBtn');
-      if (!btn) return;
-      const on = siteData.aiEnabled !== false;
-      btn.textContent = on ? 'ON' : 'OFF';
-      btn.classList.toggle('primary', on);
-    }
-
-    function toggleAiChatter() {
-      siteData.aiEnabled = siteData.aiEnabled === false;
-      updateAiToggleBtn();
-      saveData(siteData);
     }
 
     async function saveHero() {
@@ -1343,31 +1340,123 @@
       populateAdmin();
     }
 
+    // Hemraj Developer AI Helper (pure Marathi)
+    let hemrajHistory = [];
+    function toggleHemraj(force) {
+      const d = document.getElementById('hemrajDrawer');
+      const open = typeof force === 'boolean' ? force : d.style.display !== 'flex';
+      d.style.display = open ? 'flex' : 'none';
+    }
+    async function sendHemraj() {
+      const input = document.getElementById('hemrajInput');
+      const box = document.getElementById('hemrajMessages');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      const uDiv = document.createElement('div');
+      uDiv.style.cssText = 'background:var(--brand);color:#fff;padding:8px 12px;border-radius:12px;align-self:flex-end;max-width:88%;';
+      uDiv.textContent = text;
+      box.appendChild(uDiv);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await fetch('/api/hemraj', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: hemrajHistory })
+        });
+        const json = await res.json();
+        const reply = json.reply || 'धन्यवाद! वेबसाइट अधिक चांगली करण्यासाठी तुमची सूचना महत्त्वाची आहे.';
+        hemrajHistory.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
+        const bDiv = document.createElement('div');
+        bDiv.style.cssText = 'background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;';
+        bDiv.textContent = reply;
+        box.appendChild(bDiv);
+        box.scrollTop = box.scrollHeight;
+      } catch {}
+    }
+    document.getElementById('hemrajInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendHemraj();
+    });
+
+    // AI Marathi translation helper (caches in localStorage)
+    async function translateDynamicToMarathi() {
+      if (lang !== 'mr') return;
+      try {
+        const texts = [
+          siteData.brand, siteData.badge, siteData.heroTitle, siteData.heroTagline, siteData.footerTag,
+          ...siteData.updates.map((u) => u.title),
+          ...siteData.updates.map((u) => u.text),
+          ...siteData.places.map((p) => p.name),
+          ...siteData.places.map((p) => p.desc)
+        ];
+        const key = 'bp_mr_tr_' + texts.join('|').slice(0, 80);
+        let tr = null;
+        try { tr = JSON.parse(localStorage.getItem(key) || 'null'); } catch {}
+        if (!Array.isArray(tr) || tr.length !== texts.length) {
+          const res = await fetch('/api/translate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ texts })
+          });
+          if (!res.ok) return;
+          const json = await res.json();
+          tr = json.translations;
+          if (Array.isArray(tr) && tr.length === texts.length) {
+            localStorage.setItem(key, JSON.stringify(tr));
+          }
+        }
+        if (Array.isArray(tr) && tr.length === texts.length && lang === 'mr') {
+          let i = 0;
+          document.getElementById('navBrand').textContent = tr[i++];
+          document.getElementById('heroBadge').textContent = tr[i++];
+          document.getElementById('heroTitle').textContent = tr[i++];
+          document.getElementById('heroTagline').textContent = tr[i++];
+          document.getElementById('footerTag').textContent = tr[i++];
+          const updCards = document.querySelectorAll('#updatesGrid .card');
+          siteData.updates.forEach((_, idx) => {
+            if (updCards[idx]) updCards[idx].querySelector('h3').textContent = tr[i];
+            i++;
+          });
+          siteData.updates.forEach((_, idx) => {
+            if (updCards[idx]) updCards[idx].querySelector('p').textContent = tr[i];
+            i++;
+          });
+          const plcCards = document.querySelectorAll('#placesGrid .place-card');
+          siteData.places.forEach((_, idx) => {
+            if (plcCards[idx]) plcCards[idx].querySelector('h3').textContent = tr[i];
+            i++;
+          });
+          siteData.places.forEach((_, idx) => {
+            if (plcCards[idx]) plcCards[idx].querySelector('p').textContent = tr[i];
+            i++;
+          });
+        }
+      } catch {}
+    }
+
     async function loadTalukaNews() {
       const grid = document.getElementById('newsGrid');
       if (!grid) return;
       try {
         const res = await fetch('/api/news');
         const json = await res.json();
-        const items = json?.items || [];
-        if (!items.length) {
-          grid.innerHTML = '<article class="card"><p>No fresh Peint (Peth) taluka news right now. Check back tomorrow.</p></article>';
-          return;
+        const items = (json?.items || []).slice(0, 4);
+        if (items.length > 0) {
+          grid.innerHTML = items.map((n) => `
+            <article class="card">
+              <span class="tag">${esc(n.source || 'पेठ तालुका बातम्या')}</span>
+              <h3>${esc(n.title)}</h3>
+              <p style="font-size:13.5px;">${esc(n.summary || '')}</p>
+              <div class="card-meta">${esc(json.day || 'आज')}</div>
+            </article>
+          `).join('');
         }
-        grid.innerHTML = items.map((n) => `
-          <article class="card">
-            <span class="tag">${esc(n.source || 'Local News')}</span>
-            <h3>${esc(n.title)}</h3>
-            <div class="card-meta">${esc(n.pubDate ? new Date(n.pubDate).toLocaleDateString() : json.day || 'Today')}</div>
-            ${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener" class="pill-btn" style="align-self:flex-start;margin-top:4px;">Read more →</a>` : ''}
-          </article>
-        `).join('');
-      } catch {
-        grid.innerHTML = '<article class="card"><p>Unable to load news right now.</p></article>';
-      }
+      } catch {}
     }
 
     renderPortal();
+    translateDynamicToMarathi();
     syncFromServer();
     loadTalukaNews();
   </script>
