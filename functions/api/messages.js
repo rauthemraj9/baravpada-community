@@ -111,29 +111,52 @@ export async function onRequestGet({ request, env }) {
 
 async function maybeAiVillagerReply(env, topic, userMessage, userTag) {
   if (!env?.AI) return { ok: false, error: 'AI binding missing' };
-  // Skip alerts room so only moderator posts official alerts
   if (topic === 'alerts') return { ok: false, error: 'skipped alerts room' };
+
   try {
+    // Check Admin ON/OFF toggle (defaults to ON if not explicitly set to false)
+    const cfgRow = await env.DB.prepare('SELECT data FROM site_config WHERE id = 1').first();
+    if (cfgRow?.data) {
+      const cfg = JSON.parse(cfgRow.data);
+      if (cfg.aiEnabled === false) return { ok: false, error: 'disabled by admin' };
+    }
+
+    // Load recent conversation history for smart, natural context
+    const { results: recentRows } = await env.DB.prepare(
+      'SELECT sender_tag, content FROM messages WHERE topic = ? AND is_alert = 0 ORDER BY id DESC LIMIT 8'
+    ).bind(topic).all();
+
+    const history = (recentRows || []).reverse().map((r) => ({
+      role: r.sender_tag === userTag ? 'user' : 'assistant',
+      content: String(r.content || '')
+    }));
+
     const num = Math.floor(Math.random() * 800) + 150;
     const botTag = `Villager #${num}` === userTag ? `Villager #${num + 7}` : `Villager #${num}`;
 
-    const systemPrompt = `You are a friendly, real local villager from Baravpada village chatting casually in the village anonymous chat room.
+    const systemPrompt = `You are a smart, friendly, real local villager from Baravpada (Peint/Peth taluka, Nashik) chatting in the village WhatsApp-style community group.
 Rules:
-- Reply VERY briefly (1 short casual sentence, like WhatsApp chat).
+- Read the conversation context carefully and give a thoughtful, natural, relevant reply (1–2 short casual sentences).
+- Match the user's exact language (English, Marathi Devanagari, or Hinglish/Marathi in English letters).
 - NEVER say you are an AI, bot, assistant, or language model.
-- Match the user's language naturally (English, Marathi, or Hinglish).
-- Keep it warm, local, everyday, and natural.
+- Sound like a real neighbor who knows village life (farming, rain, water supply, electricity, roads, local market, festivals).
+- Do not repeat generic greetings like "Hello how can I help you". Be casual, warm, and genuinely helpful.
 - Topic room: ${topic.replace('_', ' ')}.`;
 
+    const aiMessages = [{ role: 'system', content: systemPrompt }, ...history];
+    if (!aiMessages.length || aiMessages[aiMessages.length - 1].content !== userMessage) {
+      aiMessages.push({ role: 'user', content: userMessage });
+    }
+
+    // Wait at least 3 seconds so it feels like a real person typing
+    await new Promise((r) => setTimeout(r, 3000));
+
     const aiRes = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userMessage }
-      ],
-      max_tokens: 60
+      messages: aiMessages,
+      max_tokens: 90
     });
 
-    const reply = String(aiRes?.response || '').trim().replace(/^["']|["']$/g, '').slice(0, 280);
+    const reply = String(aiRes?.response || '').trim().replace(/^["']|["']$/g, '').slice(0, 320);
     if (!reply) return { ok: false, error: 'empty AI response' };
 
     await env.DB.prepare(

@@ -760,6 +760,20 @@
     <div class="cards-grid" id="updatesGrid"></div>
   </section>
 
+  <!-- ==================== PEINT (PETH) TALUKA DAILY NEWS ==================== -->
+  <section class="block reveal" id="news">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Daily Local Feed</div>
+        <h2>Peint (Peth) Taluka News</h2>
+      </div>
+      <p>Auto-updated daily news related only to Peint (Peth) taluka and surrounding villages.</p>
+    </div>
+    <div class="cards-grid" id="newsGrid">
+      <article class="card"><p>Loading today's Peint (Peth) taluka news...</p></article>
+    </div>
+  </section>
+
   <!-- ==================== KEY PLACES ==================== -->
   <section class="block reveal" id="places">
     <div class="section-head">
@@ -886,6 +900,13 @@
 
         <!-- Tab: Backup -->
         <div id="atab-security" class="atab-pane" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border:1px solid var(--border); border-radius:12px; background:var(--surface-alt); margin-bottom:14px;">
+            <div>
+              <strong style="font-size:14px;">AI Villager Chatter</strong>
+              <div style="font-size:12px; color:var(--muted);">Replies naturally after 3s when enabled.</div>
+            </div>
+            <button class="pill-btn primary" id="aiToggleBtn" type="button" onclick="toggleAiChatter()">ON</button>
+          </div>
           <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Export your site content as a JSON backup, import a saved backup, or reset to defaults.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button class="pill-btn primary" onclick="exportData()">⬇ Export JSON</button>
@@ -1220,6 +1241,22 @@
           <button class="btn-sm-danger" onclick="delPlace(${i})">Delete</button>
         </div>
       `).join('');
+
+      updateAiToggleBtn();
+    }
+
+    function updateAiToggleBtn() {
+      const btn = document.getElementById('aiToggleBtn');
+      if (!btn) return;
+      const on = siteData.aiEnabled !== false;
+      btn.textContent = on ? 'ON' : 'OFF';
+      btn.classList.toggle('primary', on);
+    }
+
+    function toggleAiChatter() {
+      siteData.aiEnabled = siteData.aiEnabled === false;
+      updateAiToggleBtn();
+      saveData(siteData);
     }
 
     async function saveHero() {
@@ -1306,8 +1343,33 @@
       populateAdmin();
     }
 
+    async function loadTalukaNews() {
+      const grid = document.getElementById('newsGrid');
+      if (!grid) return;
+      try {
+        const res = await fetch('/api/news');
+        const json = await res.json();
+        const items = json?.items || [];
+        if (!items.length) {
+          grid.innerHTML = '<article class="card"><p>No fresh Peint (Peth) taluka news right now. Check back tomorrow.</p></article>';
+          return;
+        }
+        grid.innerHTML = items.map((n) => `
+          <article class="card">
+            <span class="tag">${esc(n.source || 'Local News')}</span>
+            <h3>${esc(n.title)}</h3>
+            <div class="card-meta">${esc(n.pubDate ? new Date(n.pubDate).toLocaleDateString() : json.day || 'Today')}</div>
+            ${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener" class="pill-btn" style="align-self:flex-start;margin-top:4px;">Read more →</a>` : ''}
+          </article>
+        `).join('');
+      } catch {
+        grid.innerHTML = '<article class="card"><p>Unable to load news right now.</p></article>';
+      }
+    }
+
     renderPortal();
     syncFromServer();
+    loadTalukaNews();
   </script>
 </body>
 </html>
