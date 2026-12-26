@@ -16,10 +16,11 @@ CREATE TABLE IF NOT EXISTS subscriptions (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX IF NOT EXISTS idx_messages_id ON messages(id);
-
 CREATE TABLE IF NOT EXISTS site_config (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   data TEXT NOT NULL,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS idx_messages_id ON messages(id);
+CREATE INDEX IF NOT EXISTS idx_messages_topic ON messages(topic);
