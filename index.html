@@ -937,7 +937,19 @@
         return structuredClone(DEFAULT_DATA);
       }
     }
+    function stripBase64Images(d) {
+      if (!d || typeof d !== 'object') return d;
+      if (typeof d.heroBg === 'string' && d.heroBg.startsWith('data:')) d.heroBg = '';
+      if (Array.isArray(d.places)) {
+        d.places.forEach((p) => {
+          if (p && typeof p.img === 'string' && p.img.startsWith('data:')) p.img = '';
+        });
+      }
+      return d;
+    }
+
     function saveData(d) {
+      stripBase64Images(d);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
       fetch('/api/site', {
         method: 'POST',
