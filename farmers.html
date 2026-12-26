@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmers Page — Baravpada</title>
+  <style>
+    :root { --brand:#15803d; --bg:#f6faf6; --surface:#fff; --text:#14281d; --muted:#566e60; --border:rgba(20,40,29,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:48px; }
+    header { position:sticky; top:0; background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+    .back { display:inline-flex; align-items:center; gap:6px; background:var(--brand); color:#fff; text-decoration:none; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:700; }
+    main { max-width:980px; margin:32px auto; padding:0 20px; }
+    h1 { font-size:28px; font-weight:800; margin-bottom:6px; }
+    p.sub { color:var(--muted); margin-bottom:24px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px; box-shadow:0 8px 24px rgba(20,40,29,0.06); }
+    .card h3 { font-size:17px; margin-bottom:6px; }
+    .card p { font-size:14px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/index.html">← Home</a>
+    <strong>🌾 Baravpada Farmers</strong>
+  </header>
+  <main>
+    <h1>Farmers Corner</h1>
+    <p class="sub">Simple template page for crops, seasonal tips, market rates, and farming updates.</p>
+    <div class="grid">
+      <div class="card"><h3>🌧️ Seasonal Crop Tips</h3><p>Add paddy, nagli, and vegetable farming tips for Baravpada farmers.</p></div>
+      <div class="card"><h3>💧 Water &amp; Irrigation</h3><p>Share drip irrigation, well levels, and monsoon guidance here.</p></div>
+      <div class="card"><h3>🛒 Local Market Rates</h3><p>Add Peint &amp; Nashik mandi prices and updates later.</p></div>
+      <div class="card"><h3>🌱 Seeds &amp; Fertilizer</h3><p>List helpful agri centers, schemes, and soil testing reminders.</p></div>
+    </div>
+  </main>
+</body>
+</html>

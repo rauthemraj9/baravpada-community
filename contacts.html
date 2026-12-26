@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Important Contacts — Baravpada</title>
+  <style>
+    :root { --brand:#059669; --bg:#f8faf9; --surface:#fff; --text:#0f1f18; --muted:#556b60; --border:rgba(15,31,24,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:48px; }
+    header { position:sticky; top:0; background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+    .back { display:inline-flex; align-items:center; gap:6px; background:var(--brand); color:#fff; text-decoration:none; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:700; }
+    main { max-width:980px; margin:32px auto; padding:0 20px; }
+    h1 { font-size:28px; font-weight:800; margin-bottom:6px; }
+    p.sub { color:var(--muted); margin-bottom:24px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:20px; box-shadow:0 8px 24px rgba(10,40,26,0.06); }
+    .card h3 { font-size:17px; margin-bottom:4px; }
+    .role { font-size:12px; font-weight:700; color:var(--brand); margin-bottom:8px; display:inline-block; background:rgba(5,150,105,0.1); padding:3px 10px; border-radius:999px; }
+    .phone { display:inline-block; margin-top:8px; font-weight:800; color:var(--text); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="/index.html">← Home</a>
+    <strong>📞 Baravpada Contacts</strong>
+  </header>
+  <main>
+    <h1>Important Villagers &amp; Contacts</h1>
+    <p class="sub">Simple template page — we will add real names and contact numbers here soon.</p>
+    <div class="grid">
+      <div class="card"><span class="role">Village Contact</span><h3>Contact Name 1</h3><p>Add role or area (e.g. Main Road)</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
+      <div class="card"><span class="role">Youth Leader</span><h3>Contact Name 2</h3><p>Add role or area</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
+      <div class="card"><span class="role">School</span><h3>Z.P. School Baravpada</h3><p>School inquiries &amp; timing</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
+      <div class="card"><span class="role">Water / Power</span><h3>Local Helper</h3><p>Water &amp; streetlight updates</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
+    </div>
+  </main>
+</body>
+</html>

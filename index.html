@@ -683,6 +683,64 @@
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+    /* ---------------- SEPARATE PAGE HUB BUTTONS ---------------- */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .hub-btn {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 24px 20px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+      transition: transform 0.24s cubic-bezier(.22,1,.36,1), box-shadow 0.24s ease;
+    }
+    .hub-btn:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.26);
+    }
+    .hub-btn:active { transform: scale(0.97); }
+    .hub-btn .hub-icon { font-size: 30px; line-height: 1; }
+    .hub-btn strong { font-size: 18px; font-weight: 800; letter-spacing: -0.015em; }
+    .hub-btn span { font-size: 13px; color: rgba(255, 255, 255, 0.86); }
+    .hub-contacts { background: linear-gradient(135deg, #059669, #10b981); }
+    .hub-youth { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+    .hub-school { background: linear-gradient(135deg, #4f46e5, #818cf8); }
+    .hub-farmers { background: linear-gradient(135deg, #15803d, #4ade80); }
+
+    /* ---------------- ROUND NEON HEMRAJ CHATBOT BUTTON ---------------- */
+    #hemrajFab {
+      position: fixed;
+      right: 22px;
+      bottom: 98px;
+      z-index: 60;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px solid #38bdf8;
+      background: radial-gradient(circle at 30% 30%, #1e3a8a, #0b1120);
+      color: #fff;
+      font-size: 26px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7), 0 0 18px rgba(56, 189, 248, 0.65), 0 10px 24px rgba(0, 0, 0, 0.35);
+      animation: neonPulse 2.2s infinite;
+      transition: transform 0.18s ease;
+    }
+    #hemrajFab:hover { transform: scale(1.1); }
+    @keyframes neonPulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75), 0 0 16px rgba(56, 189, 248, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0), 0 0 24px rgba(34, 211, 238, 0.9); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), 0 0 16px rgba(56, 189, 248, 0.7); }
+    }
+
     @media (max-width: 860px) {
       .nav-links { display: none; }
       .hero-inner { grid-template-columns: 1fr; padding: 52px 20px 76px; }
@@ -748,6 +806,39 @@
     <div class="stats-grid" id="statsGrid"></div>
   </div>
 
+  <!-- ==================== SEPARATE PAGES HUB ==================== -->
+  <section class="block reveal" id="pages">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Explore More</div>
+        <h2>Village Pages</h2>
+      </div>
+      <p>Open dedicated pages in the same tab so the home page stays fast and clean.</p>
+    </div>
+    <div class="hub-grid">
+      <a class="hub-btn hub-contacts" href="/contacts.html">
+        <span class="hub-icon">📞</span>
+        <strong>Contacts</strong>
+        <span>Important villagers &amp; numbers</span>
+      </a>
+      <a class="hub-btn hub-youth" href="/youth.html">
+        <span class="hub-icon">📸</span>
+        <strong>Village Youth Photos</strong>
+        <span>Events, sports &amp; group memories</span>
+      </a>
+      <a class="hub-btn hub-school" href="/school.html">
+        <span class="hub-icon">🏫</span>
+        <strong>Z.P. School Gallery</strong>
+        <span>Campus, activities &amp; photos</span>
+      </a>
+      <a class="hub-btn hub-farmers" href="/farmers.html">
+        <span class="hub-icon">🌾</span>
+        <strong>Farmers Page</strong>
+        <span>Crops, tips &amp; local farming info</span>
+      </a>
+    </div>
+  </section>
+
   <!-- ==================== UPDATES ==================== -->
   <section class="block reveal" id="updates">
     <div class="section-head">
@@ -783,11 +874,8 @@
   <!-- Tiny bottom-left developer credit -->
   <div class="dev-credit" id="devCredit">dev-Hemraj raut</div>
 
-  <!-- ==================== HEMRAJ CHATBOT (ABOVE WHATSAPP BUTTON) ==================== -->
-  <button id="hemrajFab" onclick="toggleHemraj()" title="hemraj chatbot" style="position:fixed;right:22px;bottom:96px;z-index:60;border:none;border-radius:999px;padding:10px 15px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 26px rgba(15,23,42,0.35);">
-    <span style="font-size:17px;">👨‍💻</span>
-    <span>hemraj chatbot</span>
-  </button>
+  <!-- ==================== HEMRAJ CHATBOT (ROUND NEON BUTTON) ==================== -->
+  <button id="hemrajFab" onclick="toggleHemraj()" title="hemraj chatbot" aria-label="hemraj chatbot">👨‍💻</button>
 
   <div id="hemrajDrawer" style="display:none;position:fixed;right:22px;bottom:150px;z-index:72;width:min(360px,calc(100vw - 44px));height:450px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-lg);flex-direction:column;overflow:hidden;">
     <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700;">
