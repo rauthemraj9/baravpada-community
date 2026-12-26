@@ -110,18 +110,10 @@ export async function onRequestGet({ request, env }) {
 }
 
 async function maybeAiVillagerReply(env, topic, userMessage, userTag) {
-  if (!env?.AI) return null;
+  if (!env?.AI) return { ok: false, error: 'AI binding missing' };
+  // Skip alerts room so only moderator posts official alerts
+  if (topic === 'alerts') return { ok: false, error: 'skipped alerts room' };
   try {
-    // Respect Admin ON/OFF toggle stored in site_config
-    const cfgRow = await env.DB.prepare('SELECT data FROM site_config WHERE id = 1').first();
-    if (!cfgRow?.data) return null;
-    const cfg = JSON.parse(cfgRow.data);
-    if (!cfg.aiEnabled) return null;
-
-    // Skip alerts room so only moderator posts official alerts
-    if (topic === 'alerts') return null;
-
-    // Pick a natural villager tag different from sender
     const num = Math.floor(Math.random() * 800) + 150;
     const botTag = `Villager #${num}` === userTag ? `Villager #${num + 7}` : `Villager #${num}`;
 
@@ -142,16 +134,16 @@ Rules:
     });
 
     const reply = String(aiRes?.response || '').trim().replace(/^["']|["']$/g, '').slice(0, 280);
-    if (!reply) return null;
+    if (!reply) return { ok: false, error: 'empty AI response' };
 
     await env.DB.prepare(
       'INSERT INTO messages (sender_tag, topic, content, is_alert) VALUES (?, ?, ?, 0)'
     )
       .bind(botTag, topic, reply)
       .run();
-    return reply;
-  } catch {
-    return null;
+    return { ok: true, reply };
+  } catch (err) {
+    return { ok: false, error: String(err?.message || err) };
   }
 }
 
@@ -181,10 +173,10 @@ export async function onRequestPost({ request, env }) {
       .bind(senderTag, topic, content)
       .run();
 
-    // Auto-reply as a friendly villager when AI Chatter is turned ON in Admin
-    await maybeAiVillagerReply(env, topic, content, senderTag);
+    // Always auto-reply as a friendly villager (except in alerts room)
+    const aiStatus = await maybeAiVillagerReply(env, topic, content, senderTag);
 
-    return json({ ok: true, id: result.meta?.last_row_id });
+    return json({ ok: true, id: result.meta?.last_row_id, aiReplied: aiStatus.ok, aiError: aiStatus.error || null });
   } catch (err) {
     return json({ error: 'Invalid request.', detail: String(err?.message || err) }, 400);
   }
