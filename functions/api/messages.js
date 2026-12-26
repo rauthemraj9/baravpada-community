@@ -125,7 +125,7 @@ Rules:
 - Keep it warm, local, everyday, and natural.
 - Topic room: ${topic.replace('_', ' ')}.`;
 
-    const aiRes = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+    const aiRes = await env.AI.run('@cf/meta/llama-3.2-3b-instruct', {
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userMessage }
