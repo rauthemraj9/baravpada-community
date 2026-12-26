@@ -851,8 +851,7 @@
           <div class="field"><label>Hero Headline</label><input id="edHeroTitle" /></div>
           <div class="field"><label>Hero Subtitle</label><textarea id="edHeroTagline" rows="2"></textarea></div>
           <div class="field"><label>Footer Message</label><input id="edFooter" /></div>
-          <div class="field"><label>Hero Background Image URL (optional)</label><input id="edHeroImgUrl" placeholder="https://..." /></div>
-          <div class="field"><label>OR Upload Village Photo</label><input type="file" id="edHeroImgFile" accept="image/*" /></div>
+          <div class="field"><label>Hero Background Image URL (https://...)</label><input id="edHeroImgUrl" placeholder="https://..." /></div>
           <button class="pill-btn primary" onclick="saveHero()">Save Branding &amp; Hero</button>
         </div>
 
@@ -880,8 +879,7 @@
             <div class="field"><label>Category</label><input id="newPlaceCat" placeholder="e.g. Nature / Landmark" /></div>
           </div>
           <div class="field"><label>Description</label><textarea id="newPlaceDesc" rows="2" placeholder="Short story about this place..."></textarea></div>
-          <div class="field"><label>Photo URL (optional)</label><input id="newPlaceUrl" placeholder="https://..." /></div>
-          <div class="field"><label>OR Upload Photo</label><input type="file" id="newPlaceFile" accept="image/*" /></div>
+          <div class="field"><label>Photo URL (https://...)</label><input id="newPlaceUrl" placeholder="https://..." /></div>
           <button class="pill-btn primary" onclick="addPlace()" style="margin-bottom:14px;">+ Add Place</button>
           <div id="adminPlacesList"></div>
         </div>
@@ -1219,10 +1217,7 @@
       siteData.heroTitle = document.getElementById('edHeroTitle').value.trim() || siteData.heroTitle;
       siteData.heroTagline = document.getElementById('edHeroTagline').value.trim() || siteData.heroTagline;
       siteData.footerTag = document.getElementById('edFooter').value.trim() || siteData.footerTag;
-      const file = document.getElementById('edHeroImgFile').files[0];
-      const url = document.getElementById('edHeroImgUrl').value.trim();
-      if (file) siteData.heroBg = await fileToDataUrl(file);
-      else if (url) siteData.heroBg = url;
+      siteData.heroBg = document.getElementById('edHeroImgUrl').value.trim();
       saveData(siteData);
       renderPortal();
       alert('Saved!');
@@ -1257,16 +1252,13 @@
       const category = document.getElementById('newPlaceCat').value.trim() || 'Landmark';
       const desc = document.getElementById('newPlaceDesc').value.trim();
       if (!name) return;
-      const file = document.getElementById('newPlaceFile').files[0];
-      const url = document.getElementById('newPlaceUrl').value.trim();
-      const img = file ? await fileToDataUrl(file) : url;
+      const img = document.getElementById('newPlaceUrl').value.trim();
       siteData.places.push({ id: Date.now(), name, category, desc, img, bg: 'linear-gradient(135deg,#059669,#34d399)' });
       saveData(siteData);
       document.getElementById('newPlaceName').value = '';
       document.getElementById('newPlaceCat').value = '';
       document.getElementById('newPlaceDesc').value = '';
       document.getElementById('newPlaceUrl').value = '';
-      document.getElementById('newPlaceFile').value = '';
       renderPortal();
       populateAdmin();
     }
