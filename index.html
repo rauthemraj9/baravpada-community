@@ -939,7 +939,37 @@
         return structuredClone(DEFAULT_DATA);
       }
     }
-    function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+    function saveData(d) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+      fetch('/api/site', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-mod-pin': getAdminPin()
+        },
+        body: JSON.stringify({ data: d })
+      })
+        .then(async (res) => {
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            if (err.error) console.warn('Live sync error:', err.error);
+          }
+        })
+        .catch(() => {});
+    }
+
+    async function syncFromServer() {
+      try {
+        const res = await fetch('/api/site');
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && json.data && typeof json.data === 'object') {
+          siteData = { ...structuredClone(DEFAULT_DATA), ...json.data };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+          renderPortal();
+        }
+      } catch {}
+    }
 
     let siteData = loadData();
     let lang = localStorage.getItem('bp_lang') || 'en';
@@ -1258,6 +1288,7 @@
     }
 
     renderPortal();
+    syncFromServer();
   </script>
 </body>
 </html>
