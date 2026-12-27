@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Important Contacts — Baravpada</title>
+  <title data-i18n="contactsDocTitle">महत्त्वाचे संपर्क — बारवपाडा</title>
   <style>
     :root { --brand:#059669; --bg:#f8faf9; --surface:#fff; --text:#0f1f18; --muted:#556b60; --border:rgba(15,31,24,0.1); }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:48px; }
-    header { position:sticky; top:0; background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
-    .back { display:inline-flex; align-items:center; gap:6px; background:var(--brand); color:#fff; text-decoration:none; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:700; }
+    header { position:sticky; top:0; background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .back { display:inline-flex; align-items:center; gap:6px; background:var(--brand); color:#fff; text-decoration:none; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:700; border:0; cursor:pointer; font-family:inherit; }
     main { max-width:980px; margin:32px auto; padding:0 20px; }
     h1 { font-size:28px; font-weight:800; margin-bottom:6px; }
     p.sub { color:var(--muted); margin-bottom:24px; }
@@ -22,18 +22,20 @@
 </head>
 <body>
   <header>
-    <a class="back" href="/index.html">← Home</a>
-    <strong>📞 Baravpada Contacts</strong>
+    <a class="back" href="/index.html" data-i18n="backHome">← मुख्यपृष्ठ</a>
+    <strong data-i18n="contactsHeader">📞 बारवपाडा संपर्क</strong>
+    <button type="button" class="back" data-lang-toggle>इंग्रजी</button>
   </header>
   <main>
-    <h1>Important Villagers &amp; Contacts</h1>
-    <p class="sub">Simple template page — we will add real names and contact numbers here soon.</p>
+    <h1 data-i18n="contactsH1">महत्त्वाचे गावकरी व संपर्क</h1>
+    <p class="sub" data-i18n="contactsSub">सोपे पान — खरी नावे आणि फोन नंबर लवकरच येथे जोडू.</p>
     <div class="grid">
-      <div class="card"><span class="role">Village Contact</span><h3>Contact Name 1</h3><p>Add role or area (e.g. Main Road)</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
-      <div class="card"><span class="role">Youth Leader</span><h3>Contact Name 2</h3><p>Add role or area</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
-      <div class="card"><span class="role">School</span><h3>Z.P. School Baravpada</h3><p>School inquiries &amp; timing</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
-      <div class="card"><span class="role">Water / Power</span><h3>Local Helper</h3><p>Water &amp; streetlight updates</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
+      <div class="card"><span class="role" data-i18n="contactsRole1">गाव संपर्क</span><h3 data-i18n="contactsName1">संपर्क नाव १</h3><p data-i18n="contactsDesc1">भूमिका किंवा परिसर जोडा (उदा. मुख्य रस्ता)</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
+      <div class="card"><span class="role" data-i18n="contactsRole2">युवा प्रमुख</span><h3 data-i18n="contactsName2">संपर्क नाव २</h3><p data-i18n="contactsDesc2">भूमिका किंवा परिसर जोडा</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
+      <div class="card"><span class="role" data-i18n="contactsRole3">शाळा</span><h3 data-i18n="contactsName3">जि.प. शाळा बारवपाडा</h3><p data-i18n="contactsDesc3">शाळेची चौकशी व वेळ</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
+      <div class="card"><span class="role" data-i18n="contactsRole4">पाणी / वीज</span><h3 data-i18n="contactsName4">स्थानिक मदतनीस</h3><p data-i18n="contactsDesc4">पाणी व स्ट्रीटलाईट अपडेट्स</p><a class="phone" href="tel:+910000000000">+91 00000 00000</a></div>
     </div>
   </main>
+  <script src="/i18n.js"></script>
 </body>
 </html>

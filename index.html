@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="mr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f6b4f" id="metaTheme" />
   <link rel="manifest" href="/manifest.json" />
-  <title>Baravpada — Village Community &amp; Stories</title>
+  <title data-i18n="indexDocTitle">बारवपाडा — गाव समुदाय व गोष्टी</title>
   <style>
     :root {
       --brand: #059669;
@@ -682,6 +682,7 @@
       cursor: pointer;
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-2.single-field { grid-template-columns: 1fr; }
 
     /* ---------------- SEPARATE PAGE HUB BUTTONS ---------------- */
     .hub-grid {
@@ -757,20 +758,20 @@
   <nav class="navbar">
     <div class="nav-inner">
       <a href="#home" class="brand">
-        <span class="brand-mark">B</span>
-        <span id="navBrand">Baravpada</span>
+        <span class="brand-mark" data-i18n="brandMark">बा</span>
+        <span id="navBrand">बारवपाडा</span>
       </a>
 
       <div class="nav-links">
-        <a href="#home" data-i18n="navHome">Home</a>
-        <a href="#updates" data-i18n="navUpdates">Updates</a>
-        <a href="#places" data-i18n="navPlaces">Key Places</a>
+        <a href="#home" data-i18n="navHome">मुख्यपृष्ठ</a>
+        <a href="#updates" data-i18n="navUpdates">अपडेट्स</a>
+        <a href="#places" data-i18n="navPlaces">महत्त्वाची ठिकाणे</a>
       </div>
 
       <div class="nav-actions">
-        <button class="pill-btn" id="langBtn">मराठी</button>
-        <button class="pill-btn" id="themeBtn" title="Toggle theme">🌙</button>
-        <button class="pill-btn primary" id="adminOpenBtn">⚙ Admin</button>
+        <button class="pill-btn" id="langBtn" data-lang-toggle>इंग्रजी</button>
+        <button class="pill-btn" id="themeBtn" title="थीम बदला" data-i18n-title="toggleTheme">🌙</button>
+        <button class="pill-btn primary" id="adminOpenBtn" data-i18n="adminBtn">⚙ अॅडमिन</button>
       </div>
     </div>
   </nav>
@@ -782,20 +783,20 @@
 
     <div class="hero-inner">
       <div>
-        <div class="hero-badge"><span class="dot"></span><span id="heroBadge">Made by villagers, for Baravpada &amp; visitors</span></div>
-        <h1 id="heroTitle">Welcome to Baravpada</h1>
-        <p class="lead" id="heroTagline">A community-built space to explore our village, share stories, discover key places, stay updated, and chat anonymously.</p>
+        <div class="hero-badge"><span class="dot"></span><span id="heroBadge">गावकऱ्यांनी बनवलेले, बारवपाडा व पाहुण्यांसाठी</span></div>
+        <h1 id="heroTitle">बारवपाड्यात स्वागत आहे</h1>
+        <p class="lead" id="heroTagline">गावातील ठिकाणे पाहण्यासाठी, गोष्टी शेअर करण्यासाठी, महत्त्वाची माहिती मिळवण्यासाठी आणि निनावी गप्पा मारण्यासाठी गावकऱ्यांनी तयार केलेली जागा.</p>
         <div class="hero-cta">
           <button class="btn-lg btn-wa" onclick="event.stopPropagation(); toggleChat(true)">
             <span>💬</span>
-            <span data-i18n="ctaChat">Open Anonymous Chat</span>
+            <span data-i18n="ctaChat">निनावी चॅट उघडा</span>
           </button>
-          <a href="#places" class="btn-lg btn-glass" onclick="event.stopPropagation();" data-i18n="ctaPlaces">Explore Key Places</a>
+          <a href="#places" class="btn-lg btn-glass" onclick="event.stopPropagation();" data-i18n="ctaPlaces">महत्त्वाची ठिकाणे पहा</a>
         </div>
       </div>
 
       <div class="hero-card" onclick="event.stopPropagation();">
-        <h3 data-i18n="latestAlerts">Latest Around the Village</h3>
+        <h3 data-i18n="latestAlerts">गावातील ताज्या गोष्टी</h3>
         <div id="heroHighlights"></div>
       </div>
     </div>
@@ -810,31 +811,31 @@
   <section class="block reveal" id="pages">
     <div class="section-head">
       <div>
-        <div class="eyebrow">Explore More</div>
-        <h2>Village Pages</h2>
+        <div class="eyebrow" data-i18n="hubEyebrow">अधिक पहा</div>
+        <h2 data-i18n="hubTitle">गावातील पाने</h2>
       </div>
-      <p>Open dedicated pages in the same tab so the home page stays fast and clean.</p>
+      <p data-i18n="hubSub">मुख्य पृष्ठ आणि इतर पाने वेगवान राहण्यासाठी ही पाने त्याच टॅबमध्ये उघडा.</p>
     </div>
     <div class="hub-grid">
       <a class="hub-btn hub-contacts" href="/contacts.html">
         <span class="hub-icon">📞</span>
-        <strong>Contacts</strong>
-        <span>Important villagers &amp; numbers</span>
+        <strong data-i18n="hubContactsTitle">संपर्क</strong>
+        <span data-i18n="hubContactsSub">महत्त्वाचे गावकरी व फोन नंबर</span>
       </a>
       <a class="hub-btn hub-youth" href="/youth.html">
         <span class="hub-icon">📸</span>
-        <strong>Village Youth Photos</strong>
-        <span>Events, sports &amp; group memories</span>
+        <strong data-i18n="hubYouthTitle">गावातील युवकांचे फोटो</strong>
+        <span data-i18n="hubYouthSub">कार्यक्रम, खेळ व गट आठवणी</span>
       </a>
       <a class="hub-btn hub-school" href="/school.html">
         <span class="hub-icon">🏫</span>
-        <strong>Z.P. School Gallery</strong>
-        <span>Campus, activities &amp; photos</span>
+        <strong data-i18n="hubSchoolTitle">जि.प. शाळा गॅलरी</strong>
+        <span data-i18n="hubSchoolSub">परिसर, उपक्रम व फोटो</span>
       </a>
       <a class="hub-btn hub-farmers" href="/farmers.html">
         <span class="hub-icon">🌾</span>
-        <strong>Farmers Page</strong>
-        <span>Crops, tips &amp; local farming info</span>
+        <strong data-i18n="hubFarmersTitle">शेतकरी पान</strong>
+        <span data-i18n="hubFarmersSub">पिके, टिप्स व स्थानिक शेती माहिती</span>
       </a>
     </div>
   </section>
@@ -843,10 +844,10 @@
   <section class="block reveal" id="updates">
     <div class="section-head">
       <div>
-        <div class="eyebrow" data-i18n="updEyebrow">Community Board</div>
-        <h2 data-i18n="updTitle">Stories &amp; Updates</h2>
+        <div class="eyebrow" data-i18n="updEyebrow">समुदाय बोर्ड</div>
+        <h2 data-i18n="updTitle">बातम्या व अपडेट्स</h2>
       </div>
-      <p data-i18n="updSub">Everyday happenings, water &amp; power notes, events, and updates shared by villagers.</p>
+      <p data-i18n="updSub">गावातील दैनंदिन घडामोडी, पाणी-वीज माहिती, कार्यक्रम आणि गावकऱ्यांनी शेअर केलेले अपडेट्स.</p>
     </div>
     <div class="cards-grid" id="updatesGrid"></div>
   </section>
@@ -855,10 +856,10 @@
   <section class="block reveal" id="places">
     <div class="section-head">
       <div>
-        <div class="eyebrow" data-i18n="plcEyebrow">Gallery</div>
-        <h2 data-i18n="plcTitle">Key Places of Baravpada</h2>
+        <div class="eyebrow" data-i18n="plcEyebrow">गॅलरी</div>
+        <h2 data-i18n="plcTitle">बारवपाड्याची महत्त्वाची ठिकाणे</h2>
       </div>
-      <p data-i18n="plcSub">Tap any card to view it fullscreen. Upload real village photos anytime from the Admin panel.</p>
+      <p data-i18n="plcSub">पूर्ण स्क्रीनवर पाहण्यासाठी कोणतेही कार्ड दाबा. अॅडमिन पॅनेलमधून कधीही गावाचे खरे फोटो अपलोड करा.</p>
     </div>
     <div class="cards-grid" id="placesGrid"></div>
   </section>
@@ -866,36 +867,34 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <strong id="footerTitle">Baravpada</strong>
-      <span id="footerTag">Made by villagers, for villagers &amp; visitors. Use the green chat button anytime to talk anonymously.</span>
+      <strong id="footerTitle">बारवपाडा</strong>
+      <span id="footerTag">गावकऱ्यांनी, गावकरी व पाहुण्यांसाठी बनवलेले. निनावी गप्पा मारण्यासाठी कधीही हिरवे चॅट बटण वापरा.</span>
     </div>
   </footer>
 
   <!-- Tiny bottom-left developer credit -->
-  <div class="dev-credit" id="devCredit">dev-Hemraj raut</div>
+  <div class="dev-credit" id="devCredit" data-i18n="devCredit">डेव्ह-हेमराज राउत</div>
 
   <!-- ==================== HEMRAJ CHATBOT (ROUND NEON BUTTON) ==================== -->
-  <button id="hemrajFab" onclick="toggleHemraj()" title="hemraj chatbot" aria-label="hemraj chatbot">👨‍💻</button>
+  <button id="hemrajFab" onclick="toggleHemraj()" title="हेमराज चॅटबॉट" aria-label="हेमराज चॅटबॉट" data-i18n-title="hemrajFabTitle" data-i18n-aria-label="hemrajFabTitle">👨‍💻</button>
 
   <div id="hemrajDrawer" style="display:none;position:fixed;right:22px;bottom:150px;z-index:72;width:min(360px,calc(100vw - 44px));height:450px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-lg);flex-direction:column;overflow:hidden;">
     <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700;">
-      <span>👨‍💻 hemraj chatbot</span>
-      <button onclick="toggleHemraj(false)" style="background:rgba(255,255,255,0.18);border:none;color:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;">✕</button>
+      <span data-i18n="hemrajTitle">👨‍💻 हेमराज चॅटबॉट</span>
+      <button onclick="toggleHemraj(false)" aria-label="बंद करा" aria-hidden="false" style="background:rgba(255,255,255,0.18);border:none;color:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;">✕</button>
     </div>
     <div id="hemrajMessages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
-      <div style="background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;">
-        नमस्कार! मी हेमराज. बारवपाडाची ही वेबसाइट तुम्हाला कशी वाटली? यात कोणते नवीन फीचर किंवा बदल हवे आहेत, तुमचे मत नक्की सांगा!
-      </div>
+      <div id="hemrajGreeting" data-i18n="hemrajGreeting" style="background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;">नमस्कार! मी हेमराज. बारवपाडाची ही वेबसाइट तुम्हाला कशी वाटली? यात कोणती नवीन वैशिष्ट्ये किंवा बदल हवे आहेत, तुमचे मत नक्की सांगा!</div>
     </div>
     <div style="display:flex;gap:6px;padding:8px;border-top:1px solid var(--border);background:var(--surface-alt);">
-      <input id="hemrajInput" type="text" placeholder="तुमची सूचना किंवा मत लिहा..." style="flex:1;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 12px;font-size:13px;outline:none;" />
-      <button onclick="sendHemraj()" style="border:none;background:#1d4ed8;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;">पाठवा</button>
+      <input id="hemrajInput" type="text" placeholder="तुमची सूचना किंवा मत लिहा..." data-i18n-placeholder="hemrajPlaceholder" style="flex:1;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 12px;font-size:13px;outline:none;" />
+      <button onclick="sendHemraj()" data-i18n="hemrajSend" style="border:none;background:#1d4ed8;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;">पाठवा</button>
     </div>
   </div>
 
   <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close fullscreen">✕</button>
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="पूर्ण स्क्रीन बंद करा" data-i18n-aria-label="lightboxCloseAria">✕</button>
     <div class="lightbox-inner" onclick="event.stopPropagation()">
       <div class="lightbox-media" id="lightboxMedia"></div>
       <div class="lightbox-caption">
@@ -906,8 +905,8 @@
   </div>
 
   <!-- ==================== FLOATING WHATSAPP CHAT (UNCHANGED) ==================== -->
-  <button class="chat-fab-label" id="chatFabLabel" onclick="toggleChat(true)" data-i18n="fabLabel">Anonymous Chat</button>
-  <button class="chat-fab" id="chatFab" onclick="toggleChat()" title="Open Baravpada Anonymous Chat" aria-label="Open Chat">
+  <button class="chat-fab-label" id="chatFabLabel" onclick="toggleChat(true)" data-i18n="fabLabel">निनावी चॅट</button>
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()" title="बारवपाडा निनावी चॅट उघडा" aria-label="चॅट उघडा" data-i18n-title="fabTitle" data-i18n-aria-label="fabAria">
     <svg viewBox="0 0 24 24" fill="currentColor">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.13c-.24.67-1.4 1.28-1.94 1.36-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.37z"/>
     </svg>
@@ -915,108 +914,140 @@
 
   <div class="chat-drawer" id="chatDrawer">
     <div class="chat-drawer-bar">
-      <span>💬 Baravpada Anonymous Chat</span>
+      <span data-i18n="chatDrawerTitle">💬 बारवपाडा निनावी चॅट</span>
       <div style="display:flex; gap:6px;">
-         
-        <button onclick="window.location.href='/chat.html'" title="Open full screen">Full</button>
-        <button onclick="toggleChat(false)">✕</button>
+        <button onclick="window.location.href='/chat.html'" title="पूर्ण स्क्रीनमध्ये उघडा" data-i18n-title="openFullScreenTitle" data-i18n="fullBtn">पूर्ण</button>
+        <button onclick="toggleChat(false)" aria-label="बंद करा">✕</button>
       </div>
     </div>
-    <iframe id="chatFrame" src="about:blank" title="Baravpada Community Chat"></iframe>
+    <iframe id="chatFrame" src="about:blank" title="बारवपाडा समुदाय चॅट" data-i18n-title="chatFrameTitle"></iframe>
   </div>
 
   <!-- ==================== ADMIN CMS MODAL ==================== -->
   <div class="modal-bg" id="adminModal">
     <div class="modal">
       <div class="modal-head">
-        <h2>⚙ Site Admin Control Center</h2>
-        <button class="pill-btn" onclick="closeAdmin()">✕ Close</button>
+        <h2 data-i18n="adminTitle">⚙ साइट अॅडमिन कंट्रोल सेंटर</h2>
+        <button class="pill-btn" onclick="closeAdmin()" data-i18n="adminClose">✕ बंद करा</button>
       </div>
 
       <div id="adminPinStep">
-        <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">Enter Admin / Moderator PIN to manage the site.</p>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:10px;" data-i18n="adminPinText">साइट व्यवस्थापित करण्यासाठी अॅडमिन / मॉडरेटर पिन टाका.</p>
         <div class="field">
-          <label>Admin / Moderator PIN</label>
-          <input type="password" id="adminPinInput" placeholder="Enter PIN" />
+          <label data-i18n="adminPinLabel">अॅडमिन / मॉडरेटर पिन</label>
+          <input type="password" id="adminPinInput" placeholder="पिन टाका" data-i18n-placeholder="adminPinPh" />
         </div>
-        <button class="pill-btn primary" onclick="unlockAdmin()">Unlock Admin</button>
+        <button class="pill-btn primary" onclick="unlockAdmin()" data-i18n="adminUnlock">अॅडमिन अनलॉक करा</button>
       </div>
 
       <div id="adminBody" style="display:none; flex-direction:column; gap:14px;">
         <div class="admin-tabs">
-          <button class="admin-tab active" data-atab="hero">Branding &amp; Hero</button>
-          <button class="admin-tab" data-atab="stats">Stats</button>
-          <button class="admin-tab" data-atab="updates">Updates</button>
-          <button class="admin-tab" data-atab="places">Key Places</button>
-          <button class="admin-tab" data-atab="hemraj">Hemraj Chats</button>
-          <button class="admin-tab" data-atab="security">Backup</button>
+          <button class="admin-tab active" data-atab="hero" data-i18n="tabHero">ब्रँडिंग व मुख्य भाग</button>
+          <button class="admin-tab" data-atab="stats" data-i18n="tabStats">आकडेवारी</button>
+          <button class="admin-tab" data-atab="updates" data-i18n="tabUpdates">अपडेट्स</button>
+          <button class="admin-tab" data-atab="places" data-i18n="tabPlaces">महत्त्वाची ठिकाणे</button>
+          <button class="admin-tab" data-atab="hemraj" data-i18n="tabHemraj">हेमराज चॅट्स</button>
+          <button class="admin-tab" data-atab="security" data-i18n="tabBackup">बॅकअप</button>
         </div>
 
         <!-- Tab: Branding & Hero -->
         <div id="atab-hero" class="atab-pane">
           <div class="row-2">
-            <div class="field"><label>Brand / Village Name</label><input id="edBrand" /></div>
-            <div class="field"><label>Accent Color</label><input type="color" id="edAccent" style="height:40px;padding:3px;" /></div>
+            <div class="field"><label data-i18n="lblBrand">ब्रँड / गावाचे नाव</label><input id="edBrand" /></div>
+            <div class="field"><label data-i18n="lblBrandMr">ब्रँड / गावाचे नाव (मराठी)</label><input id="edBrandMr" /></div>
           </div>
-          <div class="field"><label>Hero Badge Text</label><input id="edBadge" /></div>
-          <div class="field"><label>Hero Headline</label><input id="edHeroTitle" /></div>
-          <div class="field"><label>Hero Subtitle</label><textarea id="edHeroTagline" rows="2"></textarea></div>
-          <div class="field"><label>Footer Message</label><input id="edFooter" /></div>
-          <div class="field"><label>Hero Background Image URL (https://...)</label><input id="edHeroImgUrl" placeholder="https://..." /></div>
-          <button class="pill-btn primary" onclick="saveHero()">Save Branding &amp; Hero</button>
+          <div class="row-2">
+            <div class="field"><label data-i18n="lblAccent">अॅक्सेंट रंग</label><input type="color" id="edAccent" style="height:40px;padding:3px;" /></div>
+            <div class="field"><label data-i18n="lblHeroImg">मुख्य भाग पार्श्वभूमी फोटोची लिंक (https://...)</label><input id="edHeroImgUrl" placeholder="https://..." /></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label data-i18n="lblBadge">मुख्य भाग बॅज मजकूर</label><input id="edBadge" /></div>
+            <div class="field"><label data-i18n="lblBadgeMr">मुख्य भाग बॅज मजकूर (मराठी)</label><input id="edBadgeMr" /></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label data-i18n="lblHeroTitle">मुख्य शीर्षक</label><input id="edHeroTitle" /></div>
+            <div class="field"><label data-i18n="lblHeroTitleMr">मुख्य शीर्षक (मराठी)</label><input id="edHeroTitleMr" /></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label data-i18n="lblHeroTagline">मुख्य उपशीर्षक</label><textarea id="edHeroTagline" rows="2"></textarea></div>
+            <div class="field"><label data-i18n="lblHeroTaglineMr">मुख्य उपशीर्षक (मराठी)</label><textarea id="edHeroTaglineMr" rows="2"></textarea></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label data-i18n="lblFooter">फूटर संदेश</label><input id="edFooter" /></div>
+            <div class="field"><label data-i18n="lblFooterMr">फूटर संदेश (मराठी)</label><input id="edFooterMr" /></div>
+          </div>
+          <button class="pill-btn primary" onclick="saveHero()" data-i18n="btnSaveHero">ब्रँडिंग व मुख्य भाग सेव्ह करा</button>
         </div>
 
         <!-- Tab: Stats -->
         <div id="atab-stats" class="atab-pane" style="display:none;">
           <div id="adminStatsInputs"></div>
-          <button class="pill-btn primary" onclick="saveStats()">Save Stats</button>
+          <button class="pill-btn primary" onclick="saveStats()" data-i18n="btnSaveStats">आकडेवारी सेव्ह करा</button>
         </div>
 
         <!-- Tab: Updates -->
         <div id="atab-updates" class="atab-pane" style="display:none;">
           <div class="row-2">
-            <div class="field"><label>Title</label><input id="newUpdTitle" placeholder="e.g. Morning Water Timing" /></div>
-            <div class="field"><label>Tag</label><select id="newUpdTag"><option>Water</option><option>Electricity</option><option>Event</option><option>Story</option><option>Notice</option></select></div>
+            <div class="field"><label data-i18n="lblTitle">शीर्षक</label><input id="newUpdTitle" placeholder="उदा. सकाळची पाणी वेळ" data-i18n-placeholder="phUpdateTitle" /></div>
+            <div class="field"><label data-i18n="lblTitleMr">शीर्षक (मराठी)</label><input id="newUpdTitleMr" placeholder="उदा. सकाळची पाणी वेळ" data-i18n-placeholder="phUpdateTitleMr" /></div>
           </div>
-          <div class="field"><label>Description</label><textarea id="newUpdText" rows="2" placeholder="Write update for villagers &amp; visitors..."></textarea></div>
-          <button class="pill-btn primary" onclick="addUpdate()" style="margin-bottom:14px;">+ Add Update</button>
+          <div class="field">
+            <label data-i18n="lblTag">टॅग</label>
+            <select id="newUpdTag">
+              <option value="Water" data-i18n="tagWater">पाणी</option>
+              <option value="Electricity" data-i18n="tagElectricity">वीज</option>
+              <option value="Event" data-i18n="tagEvent">कार्यक्रम</option>
+              <option value="Story" data-i18n="tagStory">गोष्ट</option>
+              <option value="Notice" data-i18n="tagNotice">सूचना</option>
+            </select>
+          </div>
+          <div class="field"><label data-i18n="lblDesc">वर्णन</label><textarea id="newUpdText" rows="2" placeholder="गावकरी व पाहुण्यांसाठी अपडेट लिहा..." data-i18n-placeholder="phUpdateText"></textarea></div>
+          <div class="field"><label data-i18n="lblDescMr">वर्णन (मराठी)</label><textarea id="newUpdTextMr" rows="2" placeholder="मराठीत अपडेट लिहा..." data-i18n-placeholder="phUpdateTextMr"></textarea></div>
+          <button class="pill-btn primary" onclick="addUpdate()" style="margin-bottom:14px;" data-i18n="btnAddUpdate">+ अपडेट जोडा</button>
           <div id="adminUpdatesList"></div>
         </div>
 
         <!-- Tab: Places -->
         <div id="atab-places" class="atab-pane" style="display:none;">
           <div class="row-2">
-            <div class="field"><label>Place Name</label><input id="newPlaceName" placeholder="e.g. Village Lake" /></div>
-            <div class="field"><label>Category</label><input id="newPlaceCat" placeholder="e.g. Nature / Landmark" /></div>
+            <div class="field"><label data-i18n="lblPlaceName">ठिकाणाचे नाव</label><input id="newPlaceName" placeholder="उदा. गावातील तलाव" data-i18n-placeholder="phPlaceName" /></div>
+            <div class="field"><label data-i18n="lblPlaceNameMr">ठिकाणाचे नाव (मराठी)</label><input id="newPlaceNameMr" placeholder="ठिकाणाचे नाव मराठीत लिहा..." data-i18n-placeholder="phPlaceNameMr" /></div>
           </div>
-          <div class="field"><label>Description</label><textarea id="newPlaceDesc" rows="2" placeholder="Short story about this place..."></textarea></div>
-          <div class="field"><label>Photo URL (https://...)</label><input id="newPlaceUrl" placeholder="https://..." /></div>
-          <button class="pill-btn primary" onclick="addPlace()" style="margin-bottom:14px;">+ Add Place</button>
+          <div class="row-2">
+            <div class="field"><label data-i18n="lblCategory">श्रेणी</label><input id="newPlaceCat" placeholder="उदा. निसर्ग / खूण" data-i18n-placeholder="phPlaceCategory" /></div>
+            <div class="field"><label data-i18n="lblCategoryMr">श्रेणी (मराठी)</label><input id="newPlaceCatMr" placeholder="श्रेणी मराठीत लिहा..." data-i18n-placeholder="phPlaceCategoryMr" /></div>
+          </div>
+          <div class="field"><label data-i18n="lblDesc">वर्णन</label><textarea id="newPlaceDesc" rows="2" placeholder="या ठिकाणाबद्दल थोडक्यात माहिती..." data-i18n-placeholder="phPlaceDesc"></textarea></div>
+          <div class="field"><label data-i18n="lblDescMr">वर्णन (मराठी)</label><textarea id="newPlaceDescMr" rows="2" placeholder="वर्णन मराठीत लिहा..." data-i18n-placeholder="phPlaceDescMr"></textarea></div>
+          <div class="field"><label data-i18n="lblPhotoUrl">फोटोची लिंक (https://...)</label><input id="newPlaceUrl" placeholder="https://..." /></div>
+          <button class="pill-btn primary" onclick="addPlace()" style="margin-bottom:14px;" data-i18n="btnAddPlace">+ ठिकाण जोडा</button>
           <div id="adminPlacesList"></div>
         </div>
 
         <!-- Tab: Hemraj Chats -->
         <div id="atab-hemraj" class="atab-pane" style="display:none;">
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-            <button class="pill-btn primary" type="button" onclick="downloadHemrajLogs()">⬇ Download All (.txt)</button>
-            <button class="pill-btn" type="button" onclick="loadHemrajLogs()">↻ Refresh</button>
-            <button class="btn-sm-danger" type="button" onclick="clearHemrajLogs()">Clear All</button>
+            <button class="pill-btn primary" type="button" onclick="downloadHemrajLogs()" data-i18n="btnDownloadLogs">⬇ सर्व डाउनलोड करा (मजकूर फाइल)</button>
+            <button class="pill-btn" type="button" onclick="loadHemrajLogs()" data-i18n="btnRefreshLogs">↻ रिफ्रेश</button>
+            <button class="btn-sm-danger" type="button" onclick="clearHemrajLogs()" data-i18n="btnClearLogs">सर्व साफ करा</button>
           </div>
           <div id="adminHemrajList" style="max-height:300px; overflow-y:auto;"></div>
         </div>
 
         <!-- Tab: Backup -->
         <div id="atab-security" class="atab-pane" style="display:none;">
-          <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Export your site content as a JSON backup, import a saved backup, or reset to defaults.</p>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;" data-i18n="backupDesc">तुमच्या साइटचा मजकूर बॅकअप फाइल म्हणून एक्सपोर्ट करा, सेव्ह केलेला बॅकअप इम्पोर्ट करा किंवा डिफॉल्टवर रीसेट करा.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <button class="pill-btn primary" onclick="exportData()">⬇ Export JSON</button>
-            <label class="pill-btn" style="cursor:pointer;">⬆ Import JSON<input type="file" id="importJsonFile" accept=".json" style="display:none;" onchange="importData(event)"></label>
-            <button class="pill-btn" onclick="resetData()">↺ Reset Defaults</button>
+            <button class="pill-btn primary" onclick="exportData()" data-i18n="btnExport">⬇ बॅकअप एक्सपोर्ट करा</button>
+            <label class="pill-btn" style="cursor:pointer;"><span data-i18n="btnImport">⬆ बॅकअप इम्पोर्ट करा</span><input type="file" id="importJsonFile" accept=".json" style="display:none;" onchange="importData(event)"></label>
+            <button class="pill-btn" onclick="resetData()" data-i18n="btnReset">↺ डिफॉल्टवर रीसेट करा</button>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <script src="/i18n.js"></script>
 
   <script>
     const STORAGE_KEY = 'bp_site_data_v2';
@@ -1083,11 +1114,11 @@
         .then(async (res) => {
           if (!res.ok) {
             const err = await res.json().catch(() => ({}));
-            alert('Could not save live: ' + (err.error || res.statusText));
+            alert(t('alertSaveLivePrefix') + BP_I18N.apiError(err.error || res.statusText));
           }
         })
         .catch(() => {
-          alert('Could not reach /api/site to save live. Check your internet or Cloudflare deploy.');
+          alert(t('alertSaveUnreachable'));
         });
     }
 
@@ -1105,30 +1136,15 @@
     }
 
     let siteData = loadData();
-    let lang = localStorage.getItem('bp_lang') || 'en';
-
-    const I18N = {
-      en: {
-        navHome: 'Home', navUpdates: 'Updates', navPlaces: 'Key Places',
-        ctaChat: 'Open Anonymous Chat', ctaPlaces: 'Explore Key Places',
-        latestAlerts: 'Latest Around the Village',
-        updEyebrow: 'Community Board', updTitle: 'Stories & Updates',
-        updSub: 'Everyday happenings, water & power notes, events, and updates shared by villagers.',
-        plcEyebrow: 'Gallery', plcTitle: 'Key Places of Baravpada',
-        plcSub: 'Tap any card to view it fullscreen. Upload real village photos anytime from the Admin panel.',
-        fabLabel: 'Anonymous Chat'
-      },
-      mr: {
-        navHome: 'मुख्यपृष्ठ', navUpdates: 'अपडेट्स', navPlaces: 'महत्त्वाची ठिकाणे',
-        ctaChat: 'निनावी चॅट उघडा', ctaPlaces: 'ठिकाणे पहा',
-        latestAlerts: 'गावातील ताज्या गोष्टी',
-        updEyebrow: 'कम्युनिटी बोर्ड', updTitle: 'बातम्या व अपडेट्स',
-        updSub: 'गावातील दैनंदिन घडामोडी, पाणी-वीज माहिती आणि कार्यक्रमांचे अपडेट्स.',
-        plcEyebrow: 'गॅलरी', plcTitle: 'बरवपाड्याची महत्त्वाची ठिकाणे',
-        plcSub: 'कोणताही फोटो पूर्ण स्क्रीनवर पाहण्यासाठी क्लिक करा. अ‍ॅडमिनमधून खरे फोटो जोडा.',
-        fabLabel: 'निनावी चॅट'
-      }
-    };
+    let lang = BP_I18N.getLang();
+    const t = (k, vars) => BP_I18N.t(k, vars);
+    const tlf = (obj, field) => BP_I18N.tl(obj, field);
+    function localText(text, mrText) {
+      if (text == null) return '';
+      if (lang === 'en') return String(text);
+      if (mrText) return String(mrText);
+      return BP_I18N.known(String(text));
+    }
 
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -1136,12 +1152,13 @@
 
     function renderPortal() {
       document.documentElement.style.setProperty('--brand', siteData.accent || '#059669');
-      document.getElementById('navBrand').textContent = siteData.brand;
-      document.getElementById('footerTitle').textContent = siteData.brand;
-      document.getElementById('footerTag').textContent = siteData.footerTag;
-      document.getElementById('heroBadge').textContent = siteData.badge;
-      document.getElementById('heroTitle').textContent = siteData.heroTitle;
-      document.getElementById('heroTagline').textContent = siteData.heroTagline;
+      const brand = tlf(siteData, 'brand');
+      document.getElementById('navBrand').textContent = brand;
+      document.getElementById('footerTitle').textContent = brand;
+      document.getElementById('footerTag').textContent = tlf(siteData, 'footerTag');
+      document.getElementById('heroBadge').textContent = tlf(siteData, 'badge');
+      document.getElementById('heroTitle').textContent = tlf(siteData, 'heroTitle');
+      document.getElementById('heroTagline').textContent = tlf(siteData, 'heroTagline');
 
       const heroEl = document.getElementById('home');
       if (siteData.heroBg) {
@@ -1153,19 +1170,19 @@
       }
 
       document.getElementById('heroHighlights').innerHTML = siteData.updates.slice(0, 3).map((u) => `
-        <div class="hero-notice"><strong>${esc(u.title)}</strong><span>${esc(u.text)}</span></div>
+        <div class="hero-notice"><strong>${esc(tlf(u, 'title'))}</strong><span>${esc(tlf(u, 'text'))}</span></div>
       `).join('');
 
       document.getElementById('statsGrid').innerHTML = siteData.stats.map((s) => `
-        <div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>
+        <div class="stat"><strong>${esc(localText(s.value, s.valueMr))}</strong><span>${esc(tlf(s, 'label'))}</span></div>
       `).join('');
 
       document.getElementById('updatesGrid').innerHTML = siteData.updates.map((u) => `
         <article class="card">
-          <span class="tag ${u.tag === 'Electricity' || u.tag === 'Event' ? 'gold' : ''}">${esc(u.tag)}</span>
-          <h3>${esc(u.title)}</h3>
-          <p>${esc(u.text)}</p>
-          <div class="card-meta">${esc(u.date || 'Recent')}</div>
+          <span class="tag ${u.tag === 'Electricity' || u.tag === 'Event' ? 'gold' : ''}">${esc(tlf(u, 'tag'))}</span>
+          <h3>${esc(tlf(u, 'title'))}</h3>
+          <p>${esc(tlf(u, 'text'))}</p>
+          <div class="card-meta">${esc(localText(u.date || 'Recent', u.dateMr))}</div>
         </article>
       `).join('');
 
@@ -1178,23 +1195,19 @@
             <div class="place-img-wrap">
               <div class="place-img" style="${bgStyle}"></div>
               <div class="place-overlay">
-                <span class="place-badge">${esc(p.category)}</span>
+                <span class="place-badge">${esc(tlf(p, 'category'))}</span>
                 <span class="zoom-hint">⤢</span>
               </div>
             </div>
             <div class="place-body">
-              <h3>${esc(p.name)}</h3>
-              <p>${esc(p.desc)}</p>
+              <h3>${esc(tlf(p, 'name'))}</h3>
+              <p>${esc(tlf(p, 'desc'))}</p>
             </div>
           </article>
         `;
       }).join('');
 
-      const dict = I18N[lang] || I18N.en;
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
-      });
-      document.getElementById('langBtn').textContent = lang === 'en' ? 'मराठी' : 'English';
+      BP_I18N.apply(document);
     }
 
     // Fullscreen Lightbox
@@ -1205,7 +1218,7 @@
         media.style.background = 'transparent';
         const imageEl = document.createElement('img');
         imageEl.src = img;
-        imageEl.alt = title || 'Baravpada photo';
+        imageEl.alt = title || t('photoAlt');
         media.appendChild(imageEl);
       } else {
         media.style.background = bg || 'linear-gradient(135deg,#059669,#34d399)';
@@ -1217,11 +1230,11 @@
     function openPlaceLightbox(i) {
       const p = siteData.places[i];
       if (!p) return;
-      openLightbox({ img: p.img, bg: p.bg, title: p.name, desc: p.desc });
+      openLightbox({ img: p.img, bg: p.bg, title: tlf(p, 'name'), desc: tlf(p, 'desc') });
     }
     function handleHeroClick() {
       if (siteData.heroBg) {
-        openLightbox({ img: siteData.heroBg, title: siteData.heroTitle, desc: siteData.heroTagline });
+        openLightbox({ img: siteData.heroBg, title: tlf(siteData, 'heroTitle'), desc: tlf(siteData, 'heroTagline') });
       }
     }
     function closeLightbox(e) {
@@ -1251,11 +1264,11 @@
     document.getElementById('themeBtn').onclick = () => {
       applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     };
-    document.getElementById('langBtn').onclick = () => {
-      lang = lang === 'en' ? 'mr' : 'en';
-      localStorage.setItem('bp_lang', lang);
+    window.addEventListener('bp:langchange', () => {
+      lang = BP_I18N.getLang();
       renderPortal();
-    };
+      if (document.getElementById('adminBody').style.display !== 'none') populateAdmin();
+    });
 
     // Floating WhatsApp Chat Drawer
     let chatLoaded = false;
@@ -1276,7 +1289,7 @@
     function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
     function unlockAdmin() {
       const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin !== getAdminPin()) return alert('Incorrect PIN.');
+      if (pin !== getAdminPin()) return alert(t('alertIncorrectPin'));
       document.getElementById('adminPinStep').style.display = 'none';
       document.getElementById('adminBody').style.display = 'flex';
       populateAdmin();
@@ -1312,35 +1325,79 @@
       });
     }
 
+    const ADMIN_FIELD_PAIRS = [
+      ['edBrand', 'edBrandMr'],
+      ['edBadge', 'edBadgeMr'],
+      ['edHeroTitle', 'edHeroTitleMr'],
+      ['edHeroTagline', 'edHeroTaglineMr'],
+      ['edFooter', 'edFooterMr'],
+      ['newUpdTitle', 'newUpdTitleMr'],
+      ['newUpdText', 'newUpdTextMr'],
+      ['newPlaceName', 'newPlaceNameMr'],
+      ['newPlaceCat', 'newPlaceCatMr'],
+      ['newPlaceDesc', 'newPlaceDescMr']
+    ];
+    function syncAdminLangFields() {
+      const isMr = BP_I18N.getLang() === 'mr';
+      ADMIN_FIELD_PAIRS.forEach(([enId, mrId]) => {
+        const en = document.getElementById(enId);
+        const mr = document.getElementById(mrId);
+        const enField = en && en.closest('.field');
+        const mrField = mr && mr.closest('.field');
+        if (enField) enField.style.display = isMr ? 'none' : '';
+        if (mrField) mrField.style.display = isMr ? '' : 'none';
+      });
+      document.querySelectorAll('#adminModal .row-2').forEach((row) => {
+        const visibleFields = [...row.children].filter((c) =>
+          c.classList.contains('field') && c.style.display !== 'none'
+        );
+        row.classList.toggle('single-field', visibleFields.length === 1);
+      });
+    }
+
     function populateAdmin() {
-      document.getElementById('edBrand').value = siteData.brand;
+      const isMr = BP_I18N.getLang() === 'mr';
+      if (isMr) {
+        document.getElementById('edBrandMr').value = tlf(siteData, 'brand') || '';
+        document.getElementById('edBadgeMr').value = tlf(siteData, 'badge') || '';
+        document.getElementById('edHeroTitleMr').value = tlf(siteData, 'heroTitle') || '';
+        document.getElementById('edHeroTaglineMr').value = tlf(siteData, 'heroTagline') || '';
+        document.getElementById('edFooterMr').value = tlf(siteData, 'footerTag') || '';
+      } else {
+        document.getElementById('edBrand').value = siteData.brand || '';
+        document.getElementById('edBadge').value = siteData.badge || '';
+        document.getElementById('edHeroTitle').value = siteData.heroTitle || '';
+        document.getElementById('edHeroTagline').value = siteData.heroTagline || '';
+        document.getElementById('edFooter').value = siteData.footerTag || '';
+      }
       document.getElementById('edAccent').value = siteData.accent || '#059669';
-      document.getElementById('edBadge').value = siteData.badge;
-      document.getElementById('edHeroTitle').value = siteData.heroTitle;
-      document.getElementById('edHeroTagline').value = siteData.heroTagline;
-      document.getElementById('edFooter').value = siteData.footerTag;
       document.getElementById('edHeroImgUrl').value = siteData.heroBg?.startsWith('http') ? siteData.heroBg : '';
 
-      document.getElementById('adminStatsInputs').innerHTML = siteData.stats.map((s, i) => `
+      document.getElementById('adminStatsInputs').innerHTML = siteData.stats.map((s, i) => {
+        const statValue = isMr ? localText(s.value, s.valueMr) : s.value;
+        const statLabel = isMr ? tlf(s, 'label') : (s.label || '');
+        return `
         <div class="row-2">
-          <div class="field"><label>Stat ${i + 1} Value</label><input id="stVal-${i}" value="${esc(s.value)}" /></div>
-          <div class="field"><label>Stat ${i + 1} Label</label><input id="stLbl-${i}" value="${esc(s.label)}" /></div>
+          <div class="field"><label>${esc(t('statValueLbl', { n: i + 1 }))}</label><input id="stVal-${i}" value="${esc(statValue)}" /></div>
+          <div class="field"><label>${esc(t('statLabelLbl', { n: i + 1 }))}</label><input id="stLbl-${i}" value="${esc(statLabel)}" /></div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       document.getElementById('adminUpdatesList').innerHTML = siteData.updates.map((u, i) => `
         <div class="admin-list-item">
-          <div><strong>${esc(u.title)}</strong><div style="font-size:12px;color:var(--muted)">${esc(u.tag)} • ${esc(u.text)}</div></div>
-          <button class="btn-sm-danger" onclick="delUpdate(${i})">Delete</button>
+          <div><strong>${esc(tlf(u, 'title'))}</strong><div style="font-size:12px;color:var(--muted)">${esc(tlf(u, 'tag'))} • ${esc(tlf(u, 'text'))}</div></div>
+          <button class="btn-sm-danger" onclick="delUpdate(${i})">${esc(t('btnDelete'))}</button>
         </div>
       `).join('');
 
       document.getElementById('adminPlacesList').innerHTML = siteData.places.map((p, i) => `
         <div class="admin-list-item">
-          <div><strong>${esc(p.name)}</strong><div style="font-size:12px;color:var(--muted)">${esc(p.category)}</div></div>
-          <button class="btn-sm-danger" onclick="delPlace(${i})">Delete</button>
+          <div><strong>${esc(tlf(p, 'name'))}</strong><div style="font-size:12px;color:var(--muted)">${esc(tlf(p, 'category'))}</div></div>
+          <button class="btn-sm-danger" onclick="delPlace(${i})">${esc(t('btnDelete'))}</button>
         </div>
       `).join('');
+      syncAdminLangFields();
       loadHemrajLogs();
     }
 
@@ -1350,31 +1407,31 @@
       if (!box) return;
       try {
         const res = await fetch('/api/hemraj', { headers: { 'x-mod-pin': getAdminPin() } });
-        if (!res.ok) { box.innerHTML = '<p style="font-size:13px;color:var(--muted);">Unable to load chat logs.</p>'; return; }
+        if (!res.ok) { box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logUnable'))}</p>`; return; }
         const data = await res.json();
         cachedHemrajLogs = data.logs || [];
         if (!cachedHemrajLogs.length) {
-          box.innerHTML = '<p style="font-size:13px;color:var(--muted);">No Hemraj chatbot logs yet.</p>';
+          box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logNoLogs'))}</p>`;
           return;
         }
         box.innerHTML = cachedHemrajLogs.map((l) => `
           <div class="admin-list-item" style="flex-direction:column;align-items:flex-start;gap:4px;">
             <div style="font-size:11px;color:var(--muted);">${esc(l.created_at || '')} • ${esc(l.session_id || '')}</div>
-            <div style="font-size:13px;"><strong>User:</strong> ${esc(l.user_msg)}</div>
-            <div style="font-size:13px;color:var(--brand);"><strong>Hemraj:</strong> ${esc(l.bot_reply)}</div>
+            <div style="font-size:13px;"><strong>${esc(t('logUser'))}</strong> ${esc(l.user_msg)}</div>
+            <div style="font-size:13px;color:var(--brand);"><strong>${esc(t('logHemraj'))}</strong> ${esc(l.bot_reply)}</div>
           </div>
         `).join('');
       } catch {
-        box.innerHTML = '<p style="font-size:13px;color:var(--muted);">Offline or API unavailable.</p>';
+        box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logOffline'))}</p>`;
       }
     }
 
     function downloadHemrajLogs() {
-      if (!cachedHemrajLogs.length) return alert('No chats to download.');
+      if (!cachedHemrajLogs.length) return alert(t('alertNoChatsDownload'));
       const now = new Date();
       const stamp = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}-${String(now.getMinutes()).padStart(2,'0')}`;
       const lines = cachedHemrajLogs.slice().reverse().map((l) =>
-        `[${l.created_at || ''}] (${l.session_id || 'visitor'})\nUser: ${l.user_msg}\nHemraj: ${l.bot_reply}\n----------------------------------------`
+        `[${l.created_at || ''}] (${l.session_id || 'visitor'})\n${t('logUser')} ${l.user_msg}\n${t('logHemraj')} ${l.bot_reply}\n----------------------------------------`
       ).join('\n\n');
       const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
@@ -1384,61 +1441,92 @@
     }
 
     async function clearHemrajLogs() {
-      if (!confirm('Delete all saved Hemraj chat logs from server?')) return;
+      if (!confirm(t('confirmDeleteLogs'))) return;
       await fetch('/api/hemraj', { method: 'DELETE', headers: { 'x-mod-pin': getAdminPin() } });
       cachedHemrajLogs = [];
       loadHemrajLogs();
     }
 
     async function saveHero() {
-      siteData.brand = document.getElementById('edBrand').value.trim() || siteData.brand;
-      siteData.accent = document.getElementById('edAccent').value || siteData.accent;
-      siteData.badge = document.getElementById('edBadge').value.trim() || siteData.badge;
-      siteData.heroTitle = document.getElementById('edHeroTitle').value.trim() || siteData.heroTitle;
-      siteData.heroTagline = document.getElementById('edHeroTagline').value.trim() || siteData.heroTagline;
-      siteData.footerTag = document.getElementById('edFooter').value.trim() || siteData.footerTag;
-      siteData.heroBg = document.getElementById('edHeroImgUrl').value.trim();
+      const isMr = BP_I18N.getLang() === 'mr';
+      const val = (id) => document.getElementById(id).value.trim();
+      if (isMr) {
+        siteData.brandMr = val('edBrandMr');
+        siteData.badgeMr = val('edBadgeMr');
+        siteData.heroTitleMr = val('edHeroTitleMr');
+        siteData.heroTaglineMr = val('edHeroTaglineMr');
+        siteData.footerTagMr = val('edFooterMr');
+      } else {
+        siteData.brand = val('edBrand') || siteData.brand;
+        siteData.badge = val('edBadge') || siteData.badge;
+        siteData.heroTitle = val('edHeroTitle') || siteData.heroTitle;
+        siteData.heroTagline = val('edHeroTagline') || siteData.heroTagline;
+        siteData.footerTag = val('edFooter') || siteData.footerTag;
+      }
+      siteData.accent = val('edAccent') || siteData.accent;
+      siteData.heroBg = val('edHeroImgUrl');
       saveData(siteData);
       renderPortal();
-      alert('Saved!');
+      alert(t('alertSaved'));
     }
 
     function saveStats() {
-      siteData.stats = siteData.stats.map((_, i) => ({
-        value: document.getElementById('stVal-' + i).value.trim() || '—',
-        label: document.getElementById('stLbl-' + i).value.trim() || ''
-      }));
+      const isMr = BP_I18N.getLang() === 'mr';
+      siteData.stats = siteData.stats.map((s, i) => {
+        const value = document.getElementById('stVal-' + i).value.trim() || '—';
+        const label = document.getElementById('stLbl-' + i).value.trim() || '';
+        if (isMr) {
+          return { ...s, value: s.value, valueMr: value, label: s.label || '', labelMr: label };
+        }
+        return { ...s, value, valueMr: s.valueMr || '', label, labelMr: s.labelMr || '' };
+      });
       saveData(siteData);
       renderPortal();
-      alert('Stats updated!');
+      alert(t('alertStatsUpdated'));
     }
 
     function addUpdate() {
-      const title = document.getElementById('newUpdTitle').value.trim();
-      const text = document.getElementById('newUpdText').value.trim();
+      const isMr = BP_I18N.getLang() === 'mr';
+      const val = (id) => document.getElementById(id).value.trim();
+      const title = isMr ? '' : val('newUpdTitle');
+      const titleMr = isMr ? val('newUpdTitleMr') : '';
+      const text = isMr ? '' : val('newUpdText');
+      const textMr = isMr ? val('newUpdTextMr') : '';
       const tag = document.getElementById('newUpdTag').value;
-      if (!title || !text) return;
-      siteData.updates.unshift({ id: Date.now(), tag, title, text, date: 'Just now' });
+      if ((!title && !titleMr) || (!text && !textMr)) return;
+      siteData.updates.unshift({
+        id: Date.now(), tag,
+        title: title || titleMr, titleMr,
+        text: text || textMr, textMr,
+        date: 'Just now'
+      });
       saveData(siteData);
-      document.getElementById('newUpdTitle').value = '';
-      document.getElementById('newUpdText').value = '';
+      ['newUpdTitle', 'newUpdTitleMr', 'newUpdText', 'newUpdTextMr'].forEach((id) => { document.getElementById(id).value = ''; });
       renderPortal();
       populateAdmin();
     }
     function delUpdate(i) { siteData.updates.splice(i, 1); saveData(siteData); renderPortal(); populateAdmin(); }
 
     async function addPlace() {
-      const name = document.getElementById('newPlaceName').value.trim();
-      const category = document.getElementById('newPlaceCat').value.trim() || 'Landmark';
-      const desc = document.getElementById('newPlaceDesc').value.trim();
-      if (!name) return;
-      const img = document.getElementById('newPlaceUrl').value.trim();
-      siteData.places.push({ id: Date.now(), name, category, desc, img, bg: 'linear-gradient(135deg,#059669,#34d399)' });
+      const isMr = BP_I18N.getLang() === 'mr';
+      const val = (id) => document.getElementById(id).value.trim();
+      const name = isMr ? '' : val('newPlaceName');
+      const nameMr = isMr ? val('newPlaceNameMr') : '';
+      const category = isMr ? '' : val('newPlaceCat');
+      const categoryMr = isMr ? val('newPlaceCatMr') : '';
+      const desc = isMr ? '' : val('newPlaceDesc');
+      const descMr = isMr ? val('newPlaceDescMr') : '';
+      if (!name && !nameMr) return;
+      const img = val('newPlaceUrl');
+      siteData.places.push({
+        id: Date.now(),
+        name: name || nameMr, nameMr,
+        category: category || categoryMr || 'Landmark', categoryMr,
+        desc: desc || descMr, descMr,
+        img, bg: 'linear-gradient(135deg,#059669,#34d399)'
+      });
       saveData(siteData);
-      document.getElementById('newPlaceName').value = '';
-      document.getElementById('newPlaceCat').value = '';
-      document.getElementById('newPlaceDesc').value = '';
-      document.getElementById('newPlaceUrl').value = '';
+      ['newPlaceName', 'newPlaceNameMr', 'newPlaceCat', 'newPlaceCatMr', 'newPlaceDesc', 'newPlaceDescMr', 'newPlaceUrl'].forEach((id) => { document.getElementById(id).value = ''; });
       renderPortal();
       populateAdmin();
     }
@@ -1461,13 +1549,13 @@
           saveData(siteData);
           renderPortal();
           populateAdmin();
-          alert('Backup imported!');
-        } catch { alert('Invalid JSON file.'); }
+          alert(t('alertBackupImported'));
+        } catch { alert(t('alertInvalidJson')); }
       };
       reader.readAsText(file);
     }
     function resetData() {
-      if (!confirm('Reset all site content to defaults?')) return;
+      if (!confirm(t('confirmReset'))) return;
       siteData = structuredClone(DEFAULT_DATA);
       saveData(siteData);
       renderPortal();
@@ -1505,7 +1593,7 @@
           body: JSON.stringify({ message: text, session_id: hemrajSessionId, history: hemrajHistory })
         });
         const json = await res.json();
-        const reply = json.reply || 'धन्यवाद! वेबसाइट अधिक चांगली करण्यासाठी तुमची सूचना महत्त्वाची आहे.';
+        const reply = json.reply || t('hemrajFallback');
         hemrajHistory.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
         const bDiv = document.createElement('div');
         bDiv.style.cssText = 'background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;';
@@ -1518,64 +1606,7 @@
       if (e.key === 'Enter') sendHemraj();
     });
 
-    // AI Marathi translation helper (caches in localStorage)
-    async function translateDynamicToMarathi() {
-      if (lang !== 'mr') return;
-      try {
-        const texts = [
-          siteData.brand, siteData.badge, siteData.heroTitle, siteData.heroTagline, siteData.footerTag,
-          ...siteData.updates.map((u) => u.title),
-          ...siteData.updates.map((u) => u.text),
-          ...siteData.places.map((p) => p.name),
-          ...siteData.places.map((p) => p.desc)
-        ];
-        const key = 'bp_mr_tr_' + texts.join('|').slice(0, 80);
-        let tr = null;
-        try { tr = JSON.parse(localStorage.getItem(key) || 'null'); } catch {}
-        if (!Array.isArray(tr) || tr.length !== texts.length) {
-          const res = await fetch('/api/translate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ texts })
-          });
-          if (!res.ok) return;
-          const json = await res.json();
-          tr = json.translations;
-          if (Array.isArray(tr) && tr.length === texts.length) {
-            localStorage.setItem(key, JSON.stringify(tr));
-          }
-        }
-        if (Array.isArray(tr) && tr.length === texts.length && lang === 'mr') {
-          let i = 0;
-          document.getElementById('navBrand').textContent = tr[i++];
-          document.getElementById('heroBadge').textContent = tr[i++];
-          document.getElementById('heroTitle').textContent = tr[i++];
-          document.getElementById('heroTagline').textContent = tr[i++];
-          document.getElementById('footerTag').textContent = tr[i++];
-          const updCards = document.querySelectorAll('#updatesGrid .card');
-          siteData.updates.forEach((_, idx) => {
-            if (updCards[idx]) updCards[idx].querySelector('h3').textContent = tr[i];
-            i++;
-          });
-          siteData.updates.forEach((_, idx) => {
-            if (updCards[idx]) updCards[idx].querySelector('p').textContent = tr[i];
-            i++;
-          });
-          const plcCards = document.querySelectorAll('#placesGrid .place-card');
-          siteData.places.forEach((_, idx) => {
-            if (plcCards[idx]) plcCards[idx].querySelector('h3').textContent = tr[i];
-            i++;
-          });
-          siteData.places.forEach((_, idx) => {
-            if (plcCards[idx]) plcCards[idx].querySelector('p').textContent = tr[i];
-            i++;
-          });
-        }
-      } catch {}
-    }
-
     renderPortal();
-    translateDynamicToMarathi();
     syncFromServer();
   </script>
 </body>

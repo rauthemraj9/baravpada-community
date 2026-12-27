@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Farmers Page — Baravpada</title>
+  <title data-i18n="farmDocTitle">शेतकरी पान — बारवपाडा</title>
   <style>
     :root { --brand:#15803d; --bg:#f6faf6; --surface:#fff; --text:#14281d; --muted:#566e60; --border:rgba(20,40,29,0.1); }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:48px; }
-    header { position:sticky; top:0; background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
-    .back { display:inline-flex; align-items:center; gap:6px; background:var(--brand); color:#fff; text-decoration:none; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:700; }
+    header { position:sticky; top:0; background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .back { display:inline-flex; align-items:center; gap:6px; background:var(--brand); color:#fff; text-decoration:none; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:700; border:0; cursor:pointer; font-family:inherit; }
     main { max-width:980px; margin:32px auto; padding:0 20px; }
     h1 { font-size:28px; font-weight:800; margin-bottom:6px; }
     p.sub { color:var(--muted); margin-bottom:24px; }
@@ -21,18 +21,20 @@
 </head>
 <body>
   <header>
-    <a class="back" href="/index.html">← Home</a>
-    <strong>🌾 Baravpada Farmers</strong>
+    <a class="back" href="/index.html" data-i18n="backHome">← मुख्यपृष्ठ</a>
+    <strong data-i18n="farmHeader">🌾 बारवपाडा शेतकरी</strong>
+    <button type="button" class="back" data-lang-toggle>इंग्रजी</button>
   </header>
   <main>
-    <h1>Farmers Corner</h1>
-    <p class="sub">Simple template page for crops, seasonal tips, market rates, and farming updates.</p>
+    <h1 data-i18n="farmH1">शेतकऱ्यांचा कोपरा</h1>
+    <p class="sub" data-i18n="farmSub">पिके, हंगामी टिप्स, बाजारभाव आणि शेतीविषयक अपडेट्ससाठी सोपे पान.</p>
     <div class="grid">
-      <div class="card"><h3>🌧️ Seasonal Crop Tips</h3><p>Add paddy, nagli, and vegetable farming tips for Baravpada farmers.</p></div>
-      <div class="card"><h3>💧 Water &amp; Irrigation</h3><p>Share drip irrigation, well levels, and monsoon guidance here.</p></div>
-      <div class="card"><h3>🛒 Local Market Rates</h3><p>Add Peint &amp; Nashik mandi prices and updates later.</p></div>
-      <div class="card"><h3>🌱 Seeds &amp; Fertilizer</h3><p>List helpful agri centers, schemes, and soil testing reminders.</p></div>
+      <div class="card"><h3 data-i18n="farmCard1Title">🌧️ हंगामी पीक टिप्स</h3><p data-i18n="farmCard1Text">बारवपाड्यातील शेतकऱ्यांसाठी भात, नाचणी आणि भाजीपाला शेतीच्या टिप्स जोडा.</p></div>
+      <div class="card"><h3 data-i18n="farmCard2Title">💧 पाणी व ठिबक सिंचन</h3><p data-i18n="farmCard2Text">ठिबक सिंचन, विहिरींची पातळी आणि पावसाळ्याविषयीचे मार्गदर्शन येथे शेअर करा.</p></div>
+      <div class="card"><h3 data-i18n="farmCard3Title">🛒 स्थानिक बाजारभाव</h3><p data-i18n="farmCard3Text">पेठ व नाशिक बाजार समितीचे दर आणि अपडेट्स नंतर येथे जोडा.</p></div>
+      <div class="card"><h3 data-i18n="farmCard4Title">🌱 बियाणे व खते</h3><p data-i18n="farmCard4Text">उपयुक्त कृषी केंद्रे, सरकारी योजना आणि माती परीक्षणाच्या आठवणी येथे नोंदवा.</p></div>
     </div>
   </main>
+  <script src="/i18n.js"></script>
 </body>
 </html>

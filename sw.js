@@ -1,5 +1,5 @@
-const CACHE_NAME = 'baravpada-v1';
-const ASSETS = ['/', '/index.html', '/manifest.json'];
+const CACHE_NAME = 'baravpada-v2';
+const ASSETS = ['/', '/index.html', '/chat.html', '/i18n.js', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -21,8 +21,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('push', (event) => {
   let data = {
-    title: 'Baravpada Community',
-    body: 'New message in the community chat.'
+    title: 'बारवपाडा समुदाय',
+    body: 'समुदाय चॅटमध्ये नवीन संदेश आला आहे.'
   };
   if (event.data) {
     try {
@@ -32,8 +32,8 @@ self.addEventListener('push', (event) => {
     }
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'Baravpada Community', {
-      body: data.body || 'New update posted.',
+    self.registration.showNotification(data.title || 'बारवपाडा समुदाय', {
+      body: data.body || 'नवीन अपडेट पोस्ट झाले आहे.',
       vibrate: [200, 100, 200],
       tag: 'baravpada-alert',
       renotify: true
