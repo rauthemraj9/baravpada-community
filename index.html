@@ -1026,17 +1026,12 @@
 
         <!-- Tab: Hemraj Chats -->
         <div id="atab-hemraj" class="atab-pane" style="display:none;">
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center; justify-content:space-between;">
-            <strong style="font-size:13px;">🧠 शिकलेली माहिती (Auto Memory)</strong>
-            <button class="btn-sm-danger" type="button" onclick="clearHemrajMemories()">मेमरी साफ करा</button>
-          </div>
-          <div id="adminHemrajMemories" style="max-height:150px; overflow-y:auto; margin-bottom:14px;"></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
             <button class="pill-btn primary" type="button" onclick="downloadHemrajLogs()" data-i18n="btnDownloadLogs">⬇ सर्व डाउनलोड करा (मजकूर फाइल)</button>
             <button class="pill-btn" type="button" onclick="loadHemrajLogs()" data-i18n="btnRefreshLogs">↻ रिफ्रेश</button>
             <button class="btn-sm-danger" type="button" onclick="clearHemrajLogs()" data-i18n="btnClearLogs">सर्व साफ करा</button>
           </div>
-          <div id="adminHemrajList" style="max-height:260px; overflow-y:auto;"></div>
+          <div id="adminHemrajList" style="max-height:300px; overflow-y:auto;"></div>
         </div>
 
         <!-- Tab: Backup -->
@@ -1407,35 +1402,14 @@
     }
 
     let cachedHemrajLogs = [];
-    let cachedHemrajMemories = [];
     async function loadHemrajLogs() {
       const box = document.getElementById('adminHemrajList');
-      const memBox = document.getElementById('adminHemrajMemories');
       if (!box) return;
       try {
         const res = await fetch('/api/hemraj', { headers: { 'x-mod-pin': getAdminPin() } });
-        if (!res.ok) {
-          box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logUnable'))}</p>`;
-          if (memBox) memBox.innerHTML = '';
-          return;
-        }
+        if (!res.ok) { box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logUnable'))}</p>`; return; }
         const data = await res.json();
         cachedHemrajLogs = data.logs || [];
-        cachedHemrajMemories = data.memories || [];
-
-        if (memBox) {
-          if (!cachedHemrajMemories.length) {
-            memBox.innerHTML = `<p style="font-size:12.5px;color:var(--muted);">अजून कोणतीही नवीन माहिती सेव्ह झालेली नाही.</p>`;
-          } else {
-            memBox.innerHTML = cachedHemrajMemories.map((m) => `
-              <div class="admin-list-item" style="gap:8px;">
-                <div style="font-size:12.5px;">${esc(m.fact)}<div style="font-size:11px;color:var(--muted);">${esc(m.created_at || '')}</div></div>
-                <button class="btn-sm-danger" type="button" onclick="deleteHemrajMemory(${Number(m.id)})">हटवा</button>
-              </div>
-            `).join('');
-          }
-        }
-
         if (!cachedHemrajLogs.length) {
           box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logNoLogs'))}</p>`;
           return;
@@ -1450,25 +1424,6 @@
       } catch {
         box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logOffline'))}</p>`;
       }
-    }
-
-    async function deleteHemrajMemory(id) {
-      if (!confirm('ही माहिती मेमरीमधून हटवायची?')) return;
-      await fetch(`/api/hemraj?memory_id=${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: { 'x-mod-pin': getAdminPin() }
-      });
-      loadHemrajLogs();
-    }
-
-    async function clearHemrajMemories() {
-      if (!confirm('संपूर्ण Auto Memory साफ करायची?')) return;
-      await fetch('/api/hemraj?target=memories', {
-        method: 'DELETE',
-        headers: { 'x-mod-pin': getAdminPin() }
-      });
-      cachedHemrajMemories = [];
-      loadHemrajLogs();
     }
 
     function downloadHemrajLogs() {
