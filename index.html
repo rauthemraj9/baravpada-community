@@ -884,7 +884,7 @@
       <button onclick="toggleHemraj(false)" aria-label="बंद करा" aria-hidden="false" style="background:rgba(255,255,255,0.18);border:none;color:#fff;border-radius:6px;padding:2px 8px;cursor:pointer;">✕</button>
     </div>
     <div id="hemrajMessages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
-      <div id="hemrajGreeting" data-i18n="hemrajGreeting" style="background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;">नमस्कार! मी हेमराज. बारवपाडाची ही वेबसाइट तुम्हाला कशी वाटली? यात कोणती नवीन वैशिष्ट्ये किंवा बदल हवे आहेत, तुमचे मत नक्की सांगा!</div>
+      <div id="hemrajGreeting" data-i18n="hemrajGreeting" style="background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;">नमस्कार! मी हेमराज. गावाबद्दल किंवा वेबसाइटबद्दल काय विचारायचे आहे?</div>
     </div>
     <div style="display:flex;gap:6px;padding:8px;border-top:1px solid var(--border);background:var(--surface-alt);">
       <input id="hemrajInput" type="text" placeholder="तुमची सूचना किंवा मत लिहा..." data-i18n-placeholder="hemrajPlaceholder" style="flex:1;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 12px;font-size:13px;outline:none;" />
@@ -1026,12 +1026,17 @@
 
         <!-- Tab: Hemraj Chats -->
         <div id="atab-hemraj" class="atab-pane" style="display:none;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center; justify-content:space-between;">
+            <strong style="font-size:13px;">🧠 शिकलेली माहिती (Auto Memory)</strong>
+            <button class="btn-sm-danger" type="button" onclick="clearHemrajMemories()">मेमरी साफ करा</button>
+          </div>
+          <div id="adminHemrajMemories" style="max-height:150px; overflow-y:auto; margin-bottom:14px;"></div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
             <button class="pill-btn primary" type="button" onclick="downloadHemrajLogs()" data-i18n="btnDownloadLogs">⬇ सर्व डाउनलोड करा (मजकूर फाइल)</button>
             <button class="pill-btn" type="button" onclick="loadHemrajLogs()" data-i18n="btnRefreshLogs">↻ रिफ्रेश</button>
             <button class="btn-sm-danger" type="button" onclick="clearHemrajLogs()" data-i18n="btnClearLogs">सर्व साफ करा</button>
           </div>
-          <div id="adminHemrajList" style="max-height:300px; overflow-y:auto;"></div>
+          <div id="adminHemrajList" style="max-height:260px; overflow-y:auto;"></div>
         </div>
 
         <!-- Tab: Backup -->
@@ -1402,14 +1407,35 @@
     }
 
     let cachedHemrajLogs = [];
+    let cachedHemrajMemories = [];
     async function loadHemrajLogs() {
       const box = document.getElementById('adminHemrajList');
+      const memBox = document.getElementById('adminHemrajMemories');
       if (!box) return;
       try {
         const res = await fetch('/api/hemraj', { headers: { 'x-mod-pin': getAdminPin() } });
-        if (!res.ok) { box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logUnable'))}</p>`; return; }
+        if (!res.ok) {
+          box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logUnable'))}</p>`;
+          if (memBox) memBox.innerHTML = '';
+          return;
+        }
         const data = await res.json();
         cachedHemrajLogs = data.logs || [];
+        cachedHemrajMemories = data.memories || [];
+
+        if (memBox) {
+          if (!cachedHemrajMemories.length) {
+            memBox.innerHTML = `<p style="font-size:12.5px;color:var(--muted);">अजून कोणतीही नवीन माहिती सेव्ह झालेली नाही.</p>`;
+          } else {
+            memBox.innerHTML = cachedHemrajMemories.map((m) => `
+              <div class="admin-list-item" style="gap:8px;">
+                <div style="font-size:12.5px;">${esc(m.fact)}<div style="font-size:11px;color:var(--muted);">${esc(m.created_at || '')}</div></div>
+                <button class="btn-sm-danger" type="button" onclick="deleteHemrajMemory(${Number(m.id)})">हटवा</button>
+              </div>
+            `).join('');
+          }
+        }
+
         if (!cachedHemrajLogs.length) {
           box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logNoLogs'))}</p>`;
           return;
@@ -1424,6 +1450,25 @@
       } catch {
         box.innerHTML = `<p style="font-size:13px;color:var(--muted);">${esc(t('logOffline'))}</p>`;
       }
+    }
+
+    async function deleteHemrajMemory(id) {
+      if (!confirm('ही माहिती मेमरीमधून हटवायची?')) return;
+      await fetch(`/api/hemraj?memory_id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { 'x-mod-pin': getAdminPin() }
+      });
+      loadHemrajLogs();
+    }
+
+    async function clearHemrajMemories() {
+      if (!confirm('संपूर्ण Auto Memory साफ करायची?')) return;
+      await fetch('/api/hemraj?target=memories', {
+        method: 'DELETE',
+        headers: { 'x-mod-pin': getAdminPin() }
+      });
+      cachedHemrajMemories = [];
+      loadHemrajLogs();
     }
 
     function downloadHemrajLogs() {
@@ -1562,45 +1607,80 @@
       populateAdmin();
     }
 
-    // Hemraj Developer AI Helper (pure Marathi) + session ID for logging
+    // Hemraj Developer AI Helper (pure Marathi) + persistent 10-turn history + auto-memory feedback
+    const HEMRAJ_HISTORY_KEY = 'bp_hemraj_history';
+    const HEMRAJ_MAX_HISTORY = 20; // 10 user messages + 10 bot replies
     let hemrajSessionId = localStorage.getItem('bp_hemraj_sid');
     if (!hemrajSessionId) {
       hemrajSessionId = 'v-' + Math.random().toString(36).slice(2, 8);
       localStorage.setItem('bp_hemraj_sid', hemrajSessionId);
     }
     let hemrajHistory = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(HEMRAJ_HISTORY_KEY) || '[]');
+      if (Array.isArray(saved)) hemrajHistory = saved.slice(-HEMRAJ_MAX_HISTORY);
+    } catch {}
+
+    function appendHemrajBubble(role, text, savedFlag = false) {
+      const box = document.getElementById('hemrajMessages');
+      if (!box) return;
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.style.cssText = 'background:var(--brand);color:#fff;padding:8px 12px;border-radius:12px;align-self:flex-end;max-width:88%;';
+        div.textContent = text;
+      } else {
+        div.style.cssText = 'background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;';
+        div.textContent = text;
+        if (savedFlag) {
+          const note = document.createElement('div');
+          note.style.cssText = 'font-size:11px;color:var(--brand);margin-top:4px;font-weight:600;';
+          note.textContent = '✓ ही माहिती लक्षात ठेवली';
+          div.appendChild(note);
+        }
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Restore previous chat bubbles on page load
+    hemrajHistory.forEach((h) => {
+      if (h && (h.role === 'user' || h.role === 'assistant') && h.content) {
+        appendHemrajBubble(h.role, h.content);
+      }
+    });
+
     function toggleHemraj(force) {
       const d = document.getElementById('hemrajDrawer');
       const open = typeof force === 'boolean' ? force : d.style.display !== 'flex';
       d.style.display = open ? 'flex' : 'none';
+      if (open) {
+        const box = document.getElementById('hemrajMessages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
     }
     async function sendHemraj() {
       const input = document.getElementById('hemrajInput');
-      const box = document.getElementById('hemrajMessages');
       const text = input.value.trim();
       if (!text) return;
       input.value = '';
-      const uDiv = document.createElement('div');
-      uDiv.style.cssText = 'background:var(--brand);color:#fff;padding:8px 12px;border-radius:12px;align-self:flex-end;max-width:88%;';
-      uDiv.textContent = text;
-      box.appendChild(uDiv);
-      box.scrollTop = box.scrollHeight;
+      appendHemrajBubble('user', text);
 
+      const historyToSend = hemrajHistory.slice(-HEMRAJ_MAX_HISTORY);
       try {
         const res = await fetch('/api/hemraj', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text, session_id: hemrajSessionId, history: hemrajHistory })
+          body: JSON.stringify({ message: text, session_id: hemrajSessionId, history: historyToSend })
         });
         const json = await res.json();
         const reply = json.reply || t('hemrajFallback');
         hemrajHistory.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
-        const bDiv = document.createElement('div');
-        bDiv.style.cssText = 'background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;';
-        bDiv.textContent = reply;
-        box.appendChild(bDiv);
-        box.scrollTop = box.scrollHeight;
-      } catch {}
+        hemrajHistory = hemrajHistory.slice(-HEMRAJ_MAX_HISTORY);
+        try { localStorage.setItem(HEMRAJ_HISTORY_KEY, JSON.stringify(hemrajHistory)); } catch {}
+        appendHemrajBubble('assistant', reply, Boolean(json.memorySaved));
+      } catch {
+        appendHemrajBubble('assistant', 'सध्या संपर्क झाला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.');
+      }
     }
     document.getElementById('hemrajInput')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') sendHemraj();

@@ -30,5 +30,12 @@ CREATE TABLE IF NOT EXISTS hemraj_logs (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS hemraj_memory (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  fact TEXT UNIQUE NOT NULL,
+  source_session TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE INDEX IF NOT EXISTS idx_messages_id ON messages(id);
 CREATE INDEX IF NOT EXISTS idx_messages_topic ON messages(topic);

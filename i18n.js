@@ -64,8 +64,8 @@
     hemrajTitle: ["👨‍💻 hemraj chatbot", "👨‍💻 हेमराज चॅटबॉट"],
     hemrajFabTitle: ["hemraj chatbot", "हेमराज चॅटबॉट"],
     hemrajGreeting: [
-      "Hello! I am Hemraj. How do you like the Baravpada website? Tell me what new features or changes you want!",
-      "नमस्कार! मी हेमराज. बारवपाडाची ही वेबसाइट तुम्हाला कशी वाटली? यात कोणती नवीन वैशिष्ट्ये किंवा बदल हवे आहेत, तुमचे मत नक्की सांगा!"
+      "Hi! I'm Hemraj. Ask me about Baravpada or this website.",
+      "नमस्कार! मी हेमराज. गावाबद्दल किंवा वेबसाइटबद्दल काय विचारायचे आहे?"
     ],
     hemrajPlaceholder: ["Write your suggestion or opinion...", "तुमची सूचना किंवा मत लिहा..."],
     hemrajSend: ["Send", "पाठवा"],
