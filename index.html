@@ -1621,23 +1621,16 @@
       if (Array.isArray(saved)) hemrajHistory = saved.slice(-HEMRAJ_MAX_HISTORY);
     } catch {}
 
-    function appendHemrajBubble(role, text, savedFlag = false) {
+    function appendHemrajBubble(role, text) {
       const box = document.getElementById('hemrajMessages');
       if (!box) return;
       const div = document.createElement('div');
       if (role === 'user') {
         div.style.cssText = 'background:var(--brand);color:#fff;padding:8px 12px;border-radius:12px;align-self:flex-end;max-width:88%;';
-        div.textContent = text;
       } else {
         div.style.cssText = 'background:var(--surface-alt);padding:9px 12px;border-radius:12px;align-self:flex-start;max-width:88%;';
-        div.textContent = text;
-        if (savedFlag) {
-          const note = document.createElement('div');
-          note.style.cssText = 'font-size:11px;color:var(--brand);margin-top:4px;font-weight:600;';
-          note.textContent = '✓ ही माहिती लक्षात ठेवली';
-          div.appendChild(note);
-        }
       }
+      div.textContent = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }
@@ -1677,7 +1670,7 @@
         hemrajHistory.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
         hemrajHistory = hemrajHistory.slice(-HEMRAJ_MAX_HISTORY);
         try { localStorage.setItem(HEMRAJ_HISTORY_KEY, JSON.stringify(hemrajHistory)); } catch {}
-        appendHemrajBubble('assistant', reply, Boolean(json.memorySaved));
+        appendHemrajBubble('assistant', reply);
       } catch {
         appendHemrajBubble('assistant', 'सध्या संपर्क झाला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.');
       }

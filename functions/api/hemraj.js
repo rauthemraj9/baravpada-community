@@ -46,15 +46,28 @@ async function ensureMemoryTable(env) {
 }
 
 function findQuickAnswer(message) {
-  const text = message.toLowerCase();
-  // Only match short factual queries so messages that share new info still go to AI + memory extractor
-  if (text.length > 60) return null;
+  const text = message.toLowerCase().trim();
+  // Only match short basic questions so info-sharing messages always reach AI + memory saver
+  if (text.length > 40) return null;
+  const looksLikeStatement = /(वाजता|नाव|फोन|नंबर\s*[:\-]?\s*\d|येते|येतो|सुटते|असतो|असते)/.test(text) && !text.includes('?');
+  if (looksLikeStatement) return null;
   for (const item of QUICK_ANSWERS) {
     if (item.keywords.some((kw) => text.includes(kw.toLowerCase()))) {
       return item.answer;
     }
   }
   return null;
+}
+
+function fallbackExtractVillageFact(message) {
+  const text = message.replace(/\s+/g, ' ').trim();
+  if (text.length < 10 || text.length > 220) return null;
+  // Ignore questions
+  if (text.includes('?') || /(काय आहे|कधी|कुठे|किती|कोण आहे|सांगा|द्या|हवे आहे)/.test(text)) return null;
+  // Match clear village/website info statements
+  const infoPattern = /(बारवपाडा|हरणगाव|पेठ|सरपंच|उपसरपंच|ग्रामसेवक|तलाठी|पाणी|पाण्याच्या|वीज|लाईट|लोडशेडिंग|बस|एसटी|शाळा|शिक्षक|दवाखाना|आरोग्य|सण|यात्रा|उत्सव|पीक|पिके|वेळ|वाजता|वेबसाइट|साइट|फोन|नंबर|आहे|येते|सुटते)/;
+  if (!infoPattern.test(text)) return null;
+  return isSafeMemoryFact(text) ? text : null;
 }
 
 function isSafeMemoryFact(fact) {
@@ -202,7 +215,7 @@ export async function onRequestPost({ request, env }) {
     const quick = findQuickAnswer(message);
     if (quick) {
       await saveLog(env, sessionId, message, quick);
-      return json({ reply: quick, source: 'knowledge', memorySaved: false });
+      return json({ reply: quick, source: 'knowledge' });
     }
 
     // 2. Smart AI path with static knowledge + auto-learned D1 memories
@@ -251,16 +264,17 @@ ${VILLAGE_KNOWLEDGE}${memoryBlock}`;
     }
 
     const rawReply = String(aiRes?.response || '').trim();
-    const { cleanedReply, fact } = extractMemoryTag(rawReply);
+    const { cleanedReply, fact: aiFact } = extractMemoryTag(rawReply);
 
-    let memorySaved = false;
-    if (fact) {
-      memorySaved = await saveMemory(env, fact, sessionId);
+    // Save privately to D1 server memory (AI tag first, reliable server fallback if tag missed)
+    const factToSave = aiFact || fallbackExtractVillageFact(message);
+    if (factToSave) {
+      await saveMemory(env, factToSave, sessionId);
     }
 
     const reply = cleanedReply || 'धन्यवाद! आणखी काही मदत हवी आहे का?';
     await saveLog(env, sessionId, message, reply);
-    return json({ reply, source: 'ai', model: usedModel, memorySaved });
+    return json({ reply, source: 'ai', model: usedModel });
   } catch (err) {
     return json({ error: String(err?.message || err) }, 500);
   }
