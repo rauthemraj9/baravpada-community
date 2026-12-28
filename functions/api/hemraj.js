@@ -3,7 +3,6 @@
 // GET    /api/hemraj   -> list saved chats (Admin PIN required via x-mod-pin)
 // DELETE /api/hemraj   -> clear saved logs (Admin PIN required via x-mod-pin)
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
-const DEFAULT_PIN = '7874';
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -26,7 +25,8 @@ async function ensureTable(env) {
 
 export async function onRequestGet({ request, env }) {
   const pin = (request.headers.get('x-mod-pin') || '').trim();
-  if (pin !== (env.MOD_PIN || DEFAULT_PIN).trim()) {
+  const expectedPin = (env.MOD_PIN || '').trim();
+  if (!expectedPin || pin !== expectedPin) {
     return json({ error: 'Unauthorized' }, 401);
   }
   try {
@@ -42,7 +42,8 @@ export async function onRequestGet({ request, env }) {
 
 export async function onRequestDelete({ request, env }) {
   const pin = (request.headers.get('x-mod-pin') || '').trim();
-  if (pin !== (env.MOD_PIN || DEFAULT_PIN).trim()) {
+  const expectedPin = (env.MOD_PIN || '').trim();
+  if (!expectedPin || pin !== expectedPin) {
     return json({ error: 'Unauthorized' }, 401);
   }
   try {

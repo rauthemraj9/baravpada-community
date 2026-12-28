@@ -4,7 +4,6 @@
 // DELETE /api/messages?id=123            (Mod PIN or owner x-sender-tag)
 // DELETE /api/messages?topic=X&clear=1   (Mod PIN only)
 
-const DEFAULT_PIN = '7874';
 const ALLOWED_TOPICS = ['general', 'water_roads', 'electricity', 'alerts'];
 
 const BLOCKED_EN_ROMAN = [
@@ -118,7 +117,8 @@ export async function onRequestDelete({ request, env }) {
     await ensureTable(env);
     const pin = (request.headers.get('x-mod-pin') || '').trim();
     const senderTag = (request.headers.get('x-sender-tag') || '').trim();
-    const isMod = pin && pin === (env.MOD_PIN || DEFAULT_PIN).trim();
+    const expectedPin = (env.MOD_PIN || '').trim();
+    const isMod = Boolean(expectedPin && pin && pin === expectedPin);
     const url = new URL(request.url);
 
     if (url.searchParams.get('clear') === '1') {

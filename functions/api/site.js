@@ -1,5 +1,4 @@
 // Lightweight Live Site Config API (text + image URLs only — ultra-fast)
-const DEFAULT_PIN = '7874';
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -33,7 +32,8 @@ export async function onRequestGet({ env }) {
 
 export async function onRequestPost({ request, env }) {
   const pin = (request.headers.get('x-mod-pin') || '').trim();
-  if (pin !== (env.MOD_PIN || DEFAULT_PIN).trim()) {
+  const expectedPin = (env.MOD_PIN || '').trim();
+  if (!expectedPin || pin !== expectedPin) {
     return json({ error: 'Invalid Admin PIN.' }, 401);
   }
   try {
